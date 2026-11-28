@@ -4146,6 +4146,15 @@ h1, h2, h3 { font-weight: normal; }
 .duel-tiers { display: grid; gap: 4px; }
 .duel-tier b { display: inline-block; min-width: 3.2em; color: #5cd26a; font: 13px var(--font-mono); }
 .duel-chip.is-wrong { border-color: rgba(255, 107, 125, 0.5); color: #ff6b7d; }
+/* Bid It's strikes (28 November 2026): three boxes, a red ✕ in each one used. */
+.duel-strikes { display: grid; gap: 8px; justify-items: center; }
+.duel-strike-boxes { display: flex; gap: 8px; }
+.duel-strike { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid rgba(255, 107, 125, 0.45); border-radius: 6px; background: rgba(255, 107, 125, 0.06); color: #ff6b7d; }
+.duel-strike svg { width: 21px; height: 21px; }
+.duel-strike.is-used { border-color: #ff6b7d; background: rgba(255, 107, 125, 0.22); }
+.duel-strike.is-new { animation: duel-strike-in 0.35s steps(4); }
+@keyframes duel-strike-in { from { transform: scale(1.6); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .duel-strike.is-new { animation: none; } }
 .duel-answer-value { color: #5cd26a; font: 700 22px var(--font-mono); }
 .duel-source { color: var(--muted); font: 12px var(--font-body); }
 .duel-toggle { display: flex; gap: 6px; }
@@ -8840,7 +8849,7 @@ const EN = {
   "duel.how.pin": "Drop a pin on a place. The closer, the more points.",
   "duel.how.guess": "Guess a country's number. Points drop for every country that lies between your guess and the real value.",
   "duel.how.route": "Travel from one country to another through countries that border each other. The shortest route scores 1,000.",
-  "duel.how.bid": "Take turns bidding how many answers you can name; each raise gives the other player a fresh clock. The highest bidder names them: all of them scores 100 per name, too few loses 100 per name missed. One wrong name ends your turn.",
+  "duel.how.bid": "Take turns bidding how many answers you can name; each raise gives the other player a fresh clock. The highest bidder names them: all of them scores 100 per name, too few loses 100 per name missed. Three wrong names end your turn.",
   "duel.how.paint": "Paint every country that fits. Nothing shows right or wrong until you both lock in.",
   "duel.intro.pin": "Pin it on the globe. Closer is more points.",
   "duel.intro.guess": "Guess the number. Closer is more points.",
@@ -8898,9 +8907,12 @@ const EN = {
   "duel.lastCounts": "If time runs out, your last answer counts (without the speed bonus).",
   "duel.timedOut": "time ran out, last answer",
   "duel.roundShort": "ROUND {n}/{total}",
-  "duel.pts.wrongName": "A wrong name",
+  "duel.pts.wrongName": "{n} wrong names",
   "duel.pts.turnOver": "ends your turn",
-  "duel.wrongEnds": "{name} isn't on the list. Your turn is over.",
+  "duel.wrongEnds": "{name} isn't on the list. Third strike: your turn is over.",
+  "duel.wrongStrike": "{name} isn't on the list. Strike {n} of {total}.",
+  "duel.strikes": "STRIKES",
+  "duel.strikesLabel": "{n} of {total} strikes",
   "duel.wrongWas": "wrong: {name}",
   "duel.task.pin": "Drop your pin",
   "duel.task.guess": "Make your guess",
@@ -9033,7 +9045,7 @@ const EN = {
   "duel.place.2": "2ND",
   "duel.place.3": "3RD",
   "duel.place.4": "4TH",
-  "duel.nameHint": "Type a country or click it on the globe. One wrong name ends your turn.",
+  "duel.nameHint": "Type a country or click it on the globe. {n} wrong names end your turn.",
   "duel.paintReveal": "Here come the countries…",
   "duel.paintedCountries": "countries painted",
   // Playtest (26 November 2026, playtest.js): the welcome screen, the choice after each day
@@ -10807,7 +10819,7 @@ const NL = {
   "duel.how.pin": "Zet een speld op een plek. Hoe dichterbij, hoe meer punten.",
   "duel.how.guess": "Raad het getal van een land. Je verliest punten voor elk land dat tussen je gok en de echte waarde ligt.",
   "duel.how.route": "Reis van het ene land naar het andere via landen die aan elkaar grenzen. De kortste route is 1.000 punten.",
-  "duel.how.bid": "Bied om de beurt hoeveel antwoorden je kunt noemen; elk hoger bod geeft de ander een nieuwe klok. Het hoogste bod noemt ze: allemaal goed is 100 per naam, te weinig kost 100 per gemiste naam. Eén foute naam en je beurt is voorbij.",
+  "duel.how.bid": "Bied om de beurt hoeveel antwoorden je kunt noemen; elk hoger bod geeft de ander een nieuwe klok. Het hoogste bod noemt ze: allemaal goed is 100 per naam, te weinig kost 100 per gemiste naam. Drie foute namen en je beurt is voorbij.",
   "duel.how.paint": "Kleur elk land dat past. Goed of fout zie je pas als jullie allebei vastzetten.",
   "duel.intro.pin": "Prik een speld op de globe. Hoe dichterbij, hoe meer punten.",
   "duel.intro.guess": "Raad het getal. Hoe dichterbij, hoe meer punten.",
@@ -10865,9 +10877,12 @@ const NL = {
   "duel.lastCounts": "Loopt de tijd af, dan telt je laatste antwoord (zonder snelheidsbonus).",
   "duel.timedOut": "tijd op, laatste antwoord",
   "duel.roundShort": "RONDE {n}/{total}",
-  "duel.pts.wrongName": "Een foute naam",
+  "duel.pts.wrongName": "{n} foute namen",
   "duel.pts.turnOver": "beurt voorbij",
-  "duel.wrongEnds": "{name} staat niet op de lijst. Je beurt is voorbij.",
+  "duel.wrongEnds": "{name} staat niet op de lijst. Derde fout: je beurt is voorbij.",
+  "duel.wrongStrike": "{name} staat niet op de lijst. Fout {n} van {total}.",
+  "duel.strikes": "FOUTEN",
+  "duel.strikesLabel": "{n} van {total} fouten",
   "duel.wrongWas": "fout: {name}",
   "duel.task.pin": "Zet je speld",
   "duel.task.guess": "Doe je gok",
@@ -11000,7 +11015,7 @@ const NL = {
   "duel.place.2": "2E",
   "duel.place.3": "3E",
   "duel.place.4": "4E",
-  "duel.nameHint": "Typ een land of klik het aan op de globe. Eén foute naam en je beurt is voorbij.",
+  "duel.nameHint": "Typ een land of klik het aan op de globe. {n} foute namen en je beurt is voorbij.",
   "duel.paintReveal": "Daar komen de landen…",
   "duel.paintedCountries": "landen gekleurd",
   // Testversie (playtest.js)
@@ -11467,6 +11482,12 @@ const NL_TEXT = {
   "Pocket Money": "Zakgeld",
   "In 2025, where did consumer prices rise the fastest?": "Waar stegen de consumentenprijzen in 2025 het snelst?",
   "Which country is seen as the least corrupt?": "Welk land geldt als het minst corrupt?",
+  "Which country is seen as the most corrupt?": "Welk land geldt als het meest corrupt?",
+  "Where are women the shortest?": "Waar zijn vrouwen het kleinst?",
+  "Which country spends the smallest share of its economy on health?": "Welk land besteedt het kleinste deel van zijn economie aan zorg?",
+  "Where does air pollution kill the fewest people?": "Waar doodt luchtvervuiling de minste mensen?",
+  "Where are the most children of primary school age not in school?": "Waar gaan de meeste kinderen van basisschoolleeftijd niet naar school?",
+  "Where are human rights least respected?": "Waar worden de mensenrechten het minst gerespecteerd?",
   "In 2025, whose currency took the most units to buy one US dollar?": "Van welk land kostte één Amerikaanse dollar in 2025 de meeste eenheden munt?",
   "In 2025, which country was the most expensive, with prices compared with the US?": "Welk land was in 2025 het duurst, met prijzen vergeleken met de VS?",
   "In 2025, whose economy grew the fastest?": "Welke economie groeide in 2025 het snelst?",
@@ -12427,6 +12448,7 @@ const NL_STATS = {
   over65: {"name":"Mensen van 65 of ouder","highest":"Welk land heeft het grootste aandeel mensen van 65 of ouder?","lowest":"Welk land heeft het kleinste aandeel mensen van 65 of ouder?"},
   under15: {"name":"Kinderen onder de 15","highest":"Welk land heeft het grootste aandeel kinderen onder de 15?","lowest":"Welk land heeft het kleinste aandeel kinderen onder de 15?"},
   medianage: {"name":"Mediane leeftijd","highest":"Welk land heeft de oudste bevolking?","lowest":"Welk land heeft de jongste bevolking?"},
+  averageage: {"name":"Gemiddelde leeftijd","highest":"Waar zijn mensen gemiddeld het oudst?","lowest":"Waar zijn mensen gemiddeld het jongst?"},
   motherage: {"name":"Leeftijd van moeders bij de geboorte","highest":"Waar zijn moeders het oudst als ze een baby krijgen?","lowest":"Waar zijn moeders het jongst als ze een baby krijgen?"},
   women: {"name":"Vrouwen in de bevolking","highest":"Welk land heeft het grootste aandeel vrouwen?","lowest":"Welk land heeft het kleinste aandeel vrouwen?"},
   migrants: {"name":"Immigranten","highest":"Waar vormen immigranten (mensen die in een ander land geboren zijn) het grootste deel van de bevolking?","lowest":"Waar vormen immigranten (mensen die in een ander land geboren zijn) het kleinste deel van de bevolking?"},
@@ -20728,6 +20750,10 @@ class PixelGlobe {
     dom.addEventListener("pointerdown", event => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       try { dom.setPointerCapture(event.pointerId); } catch { /* still turns, just without capture */ }
+      // A new first finger (or the mouse) means nothing else is down: forget any finger whose
+      // lift we missed. Otherwise a stale one stays in the map and every later one-finger drag
+      // is read as a pinch, so dragging sideways zoomed (28 November 2026, from a playtest).
+      if (event.isPrimary || event.pointerType === "mouse") { pointers.clear(); pinch = null; }
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 1) {
         this.isDragging = true;
@@ -20792,13 +20818,23 @@ class PixelGlobe {
     };
     dom.addEventListener("pointerup", event => release(event, false));
     dom.addEventListener("pointercancel", event => release(event, true));
+    // Capture lost without a pointerup (the page changed under the finger): that finger is up.
+    dom.addEventListener("lostpointercapture", event => release(event, true));
     dom.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") this.setHoveredMarker(-1); });
 
-    // Scroll (or trackpad pinch) zooms; the camera eases towards the target distance.
+    // Scroll (or trackpad pinch) zooms; the camera eases towards the target distance. A
+    // trackpad swipe that is mostly sideways turns the globe instead: before, its small
+    // up-down drift zoomed it in and out (28 November 2026).
     dom.addEventListener("wheel", event => {
       if (this.mode !== "game" && this.mode !== "menu") return;
       event.preventDefault();
       if (this.mode === "menu") this.touchMenu();
+      if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        const pixels = event.deltaMode === 1 ? event.deltaX * 16 : event.deltaX;
+        this.globeGroup.rotation.y -= pixels * 0.008 * this.getZoomFactor();
+        this.requestRender();
+        return;
+      }
       zoomBy(Math.exp(event.deltaY * (event.ctrlKey ? 0.01 : 0.0015)));
     }, { passive: false });
   }
@@ -23768,7 +23804,7 @@ const EXTREME_DAYS = {
     name: "Growing Up",
     theme: "Children and young people around the world.",
     rounds: [
-      ["medianage", "lowest", "Which country has the youngest population?"],
+      ["averageage", "lowest", "Which country has the youngest population?"],
       ["motherage", "highest", "Where are mothers the oldest, on average, when they have a baby?"],
       ["compulsory", "highest", "Where does the law keep children in school for the most years?"],
       ["schoolyears", "lowest", "Where do children spend the fewest years at school?"],
@@ -23787,7 +23823,7 @@ const EXTREME_DAYS = {
       ["overweight", "highest", "Where is the largest share of adults overweight?"],
       ["outofpocket", "highest", "Where do patients pay the largest share of health costs out of their own pocket?"],
       ["roaddeaths", "highest", "Where are the roads the deadliest?"],
-      ["doctors", "highest", "Which country has the most doctors for its people?"]
+      ["womenheight", "lowest", "Where are women the shortest?"]
     ]
   },
   // Water World: themes and picks by Claude at the team's request (docs/highs-lows-options-2026-11-07.md);
@@ -23927,7 +23963,7 @@ const EXTREME_DAYS = {
     name: "Doctor's Orders",
     theme: "Health care, from birth on.",
     rounds: [
-      ["nurses", "highest", "Where are there the most nurses and midwives?"],
+      ["healthgdp", "lowest", "Which country spends the smallest share of its economy on health?"],
       ["measles", "lowest", "Where are the fewest children vaccinated against measles?"],
       ["infantdeaths", "lowest", "Where do the fewest babies die in their first year?"],
       ["maternaldeaths", "highest", "Where is giving birth the most dangerous for mothers?"],
@@ -24038,7 +24074,7 @@ const EXTREME_DAYS = {
     name: "Generation Gap",
     theme: "Old countries and young countries.",
     rounds: [
-      ["medianage", "highest", "Which country has the oldest population?"],
+      ["averageage", "highest", "Which country has the oldest population?"],
       ["lifeexpmen", "highest", "Where do men live the longest?"],
       ["over65", "highest", "Where are the most people aged 65 or older?"],
       ["under15", "highest", "Where are the most people younger than 15?"],
@@ -24056,7 +24092,7 @@ const EXTREME_DAYS = {
       ["lifeexpwomen", "highest", "Where do women live the longest?"],
       ["lifeexpmen", "lowest", "Where is men's life expectancy the shortest?"],
       ["lifegap", "highest", "Where do women outlive men by the most years?"],
-      ["doctors", "highest", "Which country has the most doctors per person?"]
+      ["airpollutiondeaths", "lowest", "Where does air pollution kill the fewest people?"]
     ]
   },
   // Day 9 of the October run, moved to 2026-11-22 when the game restarted on 2026-11-01.
@@ -24145,7 +24181,7 @@ const EXTREME_DAYS = {
     theme: "Births, babies and big families.",
     rounds: [
       ["fertility", "highest", "Where do women have the most children?"],
-      ["doctors", "lowest", "Which country has the fewest doctors for its people?"],
+      ["outofschool", "highest", "Where are the most children of primary school age not in school?"],
       ["births", "highest", "Which country has the most babies born per person each year?"],
       ["healthspend", "lowest", "Where is the least spent on health per person?"],
       ["under15", "lowest", "Where is the smallest share of people younger than 15?"],
@@ -24187,7 +24223,7 @@ const EXTREME_DAYS = {
       ["rice", "highest", "Where do people eat the most rice?"],
       ["languages", "highest", "Which country has the most official languages?"],
       ["women", "highest", "Where do women make up the largest share of the population?"],
-      ["medianage", "lowest", "Which country has the youngest population?"],
+      ["averageage", "lowest", "Which country has the youngest population?"],
       ["growth", "highest", "Which country's population is growing the fastest?"]
     ]
   },
@@ -24342,9 +24378,9 @@ const EXTREME_DAYS = {
     name: "Grand Tour",
     theme: "A little of everything.",
     rounds: [
-      ["doctors", "lowest", "Which country has the fewest doctors for its people?"],
+      ["corruption", "lowest", "Which country is seen as the most corrupt?"],
       ["lifeexp", "lowest", "Where are lives the shortest?"],
-      ["medianage", "highest", "Which country has the oldest population?"],
+      ["averageage", "highest", "Which country has the oldest population?"],
       ["over65", "lowest", "Where is the smallest share of people aged 65 or older?"],
       ["under15", "highest", "Which country has the largest share of children under 15?"],
       ["gdppc", "lowest", "Which country is the poorest per person?"]
@@ -24489,7 +24525,7 @@ const PROPOSED_DAYS = [
       ["refugeeshost", "highest", "Which country has taken in the most refugees for the size of its population?"],
       ["remittancesusd", "highest", "Which country receives the most money in total from its people working abroad?"],
       ["migrants", "lowest", "Where is the smallest share of people born in another country?"],
-      ["armedforces", "highest", "Where does the largest share of workers serve in the armed forces?"],
+      ["humanrights", "lowest", "Where are human rights least respected?"],
       ["travelspend", "lowest", "Which country's people spend the least money on trips abroad, in total?"]
     ]
   },
@@ -26723,6 +26759,7 @@ const DUEL_CATEGORY_OFFER = 3; // categories shown at each pick
 const BID_MIN = 1;
 const BID_MAX = 10; // 100 × bid, so at most 1,000
 const BID_POINTS = 100; // per name bid, won or (as damage) per name missed
+const BID_STRIKES = 3; // wrong names that end the naming (28 November 2026; was 1)
 const ROUTE_STEP_PENALTY = 200;
 const GRACE_MS = 1500; // answers this late after the deadline still count (latency)
 
@@ -27038,7 +27075,7 @@ const rematchHost = state => rematchIn(state)[0] || null; // seat a while it's i
 const rematchReady = state => rematchIn(state).filter(seat => state.rematch?.ready?.[seat]);
 
 
-return { DUEL_ROUNDS, DUEL_TIMES, roundTime, DUEL_MAX_ROUND, DUEL_CATEGORY_OFFER, BID_MIN, BID_MAX, BID_POINTS, ROUTE_STEP_PENALTY, GRACE_MS, DUEL_MAX_SPEED_BONUS, speedMultiplier, withSpeed, PIN_RADII, kmBetween, scorePin, RANK_BANDS, rankBand, scoreHighs, normalizeAnswer, matchIceberg, GUESS_COST_PER_COUNTRY, countriesBetween, scoreGuess, OVERSEAS_BORDERS, routeGraph, shortestRoute, canStep, scoreRoute, bidWinner, scoreBid, scorePaint, picker, roundWinner, roundWinnerOf, SEATS, PARTY_SIZES, PARTY_MIN_START, seatsOf, activeSeats, standings, rivalOf, partyPicker, seededRandom, offerCategories, rematchSeats, rematchMinFor, rematchIn, rematchHost, rematchReady };
+return { DUEL_ROUNDS, DUEL_TIMES, roundTime, DUEL_MAX_ROUND, DUEL_CATEGORY_OFFER, BID_MIN, BID_MAX, BID_POINTS, BID_STRIKES, ROUTE_STEP_PENALTY, GRACE_MS, DUEL_MAX_SPEED_BONUS, speedMultiplier, withSpeed, PIN_RADII, kmBetween, scorePin, RANK_BANDS, rankBand, scoreHighs, normalizeAnswer, matchIceberg, GUESS_COST_PER_COUNTRY, countriesBetween, scoreGuess, OVERSEAS_BORDERS, routeGraph, shortestRoute, canStep, scoreRoute, bidWinner, scoreBid, scorePaint, picker, roundWinner, roundWinnerOf, SEATS, PARTY_SIZES, PARTY_MIN_START, seatsOf, activeSeats, standings, rivalOf, partyPicker, seededRandom, offerCategories, rematchSeats, rematchMinFor, rematchIn, rematchHost, rematchReady };
 })();
 
 // ---- stats-data.js
@@ -27302,7 +27339,8 @@ const STATS = {
   afcon: {"name":"Africa Cup of Nations won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=Africa_Cup_of_Nations&oldid=1384333078","year":2025,"values":{"AR":0,"AU":0,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":0,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":7,"ET":1,"FI":0,"FR":0,"DE":0,"GH":4,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":0,"MA":2,"NP":0,"NL":0,"NZ":0,"NG":3,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":1,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":3,"CM":5,"CD":2,"CG":1,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":2,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":0,"RO":0,"RW":0,"SD":1,"SN":1,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":1,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":1,"ZW":0},"years":{},"missing":{}},
   copa: {"name":"Copa América won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=Copa_Am%C3%A9rica&oldid=1381888266","year":2024,"values":{"AR":16,"AU":0,"AT":0,"BD":0,"BE":0,"BO":1,"BR":9,"CA":0,"CL":2,"CN":0,"CO":1,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":2,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":0,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":15,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":2,"PS":0,"QA":0,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
   goldcup: {"name":"CONCACAF Gold Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=CONCACAF_Gold_Cup&oldid=1386329207","year":2025,"values":{"AR":0,"AU":0,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":1,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":10,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":0,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":7,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":0,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
-  asiancup: {"name":"AFC Asian Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=AFC_Asian_Cup&oldid=1384305868","year":2023,"values":{"AR":0,"AU":1,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":0,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":3,"IQ":1,"IE":0,"IL":1,"IT":0,"JP":4,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":3,"SG":0,"ZA":0,"KR":2,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":1,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":2,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}}
+  asiancup: {"name":"AFC Asian Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=AFC_Asian_Cup&oldid=1384305868","year":2023,"values":{"AR":0,"AU":1,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":0,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":3,"IQ":1,"IE":0,"IL":1,"IT":0,"JP":4,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":3,"SG":0,"ZA":0,"KR":2,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":1,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":2,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
+  averageage: {"name":"Average age","unit":"years","decimals":1,"source":"UN World Population Prospects 2024","url":"https://population.un.org/wpp/","year":2023,"values":{"AR":35.5189,"AU":40.0172,"AT":43.6676,"BD":29.5309,"BE":42.4331,"BO":28.7405,"BR":36.0101,"CA":42.0489,"CL":38.5236,"CN":40.0511,"CO":34.6835,"CU":41.8138,"DK":42.3216,"EC":32.0987,"EG":28.2432,"ET":23.6408,"FI":43.9384,"FR":42.6784,"DE":45.0635,"GH":25.7753,"GR":45.4782,"IN":31.5094,"ID":32.557,"IR":33.879,"IQ":25.1876,"IE":39.2308,"IL":33.6067,"IT":46.5304,"JP":48.5077,"JO":28.0767,"KE":24.4048,"MY":32.8196,"MX":32.4117,"MA":32.2153,"NP":29.2609,"NL":42.5138,"NZ":39.6819,"NG":23.2628,"NO":41.2351,"PK":25.4616,"PE":32.9234,"PH":29.3093,"PL":42.4558,"PT":45.7456,"RU":40.6995,"SA":29.9239,"SG":38.8912,"ZA":30.9782,"KR":44.4269,"ES":44.6252,"SE":41.8344,"CH":43.1288,"TZ":22.5749,"TH":40.5317,"TR":34.9971,"UA":43.0869,"AE":31.811,"GB":41.4007,"US":40.1046,"UY":38.8514,"VE":32.9967,"VN":34.2522,"AF":21.8756,"AO":22.3415,"AL":39.5865,"AD":42.8869,"AM":37.9021,"AG":37.4502,"AZ":34.5317,"BI":21.7768,"BJ":23.2188,"BF":22.6577,"BG":44.1137,"BH":32.9894,"BS":37.2406,"BA":44.6549,"BY":41.468,"BZ":29.3827,"BB":39.9622,"BN":33.559,"BT":31.9764,"BW":26.4366,"CF":19.6566,"CI":23.3746,"CM":22.9957,"CD":21.7668,"CG":24.0313,"KM":25.6588,"CV":30.9818,"CR":36.6755,"CY":39.6475,"CZ":42.7404,"DJ":28.5198,"DM":38.0795,"DO":31.4663,"DZ":30.4939,"ER":24.4374,"EE":42.9887,"FJ":30.9212,"FM":27.8914,"GA":26.0282,"GE":38.5793,"GN":23.2244,"GM":23.4639,"GW":23.9463,"GQ":25.7243,"GD":36.3545,"GT":26.9291,"GY":29.9971,"HN":27.4207,"HR":44.5838,"HT":27.6102,"HU":43.2031,"IS":38.7367,"JM":34.4829,"KZ":31.9017,"KG":28.846,"KH":29.3789,"KI":26.7993,"KN":37.0163,"KW":33.803,"LA":28.0378,"LB":32.9962,"LR":23.9061,"LY":30.3351,"LC":36.1712,"LI":43.7267,"LK":35.532,"LS":25.5495,"LT":43.082,"LU":40.4532,"LV":43.5619,"MC":51.3951,"MD":39.1419,"MG":23.9366,"MV":32.1864,"MH":27.2513,"MK":40.9253,"ML":21.1224,"MT":42.8164,"MM":32.3611,"ME":40.2754,"MN":29.3717,"MZ":21.7302,"MR":22.9018,"MU":38.8703,"MW":22.5913,"NA":25.2537,"NE":21.0513,"NI":28.9876,"NR":25.1065,"OM":29.3615,"PA":33.0777,"PW":38.1223,"PG":26.4578,"KP":37.8086,"PY":29.9243,"PS":24.7516,"QA":33.0136,"RO":42.3862,"RW":24.7064,"SD":23.4329,"SN":24.2694,"SB":25.3147,"SL":24.2257,"SV":31.4738,"SM":45.8404,"SO":21.0544,"RS":43.9067,"SS":24.0759,"ST":24.9019,"SR":32.0819,"SK":41.7575,"SI":43.9372,"SZ":26.2605,"SC":35.234,"SY":27.5347,"TD":20.9195,"TG":24.1553,"TJ":26.0813,"TM":28.8457,"TL":26.3461,"TO":27.8133,"TT":37.8263,"TN":34.1669,"TV":29.3856,"UG":21.3352,"UZ":29.5334,"VA":57.3962,"VC":36.3449,"VU":25.4072,"WS":26.7762,"YE":22.9017,"ZM":22.3562,"ZW":23.4482},"years":{},"missing":{}}
 };
 
 return { STATS };
@@ -27310,7 +27348,7 @@ return { STATS };
 
 // ---- stat-citations.js
 __modules["stat-citations.js"] = (() => {
-// Generated by tools/build-citations.mjs on 2026-11-22. Do not edit by hand.
+// Generated by tools/build-citations.mjs on 2026-11-28. Do not edit by hand.
 // Where every stat in stats-data.js comes from: the original producer, what exactly is
 // measured, how the game works it out where it does, and links to check it.
 const CITATIONS = {
@@ -31132,6 +31170,22 @@ const CITATIONS = {
       }
     ],
     "note": "Israel won in 1964, when it still played in Asia; Australia has played since 2007."
+  },
+  "averageage": {
+    "short": "UN World Population Prospects 2024",
+    "producer": "UN, World Population Prospects 2024; the average worked out by the game",
+    "what": "The average age of everyone living in the country on 1 July 2023, worked out by the game from the UN's population by single year of age (0, 1, 2 … 99, and 100 or older): each person counts at the middle of their year of age (a 34-year-old as 34.5), people aged 100 or older as 100.5.",
+    "links": [
+      {
+        "label": "UN World Population Prospects 2024: population by single year of age (CSV, 62 MB)",
+        "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_1950-2023.csv.gz"
+      },
+      {
+        "label": "UN World Population Prospects 2024",
+        "url": "https://population.un.org/wpp/"
+      }
+    ],
+    "note": "The UN publishes the median age (half the people are younger, half older), not the average; the average here is the UN's own age counts added up. 2023 is the UN's latest estimate; later years are projections."
   }
 };
 
@@ -31239,6 +31293,7 @@ const STAT_WORDS = {
   over65: ask("People aged 65 or older", "Which country has the largest share of people aged 65 or older?", "Which country has the smallest share of people aged 65 or older?"),
   under15: ask("Children under 15", "Which country has the largest share of children under 15?", "Which country has the smallest share of children under 15?"),
   medianage: ask("Median age", "Which country has the oldest population?", "Which country has the youngest population?"),
+  averageage: ask("Average age", "Where are people the oldest on average?", "Where are people the youngest on average?"),
   motherage: ask("Age of mothers giving birth", "Where are mothers the oldest when they have a baby?", "Where are mothers the youngest when they have a baby?"),
   women: ask("Women in the population", "Which country has the largest share of women?", "Which country has the smallest share of women?"),
   migrants: ask("Immigrants", "Where do immigrants (people born in another country) make up the largest share of the population?", "Where do immigrants (people born in another country) make up the smallest share of the population?"),
@@ -42500,12 +42555,12 @@ const DUEL_CATEGORIES = [
   {
     id: "people",
     name: "People & Cities",
-    stats: ["population", "density", "urban", "growth", "fertility", "medianage", "over65", "under15", "migrants", "motherage", "women", "births", "capitalpop", "migrantstock"]
+    stats: ["population", "density", "urban", "growth", "fertility", "averageage", "over65", "under15", "migrants", "motherage", "women", "births", "capitalpop", "migrantstock"]
   },
   {
     id: "health",
     name: "Health & Body",
-    stats: ["lifeexp", "lifeexpwomen", "lifeexpmen", "lifegap", "menheight", "womenheight", "obesity", "overweight", "diabetes", "smokers", "alcoholwho", "doctors", "nurses", "roaddeaths", "infantdeaths", "inactive", "healthspend", "measles", "anaemia", "airpollutiondeaths", "healthgdp", "smokingmen"]
+    stats: ["lifeexp", "lifeexpwomen", "lifeexpmen", "lifegap", "menheight", "womenheight", "obesity", "overweight", "diabetes", "smokers", "alcoholwho", "roaddeaths", "infantdeaths", "inactive", "healthspend", "measles", "anaemia", "airpollutiondeaths", "healthgdp", "smokingmen"]
   },
   {
     id: "money",
@@ -42560,7 +42615,7 @@ const { COUNTRIES, TERRITORIES } = __modules["countries.js"];
 const { BORDER_KM } = __modules["border-data.js"];
 const { formatValue, getStat } = __modules["extremes.js"];
 const { DUEL_CATEGORIES } = __modules["duel-categories.js"];
-const { BID_MAX, BID_MIN, BID_POINTS, DUEL_MAX_ROUND, DUEL_MAX_SPEED_BONUS, DUEL_ROUNDS, DUEL_TIMES, GRACE_MS, GUESS_COST_PER_COUNTRY, PIN_RADII, ROUTE_STEP_PENALTY, PARTY_MIN_START, activeSeats, canStep, rematchHost, rematchIn, rematchReady, rematchSeats, rivalOf, roundTime, routeGraph, seatsOf, standings } = __modules["duel-rules.js"];
+const { BID_MAX, BID_MIN, BID_POINTS, BID_STRIKES, DUEL_MAX_ROUND, DUEL_MAX_SPEED_BONUS, DUEL_ROUNDS, DUEL_TIMES, GRACE_MS, GUESS_COST_PER_COUNTRY, PIN_RADII, ROUTE_STEP_PENALTY, PARTY_MIN_START, activeSeats, canStep, rematchHost, rematchIn, rematchReady, rematchSeats, rivalOf, roundTime, routeGraph, seatsOf, standings } = __modules["duel-rules.js"];
 const { getTentLook } = __modules["base.js"];
 const { callDuel, findOpenDuel, getUser, isConfigured, watchDuel } = __modules["auth.js"];
 const { createCountryInput, createFlagImage, normalizeCountryName } = __modules["ui.js"];
@@ -43731,7 +43786,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     } else if (round.style === "route") {
       rows = [[t("duel.pts.shortest"), pts(DUEL_MAX_ROUND), "plus"], [t("duel.pts.extraHop"), pts(-ROUTE_STEP_PENALTY), "minus"], [t("duel.pts.notThere"), "0", ""]];
     } else if (round.style === "bid") {
-      rows = [[t("duel.pts.nameAll"), t("duel.pts.each", { n: pts(BID_POINTS) }), "plus"], [t("duel.pts.missOne"), t("duel.pts.each", { n: pts(-BID_POINTS) }), "minus"], [t("duel.pts.wrongName"), t("duel.pts.turnOver"), "minus"], [t("duel.pts.outbid"), "0", ""]];
+      rows = [[t("duel.pts.nameAll"), t("duel.pts.each", { n: pts(BID_POINTS) }), "plus"], [t("duel.pts.missOne"), t("duel.pts.each", { n: pts(-BID_POINTS) }), "minus"], [t("duel.pts.wrongName", { n: BID_STRIKES }), t("duel.pts.turnOver"), "minus"], [t("duel.pts.outbid"), "0", ""]];
     } else if (round.style === "highs") {
       rows = [[t("duel.pts.highs1"), pts(1000), "plus"], [t("duel.pts.highs23"), `${pts(950)} · ${pts(900)}`, "plus"],
         [t("duel.pts.highsTop10"), `${pts(650)}–${num(880)}`, "plus"], [t("duel.pts.highsFar"), t("duel.pts.highsLess"), ""]];
@@ -43765,8 +43820,38 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     if (serverNow() < state().opensAt) return;
     const outcome = await move({ type: "name", iso: country.iso });
     if (outcome?.right) sounds.playGuess();
-    if (outcome?.wrong) { sounds.playError(); showToastNotice(t("duel.wrongEnds", { name: countryName(country) }), { problem: true }); }
+    if (outcome?.wrong) {
+      sounds.playError();
+      const name = countryName(country);
+      showToastNotice(outcome.over ? t("duel.wrongEnds", { name }) : t("duel.wrongStrike", { name, n: outcome.strikes, total: BID_STRIKES }), { problem: true });
+    }
     if (outcome?.already) showToastNotice(t("duel.already"), { problem: true });
+  }
+
+  // Bid It's strikes (28 November 2026): three boxes, a red ✕ in each one used, and the wrong
+  // names under them. Everyone sees them, so the others can follow how close it is.
+  let strikesShown = "";
+  function strikesRow(wrongs) {
+    // Only a strike that's new since the last redraw pops in.
+    const key = `${localKey}:${wrongs.length}`;
+    const fresh = key !== strikesShown && wrongs.length > 0;
+    strikesShown = key;
+    const row = el("div", "duel-strikes");
+    row.setAttribute("aria-label", t("duel.strikesLabel", { n: wrongs.length, total: BID_STRIKES }));
+    const boxes = el("div", "duel-strike-boxes");
+    for (let i = 0; i < BID_STRIKES; i++) {
+      const box = el("span", `duel-strike${i < wrongs.length ? " is-used" : ""}${fresh && i === wrongs.length - 1 ? " is-new" : ""}`);
+      // A pixel X (the pixel font has no ✕).
+      if (i < wrongs.length) box.innerHTML = '<svg viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0z"/></svg>';
+      boxes.append(box);
+    }
+    row.append(el("span", "duel-kicker", t("duel.strikes")), boxes);
+    if (wrongs.length) {
+      const list = el("div", "duel-chips");
+      wrongs.forEach(iso => list.append(chip(COUNTRY.get(iso), "is-wrong")));
+      row.append(list);
+    }
+    return row;
   }
 
   function renderName() {
@@ -43786,9 +43871,9 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     ];
     const chips = el("div", "duel-chips");
     named.forEach(iso => chips.append(chip(COUNTRY.get(iso), "is-right")));
-    parts.push(chips);
+    parts.push(strikesRow(s.bid.wrongs || []), chips);
     if (mine) {
-      parts.push(el("p", "duel-hint", t("duel.nameHint")));
+      parts.push(el("p", "duel-hint", t("duel.nameHint", { n: BID_STRIKES })));
       parts.push(countryEntry(nameCountry, t("duel.typeName"), !ready));
     } else parts.push(el("p", "duel-wait", t("duel.watchNaming")));
     fillPanel(...parts);
@@ -43823,8 +43908,8 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
       case "bid": {
         if (!(r && state().bid?.bidder === who)) return t("duel.didntBid");
         const named = t("duel.bidResult", { named: entry.named, bid: entry.bid });
-        const wrong = entry.wrong && COUNTRY.get(entry.wrong);
-        return wrong ? `${named} · ${t("duel.wrongWas", { name: countryName(wrong) })}` : named;
+        const wrongs = (entry.wrongs || (entry.wrong ? [entry.wrong] : [])).map(iso => COUNTRY.get(iso)).filter(Boolean);
+        return wrongs.length ? `${named} · ${t("duel.wrongWas", { name: wrongs.map(countryName).join(", ") })}` : named;
       }
       default: return "";
     }
@@ -51623,7 +51708,7 @@ function flyFromMenu() {
 // the example is as true as the game: Dutch men are the tallest (NCD Risk Factor
 // Collaboration). The first card also shows two more questions the game asks.
 const HOW_TO_EXAMPLE = { stat: "menheight", find: "highest" };
-const HOW_TO_MORE_QUESTIONS = [["chickens", "highest"], ["medianage", "lowest"]];
+const HOW_TO_MORE_QUESTIONS = [["chickens", "highest"], ["averageage", "lowest"]];
 function fillHowToExample() {
   const standings = getStandings(HOW_TO_EXAMPLE.stat, HOW_TO_EXAMPLE.find);
   document.getElementById("howToExampleQuestions").replaceChildren(
