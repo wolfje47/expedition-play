@@ -42894,6 +42894,8 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const left = Math.max(0, s.deadline - now);
     clockFill.style.transform = `scaleX(${left / total})`;
     clockText.textContent = `${Math.ceil(left / 1000)} s`;
+    // The last seconds: make sure the referee has what you selected, now.
+    if (s.phase === "play" && left < 2000 && !draftBusy && Date.now() - draftTried > 400 && draftPending()) { clearTimeout(draftTimer); flushDraft(); }
     top.dataset.clock = left < 5000 ? "low" : "run";
     const grace = ["pick", "reveal", "intro"].includes(s.phase) ? 0 : GRACE_MS;
     if (now > s.deadline + grace + 300 && syncedFor !== s.deadline) {
@@ -43040,22 +43042,60 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     clearTimeout(draftTimer);
     await move({ type: "answer", answer });
   }
-  // While you play, your answer goes to the referee as a draft (at most every 0.4 s): if the
-  // clock runs out before you lock in, your last answer counts, without the speed bonus.
+  // While you play, your answer goes to the referee as a draft: if the clock runs out before
+  // you lock in, your last answer counts, without the speed bonus. Drafts skip the queue of
+  // moves and are sent until the referee has the one you have now: a draft that failed (a
+  // busy match, a slow connection) is sent again, and in the last seconds it goes at once,
+  // so a country you selected but didn't lock in still counts (28 November 2026).
   let draftTimer = 0;
-  function sendDraft() {
+  let draftHeld = ""; // the round and answer the referee has
+  let draftBusy = false;
+  let draftAgain = false;
+  let draftTried = 0;
+  function sendDraft(delay = 250) {
     clearTimeout(draftTimer);
-    draftTimer = setTimeout(() => {
-      const s = state();
-      if (s?.phase !== "play" || s.locked?.[me()] || serverNow() < s.opensAt) return;
-      const answer = currentAnswer();
-      if (answer) move({ type: "draft", answer });
-    }, 400);
+    draftTimer = setTimeout(flushDraft, delay);
+  }
+  // Whether the answer you have now still has to reach the referee.
+  function draftPending() {
+    const s = state();
+    if (s?.phase !== "play" || s.locked?.[me()] || serverNow() < s.opensAt || serverNow() > s.deadline + GRACE_MS) return false;
+    const answer = currentAnswer();
+    return Boolean(answer) && draftHeld !== `${localKey}|${JSON.stringify(answer)}`;
+  }
+  async function flushDraft() {
+    if (draftBusy) { draftAgain = true; return; }
+    if (!match || !draftPending()) return;
+    const answer = currentAnswer();
+    const held = `${localKey}|${JSON.stringify(answer)}`;
+    draftBusy = true;
+    draftTried = Date.now();
+    let ok = false;
+    try {
+      const data = await callDuel("move", { id: match.id, move: { type: "draft", answer } });
+      ok = Boolean(data) && !data.problem && !data.outcome?.problem;
+      if (data?.id) take(data); // an older referee answers with the whole match
+    } catch { /* sent again below */ }
+    draftBusy = false;
+    if (ok) draftHeld = held;
+    if (draftAgain || !ok) { draftAgain = false; if (draftPending()) sendDraft(ok ? 0 : 600); }
   }
 
   // -------------------------------------------------------------------------
   // Rendering
   // -------------------------------------------------------------------------
+  // Fill the panel without ever detaching the box you're typing in: taking a focused field
+  // out of the page blurs it, and on a phone every live update (the other players' drafts,
+  // the clock) then closed the keyboard and opened it again after each letter.
+  function fillPanel(...parts) {
+    const focused = document.activeElement;
+    const keep = focused && focused !== document.body && parts.find(part => part.parentNode === panel && part.contains(focused));
+    if (!keep) { panel.replaceChildren(...parts); return; }
+    [...panel.childNodes].forEach(node => { if (node !== keep) node.remove(); });
+    const at = parts.indexOf(keep);
+    keep.before(...parts.slice(0, at));
+    keep.after(...parts.slice(at + 1));
+  }
   function render() {
     if (!open) return;
     renderTop();
@@ -43221,7 +43261,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
   const leaveLink = () => button(t("duel.leave"), "duel-link", leaveMatch);
 
   function renderSignedOut() {
-    panel.replaceChildren(
+    fillPanel(
       head(modeLabel(startSize), t(startSize > 2 ? "duel.party.signInTitle" : "duel.signInTitle"), t(!isConfigured ? "duel.notSetUp" : startSize > 2 ? "duel.party.signInText" : "duel.signInText")),
       ...(isConfigured ? [button(t("duel.signIn"), "duel-go", onSignIn)] : [])
     );
@@ -43238,7 +43278,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const joinRow = el("div", "duel-join");
     joinRow.append(field, button(t("duel.join"), "duel-go is-small", joinIt));
     const party = startSize > 2;
-    panel.replaceChildren(
+    fillPanel(
       head(modeLabel(startSize), party ? t("duel.party.startTitle", { n: startSize }) : t("duel.startTitle"), party ? t("duel.party.startText", { n: startSize }) : t("duel.startText")),
       button(party ? t("duel.party.create", { n: startSize }) : t("duel.create"), "duel-go", () => send("create", { size: startSize })),
       el("span", "duel-or", t("duel.or")),
@@ -43263,7 +43303,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     }));
     if (navigator.share) actions.append(button(t("duel.share"), "duel-go is-small is-ghost", () => navigator.share({ title: `Expedition ${modeLabel()}`, text: isParty() ? t("duel.party.shareText", { n: seats().length }) : t("duel.shareText"), url: link }).catch(() => {})));
     if (!isParty()) {
-      panel.replaceChildren(head("1V1", t("duel.waitingTitle"), t("duel.waitingText")), code, actions, el("p", "duel-fine", t("duel.waitingNote")), leaveLink());
+      fillPanel(head("1V1", t("duel.waitingTitle"), t("duel.waitingText")), code, actions, el("p", "duel-fine", t("duel.waitingNote")), leaveLink());
       return;
     }
     // A Party: the seats, filling as friends come in; the host can start a Party of 4 with 3.
@@ -43286,7 +43326,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
       parts.push(button(t("duel.party.startNow", { n: filled.length }), "duel-go", () => move({ type: "start" })));
     } else if (me() === "a" && seats().length > PARTY_MIN_START) parts.push(el("p", "duel-fine", t("duel.party.startAt", { n: PARTY_MIN_START })));
     parts.push(el("p", "duel-fine", t("duel.waitingNote")), leaveLink());
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   function renderPick() {
@@ -43301,7 +43341,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     });
     box.push(list);
     if (!mine) box.push(el("p", "duel-fine", t("duel.pickWait")));
-    panel.replaceChildren(...box);
+    fillPanel(...box);
   }
 
   // The question, as each style asks it.
@@ -43366,7 +43406,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const parts = [head(roundKicker(), t(`duel.task.${round.style}`)), questionBlock(round)];
     if (locked) {
       parts.push(lockedNote());
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     const go = button(t("duel.lockIn"), "duel-go", lockIn);
@@ -43418,11 +43458,11 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
         parts.push(misses);
       }
       parts.push(el("p", "duel-fine", t("duel.icebergFree")));
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     parts.push(el("p", "duel-fine", t("duel.lastCounts")));
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   function chip(country, className = "") {
@@ -43507,12 +43547,12 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     parts.push(standing);
     if (isParty() && out.includes(me())) {
       parts.push(el("p", "duel-wait", t("duel.party.youreOut")));
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     if (!mine) {
       parts.push(el("p", "duel-wait", t("duel.theirTurn", { name: nameOf(turn) })));
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     if (!(local.bid > high)) local.bid = null;
@@ -43526,7 +43566,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     go.disabled = !local.bid;
     const pass = button(leader ? (isParty() ? t("duel.party.passOut") : t("duel.letThem", { name: nameOf(leader) })) : t("duel.pass"), "duel-go is-small is-ghost", () => move({ type: "pass" }));
     parts.push(el("p", "duel-wait is-turn", leader ? t("duel.yourTurnRaise", { n: high }) : t("duel.yourTurnFirst")), el("p", "duel-hint", t("duel.bidHint")), grid, go, pass);
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   // The question card, in the middle: who picked which category, and the question. The
@@ -43540,7 +43580,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const ready = s.ready[me()];
     const go = button(ready ? waitingLabel() : t("duel.continue"), "duel-go", () => move({ type: "ready" }));
     go.disabled = ready;
-    panel.replaceChildren(
+    fillPanel(
       head(roundKicker(), t(`duel.intro.${round.style}`)),
       timeChip(round.style),
       picked,
@@ -43561,7 +43601,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
   let versus = null; // { node, matchId }
   function renderVersus() {
     const s = state();
-    panel.replaceChildren();
+    fillPanel();
     if (!versus || versus.matchId !== match.id) {
       versus?.node.remove();
       versus = { node: el("div", `duel-versus is-in${isParty() ? " is-party" : ""}`), matchId: match.id };
@@ -43751,7 +43791,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
       parts.push(el("p", "duel-hint", t("duel.nameHint")));
       parts.push(countryEntry(nameCountry, t("duel.typeName"), !ready));
     } else parts.push(el("p", "duel-wait", t("duel.watchNaming")));
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   // -------------------------------------------------------------------------
@@ -43947,7 +43987,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
         side.append(el("span", "duel-kicker", label(who)), el("strong", "duel-count", String((r[who]?.countries || []).length)), el("small", "duel-detail", t("duel.paintedCountries")));
         counts.append(side);
       }
-      panel.replaceChildren(head(roundKicker(), t("duel.paintReveal")), counts);
+      fillPanel(head(roundKicker(), t("duel.paintReveal")), counts);
       return;
     }
     const verdict = r.winner === me() ? t("duel.youWin") : r.winner ? t("duel.theyWin", { name: nameOf(r.winner) }) : t("duel.draw");
@@ -43973,7 +44013,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const next = button(ready ? waitingLabel() : s.round >= DUEL_ROUNDS.length - 1 ? t("duel.seeFinal") : t("duel.next"), "duel-go", () => move({ type: "ready" }));
     next.disabled = ready;
     parts.push(next);
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   // After the match, a screen of its own in two pages (18 November 2026, the standard of the
@@ -44047,7 +44087,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     }, { passive: true });
     const actions = el("div", "duel-actions");
     actions.append(...doneActions(2));
-    panel.replaceChildren(pages, dots, actions);
+    fillPanel(pages, dots, actions);
   }
 
   // Under both end screens: REMATCH and BACK TO THE LOBBY (the lobby on the VERSUS card),
@@ -44140,7 +44180,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const size = seats().length;
     const actions = el("div", "duel-actions");
     actions.append(...doneActions(size));
-    panel.replaceChildren(pages, dots, actions);
+    fillPanel(pages, dots, actions);
   }
 
   // The match in a few lines to send a friend: the score, and a square per round in the
