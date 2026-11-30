@@ -2671,6 +2671,7 @@ h1, h2, h3 { font-weight: normal; }
   --accent-soft: rgba(255, 77, 94, 0.14);
 }
 [data-mode="daily"] .mode-chip { color: #ff4d5e; }
+#statsModal[data-mode="versus"] { --accent: #c58cff; --accent-hover: #d6adff; --accent-soft: rgba(197, 140, 255, 0.14); }
 .archive-mode-tabs .overview-tab[data-mode="daily"][aria-selected="true"] { background: #ff4d5e; }
 
 /* Drop a Pin: the question, your pin, and after LOCK IN the place and how far off you were. */
@@ -6162,6 +6163,15 @@ h1, h2, h3 { font-weight: normal; }
   .ptd-search { flex: 1; width: auto; }
 }
 
+/* Pixel icons in front of a button's text, instead of emoji (30 November 2026, team request). */
+.px-swords::before, .px-mail::before {
+  content: ""; display: inline-block; width: 2.2em; height: 2.2em; margin: -0.5em 0.7em -0.5em 0; vertical-align: -0.62em;
+  background: center / contain no-repeat; image-rendering: pixelated; flex: none;
+}
+.px-swords::before { background-image: var(--px-swords); }
+.px-mail::before { background-image: var(--px-mail); }
+.px-swords:empty::before, .px-mail:empty::before { margin-right: 0; }
+
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
@@ -6228,7 +6238,7 @@ h1, h2, h3 { font-weight: normal; }
             <!-- VERSUS: invite friends or crewmates straight into a match (live-invite.js), and
                  join with a code, on one row under the mode tiles. -->
             <div class="hero-versus-row" id="heroVersusRow">
-              <button class="hero-side hero-invite" id="heroInvite" type="button" hidden data-i18n-attr="aria-label:live.button"><span class="hero-invite-long" data-i18n="live.button">✉ INVITE FRIENDS</span><span class="hero-invite-short" data-i18n="live.buttonShort">✉ INVITE</span></button>
+              <button class="hero-side hero-invite" id="heroInvite" type="button" hidden data-i18n-attr="aria-label:live.button"><span class="hero-invite-long px-mail" data-i18n="live.button">INVITE FRIENDS</span><span class="hero-invite-short px-mail" data-i18n="live.buttonShort">INVITE</span></button>
               <div class="hero-join" id="heroJoin" hidden>
                 <input class="hero-join-field" id="heroJoinField" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:lobby.codePlaceholder;aria-label:lobby.codePlaceholder">
                 <button class="hero-side" id="heroJoinGo" type="button" data-i18n="duel.join">JOIN</button>
@@ -6858,7 +6868,7 @@ h1, h2, h3 { font-weight: normal; }
           <div class="end-versus" id="endVersus" hidden></div>
           <div class="crew-invite" id="endCrew" hidden></div>
           <button class="btn btn-primary end-share" id="copyResultBtn" type="button">COPY RESULT</button>
-          <button class="btn btn-secondary end-challenge" id="challengeBtn" type="button" hidden data-i18n="challenge.button">⚔ CHALLENGE A FRIEND</button>
+          <button class="btn btn-secondary end-challenge px-swords" id="challengeBtn" type="button" hidden data-i18n="challenge.button">CHALLENGE A FRIEND</button>
           <p class="end-next-line"><span id="endNextDay"></span><button class="end-next-page" id="endNextPage" type="button" data-i18n="end.roundsNext">ROUNDS ›</button></p>
         </section>
         <section class="end-page end-more" aria-label="Your rounds" data-i18n-attr="aria-label:end.yourRoundsLabel">
@@ -6998,6 +7008,7 @@ h1, h2, h3 { font-weight: normal; }
       <div class="overview-tabs archive-mode-tabs" id="statsModeTabs" role="tablist" aria-label="Mode" data-i18n-attr="aria-label:archive.mode">
         <!-- One game since 25 November 2026: Daily. The old tabs stay hidden (their code still works). -->
         <button class="overview-tab" type="button" role="tab" data-mode="daily" data-i18n="mode.daily.short">DAILY</button>
+        <button class="overview-tab" type="button" role="tab" data-mode="versus" data-i18n="menu.versus">VERSUS</button>
         <button class="overview-tab" type="button" role="tab" data-mode="extremes" hidden>HIGHS &amp; LOWS</button>
         <button class="overview-tab" type="button" role="tab" data-mode="casual" hidden data-i18n="mode.casual.short">CASUAL</button>
       </div>
@@ -7343,6 +7354,8 @@ const EN = {
   "menu.daily": "DAILY",
   "menu.dailySub": "vs the world",
   "menu.versus": "VERSUS",
+  "stats.versusSignIn": "Sign in to play Versus and keep your record here.",
+  "stats.versusShare": "My Expedition Versus: {n} matches, {pct}% won, best match {best}.",
   "menu.versusSub": "live",
   "menu.crewSub": "your friends",
   "menu.today": "TODAY",
@@ -7686,7 +7699,7 @@ const EN = {
   "burst.tab.map": "MAP", "burst.tab.photo": "PHOTO",
   "end.rankMark": "TOP {n}%", "end.rankYou": "YOU · {n}", "end.rankSample": "TOP % · SAMPLE",
   "end.rankYouShort": "YOU {n}%",
-  "live.buttonShort": "✉ INVITE",
+  "live.buttonShort": "INVITE",
   "pin.result": "THE PLACE",
   "hint.pin": "Click to drop your pin · drag to rotate",
   "stage.pin": "PIN",
@@ -8424,7 +8437,7 @@ const EN = {
   "community.nudgeSent": "SENT",
   "community.nudgeHint": "Remind {name} that today's day is waiting",
   "community.nudged": "Nudged {name}.",
-  "community.nudgedYou": p => `🔔 ${p.names} nudged you: today's Highs & Lows is waiting.`,
+  "community.nudgedYou": p => `${p.names} nudged you: today's expedition is waiting.`,
   "community.tapToNudge": "Hasn't played today · tap to nudge",
   "community.nudgedHint": "Hasn't played today · nudged",
   "community.shareTent": "Show my tent to my friends",
@@ -8433,8 +8446,8 @@ const EN = {
   "crew.you": "You",
   "crew.which": "Which crew",
   "crew.all": "All crews",
-  "live.button": "✉ INVITE FRIENDS",
-  "live.crewButton": "⚔ PLAY LIVE",
+  "live.button": "INVITE FRIENDS",
+  "live.crewButton": "PLAY LIVE",
   "live.friendHint": "Play {name} live",
   "live.badge": "VERSUS · LIVE",
   "live.title": "Who do you want to play?",
@@ -8446,9 +8459,9 @@ const EN = {
   "live.crew": "CREW",
   "live.max": "{n} at most.",
   "live.pick": "PICK UP TO {n}",
-  "live.duelWith": "⚔ DUEL {name}",
+  "live.duelWith": "DUEL {name}",
   "live.partyOf": "▶ PARTY OF {n}",
-  "live.inviteN": "✉ INVITE {n}",
+  "live.inviteN": "INVITE {n}",
   "live.cancel": "CANCEL",
   "live.sent": "Invite sent to {names}. They'll see it when they're on the menu.",
   "live.full": "Your lobby is full.",
@@ -8510,8 +8523,8 @@ const EN = {
   "crew.inviteText": "Make a group with friends or colleagues: see each other's picks after every round and race for the month.",
   "crew.makeOne": "MAKE A CREW ›",
   "crew.signIn": "SIGN IN FOR A CREW ›",
-  "challenge.button": "⚔ CHALLENGE A FRIEND",
-  "challenge.shareText": "I got {score} on Expedition {day} (Highs & Lows). Can you beat me?",
+  "challenge.button": "CHALLENGE A FRIEND",
+  "challenge.shareText": "I got {score} on Expedition: {day}. Can you beat me?",
   "challenge.copied": "Challenge link copied. Send it to a friend!",
   "challenge.signInFirst": "Sign in to send a challenge.",
   "challenge.notFound": "That challenge link doesn't work any more.",
@@ -9263,6 +9276,8 @@ const NL = {
   "menu.daily": "DAGELIJKS",
   "menu.dailySub": "tegen de wereld",
   "menu.versus": "VERSUS",
+  "stats.versusSignIn": "Log in om Versus te spelen en je record hier te bewaren.",
+  "stats.versusShare": "Mijn Expedition Versus: {n} matches, {pct}% gewonnen, beste match {best}.",
   "menu.versusSub": "live",
   "menu.crewSub": "je vrienden",
   "menu.today": "VANDAAG",
@@ -9606,7 +9621,7 @@ const NL = {
   "burst.tab.map": "KAART", "burst.tab.photo": "FOTO",
   "end.rankMark": "TOP {n}%", "end.rankYou": "JIJ · {n}", "end.rankSample": "TOP % · VOORBEELD",
   "end.rankYouShort": "JIJ {n}%",
-  "live.buttonShort": "✉ NODIG UIT",
+  "live.buttonShort": "NODIG UIT",
   "pin.result": "DE PLEK",
   "hint.pin": "Klik om je speld te prikken · sleep om te draaien",
   "stage.pin": "SPELD",
@@ -10367,7 +10382,7 @@ const NL = {
   "community.nudgeSent": "GEPORD",
   "community.nudgeHint": "Laat {name} weten dat de dag van vandaag wacht",
   "community.nudged": "{name} gepord.",
-  "community.nudgedYou": p => `🔔 ${p.names} ${p.n === 1 ? "port" : "porren"} je: Highs & Lows van vandaag wacht.`,
+  "community.nudgedYou": p => `${p.names} ${p.n === 1 ? "port" : "porren"} je: de expeditie van vandaag wacht.`,
   "community.tapToNudge": "Nog niet gespeeld · tik om te poren",
   "community.nudgedHint": "Nog niet gespeeld · gepord",
   "community.shareTent": "Toon mijn tent aan mijn vrienden",
@@ -10376,8 +10391,8 @@ const NL = {
   "crew.you": "Jij",
   "crew.which": "Welke crew",
   "crew.all": "Alle crews",
-  "live.button": "✉ NODIG VRIENDEN UIT",
-  "live.crewButton": "⚔ SPEEL LIVE",
+  "live.button": "NODIG VRIENDEN UIT",
+  "live.crewButton": "SPEEL LIVE",
   "live.friendHint": "Speel live tegen {name}",
   "live.badge": "VERSUS · LIVE",
   "live.title": "Tegen wie wil je spelen?",
@@ -10389,9 +10404,9 @@ const NL = {
   "live.crew": "CREW",
   "live.max": "Hoogstens {n}.",
   "live.pick": "KIES ER TOT {n}",
-  "live.duelWith": "⚔ DUEL {name}",
+  "live.duelWith": "DUEL {name}",
   "live.partyOf": "▶ PARTY VAN {n}",
-  "live.inviteN": "✉ NODIG {n} UIT",
+  "live.inviteN": "NODIG {n} UIT",
   "live.cancel": "ANNULEER",
   "live.sent": "Uitnodiging verstuurd naar {names}. Ze zien hem als ze in het menu zijn.",
   "live.full": "Je lobby is vol.",
@@ -10453,8 +10468,8 @@ const NL = {
   "crew.inviteText": "Maak een groep met vrienden of collega's: zie na elke ronde elkaars keuzes en strijd om de maand.",
   "crew.makeOne": "MAAK EEN CREW ›",
   "crew.signIn": "LOG IN VOOR EEN CREW ›",
-  "challenge.button": "⚔ DAAG EEN VRIEND UIT",
-  "challenge.shareText": "Ik haalde {score} op Expedition {day} (Highs & Lows). Kun jij beter?",
+  "challenge.button": "DAAG EEN VRIEND UIT",
+  "challenge.shareText": "Ik haalde {score} op Expedition: {day}. Kun jij beter?",
   "challenge.copied": "Uitdaging gekopieerd. Stuur hem naar een vriend!",
   "challenge.signInFirst": "Log in om iemand uit te dagen.",
   "challenge.notFound": "Die uitdaging werkt niet meer.",
@@ -21016,6 +21031,18 @@ class PixelGlobe {
   }
 
   // Hide the click circles on the far side of the globe (they're drawn without depth).
+  // Pins skip the depth test, so hide one whose spot has turned to the far side of the globe.
+  cullPins() {
+    const pins = this.markers.filter(marker => marker.pin);
+    if (!pins.length) return;
+    this.globeGroup.updateMatrixWorld();
+    const world = new THREE.Vector3();
+    pins.forEach(marker => {
+      world.copy(marker.ground).applyMatrix4(this.globeGroup.matrixWorld);
+      marker.label.visible = world.clone().normalize().dot(this.camera.position.clone().sub(world).normalize()) > 0.02;
+    });
+  }
+
   cullClickHelpers() {
     if (!this.clickHelpersShown) return;
     this.globeGroup.updateMatrixWorld();
@@ -21058,7 +21085,9 @@ class PixelGlobe {
     hitTarget.position.copy(pos);
     this.globeGroup.add(hitTarget);
     const texture = pin ? this.createPinTexture(colorHex, number) : this.createNumberTexture(number, colorHex);
-    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthWrite: false }));
+    // A pin is drawn over the globe (30 November 2026: seen off-centre, its upright sprite
+    // dipped into the sphere and the earth cut off its head); cullPins hides it on the far side.
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthWrite: false, depthTest: !pin }));
     if (pin) label.center.set(0.5, texture.tipY);
     label.renderOrder = 4;
     this.globeGroup.add(label);
@@ -21464,6 +21493,7 @@ class PixelGlobe {
     this.lastRender = now;
     this.stats.renders += 1;
     this.cullClickHelpers();
+    this.cullPins();
     this.renderer.render(this.scene, this.camera);
     this.updateLabels();
   }
@@ -39605,6 +39635,11 @@ function computeCasualStats(played) {
   };
 }
 
+// The VERSUS tab of Your stats (30 November 2026, team request): engine.js fills it from your
+// finished matches (fill(body) returns the share text, or "" when there's nothing yet).
+let versusStatsFill = null;
+function setVersusStatsFill(fill) { versusStatsFill = fill; }
+
 function initializePlayerStats({ getDays, getDayRecord, openArchive }) {
   const archiveModal = () => document.getElementById("archiveModal");
   const modal = document.getElementById("statsModal");
@@ -39616,6 +39651,11 @@ function initializePlayerStats({ getDays, getDayRecord, openArchive }) {
   const render = () => {
     modal.dataset.mode = mode;
     tabs.forEach(tab => tab.setAttribute("aria-selected", String(tab.dataset.mode === mode)));
+    if (mode === "versus") {
+      shareText = versusStatsFill?.(body, render) || "";
+      document.getElementById("statsShare").disabled = !shareText;
+      return;
+    }
     const dates = everyDateUntilToday(getDays()[0]);
     // (A date without a day in this mode has no record.)
     const records = [...new Set([...getDays(), ...dates])].map(dateKey => {
@@ -39750,7 +39790,7 @@ function initializePlayerStats({ getDays, getDayRecord, openArchive }) {
   });
 }
 
-return { createDistributionChart, initializeHistoryScreens, computePlayerStats };
+return { createDistributionChart, initializeHistoryScreens, computePlayerStats, setVersusStatsFill };
 })();
 
 // ---- camp-items.js
@@ -40653,6 +40693,8 @@ async function openLivePicker({ preselect = [] } = {}) {
     go.disabled = !n;
     const first = contacts.find(contact => picked.has(contact.user_id))?.display_name || "";
     go.textContent = !n ? t("live.pick", { n: max }) : inLobby ? t("live.inviteN", { n }) : n === 1 ? t("live.duelWith", { name: first }) : t("live.partyOf", { n: n + 1 });
+    go.classList.toggle("px-mail", Boolean(n) && inLobby);
+    go.classList.toggle("px-swords", n === 1 && !inLobby);
   }
   update();
 
@@ -41501,7 +41543,7 @@ function initializeCommunity({ globe, getDays, today, dayLabel, getOrigin = null
     const list = element("ul", "community-friends");
     state.friends.forEach(friend => {
       const row = element("li");
-      const versus = button("community-versus", "⚔", () => openLivePicker({ preselect: [friend.user_id] }));
+      const versus = button("community-versus px-swords", "", () => openLivePicker({ preselect: [friend.user_id] }));
       versus.title = t("live.friendHint", { name: friend.display_name });
       row.append(element("span", "", friend.display_name), versus, button("community-remove", "×", async () => {
         if (!confirm(t("community.removeConfirm", { name: friend.display_name }))) return;
@@ -41639,7 +41681,7 @@ function initializeCommunity({ globe, getDays, today, dayLabel, getOrigin = null
       state.groupId = null;
       await render(true);
     });
-    tools.append(addSelect, button("community-leave crew-live", t("live.crewButton"), () => openLivePicker()), leave);
+    tools.append(addSelect, button("community-leave crew-live px-swords", t("live.crewButton"), () => openLivePicker()), leave);
     card.append(head, tools, createTodayStrip(people, me, options), createGroupInvite(group, people.length));
     if (manages) card.appendChild(createGroupSettings(group, people, me));
 
@@ -42501,7 +42543,7 @@ function button(className, text, onClick) {
 // mainMode: the game challenges are for; dayName(date): "Day 24"; scoreOf(date): your
 // finished score that day or null; play(date): start that day; syncDay(date): send that
 // day to the account (awaited before a challenge is made); signIn(): open sign-in.
-function initChallenges({ mainMode, dayName, scoreOf, play, syncDay, signIn }) {
+function initChallenges({ mainMode, dayName, dayTitle = dayName, scoreOf, play, syncDay, signIn }) {
   // A challenge link: kept for its day, then the card.
   const code = new URLSearchParams(location.search).get("challenge");
   if (code) {
@@ -42600,7 +42642,7 @@ function initChallenges({ mainMode, dayName, scoreOf, play, syncDay, signIn }) {
       return;
     }
     const link = `${location.origin}${location.pathname}?challenge=${challengeCode}`;
-    const text = t("challenge.shareText", { score: fmt(total), day: dayName(date) });
+    const text = t("challenge.shareText", { score: fmt(total), day: dayTitle(date) });
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
       try { await navigator.share({ text, url: link }); return; } catch (error) { if (error.name === "AbortError") return; }
     }
@@ -47227,7 +47269,7 @@ const { initPlaytestDashboard } = __modules["playtest-dashboard.js"];
 const { ROUND_PICTURES } = __modules["round-pictures.js"];
 const { CLUES } = __modules["clues.js"];
 const { sounds } = __modules["audio.js"];
-const { createDistributionChart, initializeHistoryScreens } = __modules["screens.js"];
+const { createDistributionChart, initializeHistoryScreens, setVersusStatsFill } = __modules["screens.js"];
 const { RANK_TIERS, formatTopPercent, getDayStats, getMonthBadge, getTopPercent, scoreAtTopPercent } = __modules["community.js"];
 const { initializeCommunity } = __modules["social.js"];
 const { initChallenges } = __modules["challenge.js"];
@@ -47389,6 +47431,18 @@ function swordsGrid() {
 }
 function versusIconSvg() { return gridSvg(swordsGrid()); }
 function versusIconCanvas(scale = 1) { return gridCanvas(swordsGrid(), scale); }
+// A plain envelope (invite), drawn like the other icons.
+function mailGrid() {
+  return pixelGrid(16, dot => {
+    for (let y = 3; y <= 12; y++) for (let x = 1; x <= 14; x++) dot(x, y, y === 12 || x === 14 ? "#b9c2dd" : "#eef2fb");
+    for (let i = 0; i <= 6; i++) { dot(1 + i, 3 + i, "#8a96b0"); dot(14 - i, 3 + i, "#8a96b0"); }
+  });
+}
+// The pixel icons as CSS images (30 November 2026, team request: no emoji in the game):
+// .px-swords and .px-mail put them in front of a button's text.
+const cssIcon = g => `url("data:image/svg+xml,${encodeURIComponent(gridSvg(g).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
+document.documentElement.style.setProperty("--px-swords", cssIcon(swordsGrid()));
+document.documentElement.style.setProperty("--px-mail", cssIcon(mailGrid()));
 const versusDockArt = document.getElementById("versusDockArt");
 if (versusDockArt) versusDockArt.innerHTML = versusIconSvg();
 // The day being played: today, or an unplayed past day opened from the archive, in one
@@ -51003,7 +51057,7 @@ function renderHero() {
   card.classList.toggle("is-archive", Boolean(date));
   const ribbon = date ? t("common.day", { n: getPuzzleNumber(date) }).toUpperCase()
     : daily ? `${t("menu.today")} · ${t("common.day", { n: getPuzzleNumber(today) }).toUpperCase()}`
-    : key === "duel" ? t("menu.versusRibbon") : "";
+    : "";
   setText("heroRibbon", ribbon);
   document.getElementById("heroRibbon").hidden = !ribbon;
   document.getElementById("heroArt").replaceChildren(heroArtFor(key));
@@ -51125,7 +51179,7 @@ function renderLobby(card) {
   const host = you === "a";
   const missing = seats.length - filled.length;
   card.classList.add("is-lobby");
-  setText("heroRibbon", `${party ? t("duel.party.label", { n: seats.length }) : "1V1"} · ${t("menu.versusRibbon")}`);
+  setText("heroRibbon", party ? t("duel.party.label", { n: seats.length }) : "1V1");
   document.getElementById("heroRibbon").hidden = false;
   setText("heroTitle", party ? t("lobby.waitingFor", { n: missing }) : t("lobby.waitingFriend"));
   setText("heroText", party ? t("lobby.text") : t("duel.waitingText"));
@@ -51515,6 +51569,42 @@ function renderVersusStats() {
     ...(record.parties ? [line(t("lobby.parties"), t("lobby.partiesLine", { n: num(record.parties), w: num(record.partyWins) }))] : []),
     note);
 }
+// The VERSUS tab of Your stats: the same record as YOUR VERSUS, in the stats' own layout.
+setVersusStatsFill((body, again) => {
+  const make = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? "" });
+  if (!getUser()) { body.replaceChildren(make("p", "player-stats-empty", t("stats.versusSignIn"))); return ""; }
+  if (!versusHistory) {
+    body.replaceChildren(make("p", "player-stats-empty", "…"));
+    loadVersusHistory().then(() => { if (document.getElementById("statsModal").dataset.mode === "versus") again(); });
+    return "";
+  }
+  const record = versusRecord(versusHistory.rows, getUser().id);
+  if (!record) { body.replaceChildren(make("p", "player-stats-empty", t("lobby.firstMatch"))); return ""; }
+  const pct = Math.round(100 * record.wins / record.matches);
+  const streak = record.streak ? `${t(`duel.vs.${record.streak.kind.toLowerCase()}`)}${record.streak.n}` : "–";
+  const numbers = make("div", "player-stats-numbers");
+  [[t("lobby.matches"), num(record.matches)], [t("lobby.won"), `${pct}%`], [t("lobby.streak"), streak], [t("lobby.best"), num(record.best)]].forEach(([label, value]) => {
+    const tile = make("div", "player-stat");
+    tile.append(make("span", "", label.toUpperCase()), make("strong", "", value));
+    numbers.append(tile);
+  });
+  const lines = make("ul", "player-stats-lines");
+  const line = (label, content) => {
+    const item = make("li", "");
+    item.append(make("span", "player-stats-label", label), typeof content === "string" ? make("span", "", content) : content);
+    lines.append(item);
+  };
+  const pips = make("span", "lobby-pips");
+  record.last.forEach(result => pips.append(make("i", result.size > 2 ? "is-p" : result.won ? "is-w" : result.drew ? "is-d" : "is-l", result.size > 2 ? String(result.place) : result.won ? t("duel.vs.w") : result.drew ? t("duel.vs.d") : t("duel.vs.l"))));
+  line(t("lobby.lastFive"), pips);
+  line(t("lobby.avg"), num(record.avg));
+  if (record.bestStyle) line(t("lobby.bestRound"), t("lobby.roundStyle", { n: DUEL_ROUNDS.indexOf(record.bestStyle) + 1, style: t(`duel.style.${record.bestStyle}`) }));
+  if (record.parties) line(t("lobby.parties"), t("lobby.partiesLine", { n: num(record.parties), w: num(record.partyWins) }));
+  const scroll = make("div", "player-stats-scroll");
+  scroll.append(lines);
+  body.replaceChildren(numbers, scroll);
+  return [t("stats.versusShare", { n: num(record.matches), pct, best: num(record.best) }), SHARE_URL].join("\n");
+});
 document.getElementById("versusStatsToggle").addEventListener("click", () => {
   sounds.playClick();
   const panel = document.getElementById("versusStats");
@@ -52751,6 +52841,8 @@ crewCard = initCrewCard({ syncDay: syncDayToAccount, openCrew: () => community?.
 challenges = initChallenges({
   mainMode: MAIN_MODE,
   dayName: dateKey => t("common.day", { n: getPuzzleNumber(dateKey) }),
+  // The day's own name for the share text ("Upstream"), without its number or the mode.
+  dayTitle: dateKey => getDayInfo(dateKey, MAIN_MODE)?.name || t("common.day", { n: getPuzzleNumber(dateKey) }),
   scoreOf: dateKey => getDayRecord(dateKey, MAIN_MODE).score,
   play: dateKey => { if (!lobbyBlocks()) enterGameView(dateKey, MAIN_MODE); },
   syncDay: dateKey => syncDayToAccount(dateKey),
