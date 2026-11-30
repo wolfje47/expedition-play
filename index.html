@@ -4150,6 +4150,15 @@ h1, h2, h3 { font-weight: normal; }
 .duel-tiers { display: grid; gap: 4px; }
 .duel-tier b { display: inline-block; min-width: 3.2em; color: #5cd26a; font: 13px var(--font-mono); }
 .duel-chip.is-wrong { border-color: rgba(255, 107, 125, 0.5); color: #ff6b7d; }
+/* Bid It's strikes (28 November 2026): three boxes, a red ✕ in each one used. */
+.duel-strikes { display: grid; gap: 8px; justify-items: center; }
+.duel-strike-boxes { display: flex; gap: 8px; }
+.duel-strike { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid rgba(255, 107, 125, 0.45); border-radius: 6px; background: rgba(255, 107, 125, 0.06); color: #ff6b7d; }
+.duel-strike svg { width: 21px; height: 21px; }
+.duel-strike.is-used { border-color: #ff6b7d; background: rgba(255, 107, 125, 0.22); }
+.duel-strike.is-new { animation: duel-strike-in 0.35s steps(4); }
+@keyframes duel-strike-in { from { transform: scale(1.6); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .duel-strike.is-new { animation: none; } }
 .duel-answer-value { color: #5cd26a; font: 700 22px var(--font-mono); }
 .duel-source { color: var(--muted); font: 12px var(--font-body); }
 .duel-toggle { display: flex; gap: 6px; }
@@ -5382,6 +5391,168 @@ h1, h2, h3 { font-weight: normal; }
 #versusDockArt svg { width: 32px; height: 32px; }
 .hero-art-sprite.is-swords { display: grid; place-items: center; }
 .hero-art-sprite.is-swords svg { width: 48px; height: 48px; }
+
+/* ===== The playtest (26 November 2026, playtest.js; only with ?playtest) =====
+   A welcome screen (language, how a Daily day works, START), PLAY ANOTHER DAY or GIVE
+   FEEDBACK under each day's end screen, and the feedback form, designed in
+   mockups/playtest-feedback/. In Daily red. */
+.playtest-screen {
+  --accent: #ff4d5e; --accent-hover: #ff7a86; --accent-soft: rgba(255, 77, 94, 0.14);
+  position: fixed; inset: 0; z-index: 600; overflow-y: auto; overscroll-behavior: contain;
+  background: radial-gradient(1200px 600px at 50% -10%, rgba(255, 77, 94, 0.16), transparent 60%), #0a0f1d;
+  color: var(--text); font: 400 16px/1.5 var(--font-body);
+}
+.playtest-brand { display: block; font: 12px var(--font-display); letter-spacing: var(--ls-pixel); }
+.playtest-badge { display: block; margin-top: 6px; color: var(--accent); font: 9px var(--font-display); letter-spacing: var(--ls-pixel); }
+
+/* the welcome screen */
+#playtestWelcome { display: grid; place-items: start center; padding: calc(env(safe-area-inset-top, 0px) + 24px) 16px calc(env(safe-area-inset-bottom, 0px) + 24px); }
+.playtest-card {
+  width: min(640px, 100%); display: grid; gap: 16px; padding: 24px;
+  background: var(--glass); border: 1px solid var(--glass-line); border-radius: 18px; box-shadow: var(--glass-shine), var(--glass-shadow);
+}
+.playtest-head { display: flex; align-items: center; gap: 12px; }
+.playtest-langs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.playtest-langs button {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: 12px; background: var(--glass-fill); color: var(--muted);
+  font: 600 16px var(--font-body); cursor: pointer;
+}
+.playtest-langs button img { width: 28px; height: 20px; border-radius: 3px; object-fit: cover; }
+.playtest-langs button:hover { border-color: var(--muted); color: var(--text); }
+.playtest-langs button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.playtest-card h1 { margin: 4px 0 0; font: 16px/1.5 var(--font-display); letter-spacing: var(--ls-pixel); color: var(--gold); }
+.playtest-intro { margin: 0; color: var(--muted); }
+.playtest-rules { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--glass-line); border-radius: 14px; background: rgba(0, 0, 0, 0.18); }
+.playtest-rules h2 { margin: 0; color: var(--muted); font: 9px/1.6 var(--font-display); letter-spacing: var(--ls-pixel); }
+.playtest-rules ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.playtest-rules li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+.playtest-rules li > b {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px;
+  background: color-mix(in srgb, var(--round-color) 18%, transparent); border: 1px solid color-mix(in srgb, var(--round-color) 55%, transparent);
+  color: var(--round-color); font: 9px var(--font-display);
+}
+.playtest-rules li strong { display: block; font-weight: 600; }
+.playtest-rules li span { display: block; color: var(--muted); font-size: 14px; }
+.playtest-foot { margin: 0; color: var(--muted); font-size: 14px; }
+.playtest-actions, .pt-actions { display: grid; gap: 10px; }
+.playtest-actions .btn, .pt-actions .btn, .playtest-end .btn { min-height: 50px; font-size: 10px; }
+
+/* after a day: above HOME */
+.playtest-end { display: grid; gap: 10px; width: min(560px, 100%); justify-self: center; }
+.playtest-end[hidden] { display: none; }
+.playtest-end p { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
+.playtest-end p strong { color: var(--text); }
+.playtest-end-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.playtest-link { justify-self: center; padding: 6px 4px; border: 0; background: none; color: var(--muted); font: 14px var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.playtest-link:hover { color: var(--text); }
+@media (max-width: 760px) {
+  /* One row, as low as HOME and ARCHIVE: the standing journey above takes what's left. */
+  .playtest-end { width: auto; justify-self: stretch; padding: 0 16px; }
+  .playtest-end-buttons { gap: 10px; }
+  .playtest-end .btn { min-height: 46px; padding: 0 8px; font-size: 9px; }
+  .playtest-end p { display: none; }
+}
+/* The end screen's standing journey keeps its shape (27 November 2026, found in the
+   playtest): on a short phone screen its box can be lower than the 240 art pixels the scene
+   needs, and "fill" squashed the mountain; now it scales down and stays in the middle. */
+#victoryModal .end-climb-chart .journey.is-tall { object-fit: contain; }
+
+/* the form */
+.pt-top {
+  position: sticky; top: 0; z-index: 2; padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 0;
+  background: rgba(10, 15, 29, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-line);
+}
+.pt-top-row { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.pt-langs { margin-left: auto; display: flex; gap: 4px; }
+.pt-langs button { padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; color: var(--muted); font: 9px var(--font-display); letter-spacing: var(--ls-pixel); cursor: pointer; }
+.pt-langs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pt-top .modal-close { flex: none; }
+.pt-progress { max-width: 760px; margin: 0 auto; height: 4px; background: var(--line); border-radius: 2px 2px 0 0; overflow: hidden; }
+.pt-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.pt-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px calc(env(safe-area-inset-bottom, 0px) + 40px); }
+.pt-card { margin-bottom: 16px; padding: 20px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: 16px; box-shadow: var(--glass-shine), var(--glass-shadow); }
+.pt-hero h1, .pt-thanks h1 { margin: 0 0 14px; font: 16px/1.5 var(--font-display); letter-spacing: var(--ls-pixel); }
+.pt-hero p { margin: 0 0 10px; color: var(--muted); }
+.pt-hero p strong { color: var(--text); }
+.pt-tip { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: rgba(255, 212, 92, 0.07); color: var(--muted); font-size: 14px; }
+.pt-tip b { color: var(--gold); font-weight: 600; }
+.pt-played { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pt-chip { padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--muted); font: 12px var(--font-mono); }
+.pt-chip b { color: var(--text); }
+.pt-sec-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.pt-num {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px;
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); font: 9px var(--font-display);
+}
+.pt-card.is-done .pt-num { background: rgba(92, 242, 138, 0.14); border-color: rgba(92, 242, 138, 0.45); color: var(--t-correct); }
+.pt-sec-head h2 { margin: 4px 0 0; font: 12px/1.6 var(--font-display); letter-spacing: var(--ls-pixel); text-transform: uppercase; }
+.pt-desc { margin: 0 0 16px 40px; color: var(--muted); font-size: 14px; }
+.pt-label { display: block; margin-bottom: 8px; color: var(--muted); font: 9px/1.6 var(--font-display); letter-spacing: var(--ls-pixel); text-transform: uppercase; }
+.pt-opt { margin-left: 6px; color: var(--faint); font: 400 12px var(--font-body); letter-spacing: 0; text-transform: none; }
+.pt-field { display: block; margin-bottom: 14px; }
+.playtest-form input[type="text"], .playtest-form input[type="email"], .playtest-form textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; outline: none;
+  background: var(--glass-fill); color: var(--text); font: 16px/1.5 var(--font-body);
+}
+.playtest-form input:focus, .playtest-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.playtest-form textarea { min-height: 96px; resize: vertical; }
+.playtest-form textarea.pt-review { min-height: 150px; }
+.playtest-form ::placeholder { color: var(--faint); }
+.pt-email { margin: 16px 0 0; }
+.pt-q { margin-bottom: 18px; }
+.pt-q:last-child { margin-bottom: 0; }
+.pt-q-text { margin-bottom: 10px; font-weight: 600; }
+.pt-grade { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.pt-grade button {
+  aspect-ratio: 1; min-height: 40px; border: 2px solid var(--line-strong); border-radius: 6px; background: var(--glass-fill);
+  color: var(--muted); font: 700 16px var(--font-mono); cursor: pointer; transition: transform 0.1s;
+}
+.pt-grade button:hover { transform: translateY(-2px); border-color: var(--muted); }
+.pt-grade button.is-on { border-color: transparent; color: #0a0f1d; }
+.pt-grade-scale { display: flex; justify-content: space-between; margin-top: 8px; color: var(--faint); font-size: 12px; }
+.pt-grade-big { min-height: 44px; margin: 8px 0 4px; text-align: center; font: 700 44px/1 var(--font-mono); }
+.pt-grade-word { min-height: 21px; margin-bottom: 10px; text-align: center; color: var(--muted); font-size: 14px; }
+.pt-rate { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.pt-rate button {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 8px; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--glass-fill); color: var(--muted); font: 12px/1.2 var(--font-body);
+}
+.pt-rate button:hover { border-color: var(--muted); }
+.pt-rate .n { color: var(--text); font: 700 16px var(--font-mono); }
+.pt-rate .pips { display: flex; gap: 2px; }
+.pt-rate .pips i { width: 6px; height: 10px; background: var(--line-strong); }
+.pt-rate button.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.pt-rate button.is-on .pips i.f { background: var(--accent); }
+.pt-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-pills button { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--glass-fill); color: var(--muted); font: 14px var(--font-body); cursor: pointer; }
+.pt-pills button:hover { border-color: var(--muted); }
+.pt-pills button.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.pt-pills.is-gold button.is-on { border-color: var(--gold); background: rgba(255, 212, 92, 0.12); }
+.pt-note { margin-top: 16px; }
+.pt-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pt-prompts button { padding: 5px 9px; border: 1px dashed var(--line-strong); border-radius: 6px; background: transparent; color: var(--faint); font: 12px var(--font-body); text-align: left; cursor: pointer; }
+.pt-prompts button:hover { border-color: var(--muted); color: var(--text); }
+.pt-meta { margin-top: 6px; color: var(--faint); font-size: 12px; }
+.pt-nudge.is-good { color: var(--t-correct); }
+.pt-check { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.pt-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.pt-bug-note[hidden] { display: none; }
+.pt-missing { min-height: 21px; margin: 0; text-align: center; color: var(--accent); font-size: 14px; }
+.pt-small { margin: 4px 0 0; text-align: center; color: var(--faint); font-size: 12px; }
+.pt-thanks { display: grid; justify-items: center; gap: 4px; padding: 32px 20px; text-align: center; }
+.pt-thanks p { margin: 0 0 16px; color: var(--muted); }
+.pt-thanks .pt-actions { width: min(360px, 100%); }
+.brand-mark.is-big { width: 64px; height: 64px; }
+@media (max-width: 520px) {
+  .playtest-card { padding: 18px; gap: 14px; }
+  .pt-card { padding: 16px; }
+  .pt-desc { margin-left: 0; }
+  .pt-grade { grid-template-columns: repeat(5, 1fr); }
+  .pt-grade button { aspect-ratio: auto; height: 44px; }
+  .pt-rate button { padding: 8px 2px; font-size: 11px; }
+}
+
 .hero-art-sprite.is-calendar { display: grid; place-items: center; }
 .hero-art-sprite.is-calendar svg { width: 48px; height: 48px; }
 
@@ -5859,6 +6030,136 @@ h1, h2, h3 { font-weight: normal; }
   #victoryModal .end-more { gap: 8px; }
   /* The label above already says SAMPLE. */
   #victoryModal .end-world .sample-note { display: none; }
+}
+
+/* ===== The playtest dashboard (27 November 2026, playtest-dashboard.js; ?dashboard) =====
+   For the team: every answer of the playtest form. Chart colours checked with the dataviz
+   validator on #111830: favourite/least #f0404f/#2a9fc0, too hard/too easy #d9682f/#4a8fe0. */
+#playtestDashboard {
+  --ptd-bar: #f0404f; --ptd-fav: #f0404f; --ptd-least: #2a9fc0; --ptd-hard: #d9682f; --ptd-easy: #4a8fe0; --ptd-mid: #5d6890;
+  --accent: #ff4d5e; --accent-soft: rgba(255, 77, 94, 0.14);
+  position: fixed; inset: 0; z-index: 700; overflow-y: auto; overscroll-behavior: contain;
+  background: radial-gradient(1200px 600px at 50% -10%, rgba(255, 77, 94, 0.12), transparent 60%), #0a0f1d;
+  color: var(--text); font: 400 14px/1.5 var(--font-body);
+}
+#playtestDashboard .mono { font-family: var(--font-mono); }
+#playtestDashboard .dim { color: var(--faint); }
+.ptd-top { position: sticky; top: 0; z-index: 3; padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; background: rgba(10, 15, 29, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-line); }
+.ptd-top-in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ptd-brand { display: flex; align-items: center; gap: 10px; font: 12px var(--font-display); letter-spacing: var(--ls-pixel); }
+.ptd-brand small { display: block; margin-top: 6px; color: var(--accent); font-size: 9px; }
+.ptd-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ptd-seg { display: flex; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 8px; }
+.ptd-seg button { padding: 7px 10px; border: 0; background: transparent; color: var(--muted); font: 12px var(--font-body); cursor: pointer; }
+.ptd-seg button + button { border-left: 1px solid var(--line-strong); }
+.ptd-seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); }
+.ptd-search { width: 170px; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px; outline: none; background: rgba(0, 0, 0, 0.24); color: var(--text); font: 12px var(--font-body); }
+.ptd-search:focus { border-color: var(--accent); }
+.ptd-account { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--faint); font-size: 12px; }
+.ptd-btn { padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; color: var(--muted); font: 12px var(--font-body); cursor: pointer; }
+.ptd-btn:hover:not(:disabled) { border-color: var(--muted); color: var(--text); }
+.ptd-btn:disabled { opacity: 0.4; cursor: default; }
+.ptd-main { max-width: 1240px; margin: 0 auto; padding: 20px 16px calc(env(safe-area-inset-bottom, 0px) + 40px); }
+.ptd-card { min-width: 0; padding: 18px; background: var(--glass); border: 1px solid var(--glass-line); border-radius: 14px; box-shadow: var(--glass-shine), var(--glass-shadow); }
+.ptd-card h2 { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 14px; color: var(--muted); font: 9px/1.6 var(--font-display); letter-spacing: var(--ls-pixel); text-transform: uppercase; }
+.ptd-card h2 span { color: var(--faint); font: 12px var(--font-body); letter-spacing: 0; text-transform: none; }
+.ptd-gap { margin-bottom: 14px; }
+.ptd-message { max-width: 560px; margin: 40px auto; display: grid; gap: 10px; text-align: center; }
+.ptd-message h2 { justify-content: center; color: var(--gold); font-size: 12px; }
+.ptd-message p { margin: 0 0 6px; color: var(--muted); }
+.ptd-message p b { color: var(--text); word-break: break-all; }
+.ptd-message .btn { min-height: 46px; font-size: 10px; }
+.ptd-grid { display: grid; gap: 14px; margin-bottom: 14px; }
+.ptd-kpis { grid-template-columns: repeat(5, 1fr); }
+.ptd-g2 { grid-template-columns: 1.3fr 1fr; }
+.ptd-g4 { grid-template-columns: repeat(4, 1fr); }
+.ptd-kpi .l { color: var(--muted); font: 9px/1.6 var(--font-display); letter-spacing: var(--ls-pixel); text-transform: uppercase; }
+.ptd-kpi .v { margin: 10px 0 4px; font: 700 32px/1.1 var(--font-mono); }
+.ptd-kpi .v small { color: var(--faint); font-size: 16px; font-weight: 400; }
+.ptd-kpi .s { color: var(--faint); font-size: 12px; }
+.ptd-metric { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ptd-metric:first-child { border-top: 0; }
+.ptd-metric .name { font-weight: 600; }
+.ptd-metric .name small { display: block; color: var(--faint); font-size: 12px; font-weight: 400; }
+.ptd-metric .avg { text-align: right; font: 700 20px var(--font-mono); }
+.ptd-metric .avg small { color: var(--faint); font-size: 12px; font-weight: 400; }
+.ptd-track { position: relative; height: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); }
+.ptd-fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; background: var(--ptd-bar); }
+.ptd-dist { display: flex; gap: 2px; height: 12px; overflow: hidden; border-radius: 4px; }
+.ptd-dist span { display: block; height: 100%; }
+.ptd-ticks { display: flex; justify-content: space-between; margin-top: 4px; color: var(--faint); font: 11px var(--font-mono); }
+.ptd-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.ptd-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+.ptd-hist { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; height: 150px; }
+.ptd-hist .col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.ptd-hist .n { min-height: 18px; margin-bottom: 4px; color: var(--muted); font: 12px var(--font-mono); }
+.ptd-hist .b { width: 100%; max-width: 28px; border-radius: 4px 4px 0 0; background: var(--ptd-bar); }
+.ptd-hist-axis { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding-top: 4px; border-top: 1px solid var(--line-strong); color: var(--faint); font: 12px var(--font-mono); text-align: center; }
+.ptd-round { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; padding: 6px 0; }
+.ptd-round .bars { display: flex; flex-direction: column; gap: 2px; }
+.ptd-round .bars div { display: flex; align-items: center; gap: 6px; height: 12px; color: var(--muted); font: 12px var(--font-mono); }
+.ptd-round .bars span { display: block; height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; }
+.ptd-days { max-height: 260px; overflow-y: auto; }
+.ptd-mini h3 { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.ptd-mini + .ptd-mini { margin-top: 16px; }
+.ptd-mini-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 3px 0; }
+.ptd-mini-row .mono { color: var(--muted); }
+.ptd-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ptd-tabs button { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(0, 0, 0, 0.24); color: var(--muted); font: 12px var(--font-body); cursor: pointer; }
+.ptd-tabs button .c { margin-left: 4px; color: var(--faint); font-family: var(--font-mono); }
+.ptd-tabs button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.ptd-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.ptd-note { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(0, 0, 0, 0.24); }
+.ptd-note .head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--faint); font-size: 12px; }
+.ptd-note .head button { padding: 0; border: 0; background: none; color: var(--text); font: 600 14px var(--font-body); cursor: pointer; }
+.ptd-note .head button:hover { text-decoration: underline; }
+.ptd-note .pill, #playtestDashboard .pill { margin-left: auto; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--muted); font: 12px var(--font-mono); white-space: nowrap; }
+.ptd-note p { margin: 0; white-space: pre-wrap; }
+.ptd-empty { margin: 0; padding: 12px 0; color: var(--faint); }
+.ptd-table-wrap { margin: 0 -18px; padding: 0 18px; overflow-x: auto; }
+#playtestDashboard table { width: 100%; min-width: 760px; border-collapse: collapse; }
+#playtestDashboard th, #playtestDashboard td { padding: 9px 8px; border-top: 1px solid var(--line); text-align: left; white-space: nowrap; }
+#playtestDashboard th { border-top: 0; color: var(--muted); font: 9px var(--font-display); letter-spacing: var(--ls-pixel); cursor: pointer; user-select: none; }
+#playtestDashboard th[aria-sort="ascending"]::after { content: " ▲"; color: var(--accent); }
+#playtestDashboard th[aria-sort="descending"]::after { content: " ▼"; color: var(--accent); }
+#playtestDashboard .n { text-align: right; font-family: var(--font-mono); }
+#playtestDashboard tbody tr { cursor: pointer; }
+#playtestDashboard tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
+#playtestDashboard .score { display: inline-block; min-width: 30px; padding: 1px 6px; border-radius: 4px; color: #0a0f1d; font-weight: 700; text-align: center; }
+#playtestDashboard .bug { color: var(--gold); }
+.ptd-scrim { position: fixed; inset: 0; z-index: 4; background: rgba(4, 6, 13, 0.6); }
+.ptd-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 5; width: min(560px, 100%); overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 18px) 20px calc(env(safe-area-inset-bottom, 0px) + 30px); background: #0d1326; border-left: 1px solid var(--glass-line); }
+.ptd-scrim[hidden], .ptd-drawer[hidden], .ptd-tip[hidden] { display: none; }
+.ptd-drawer .head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.ptd-drawer .head > .ptd-btn { margin-left: auto; flex: none; }
+.ptd-drawer h3 { margin: 0; font-size: 20px; }
+.ptd-drawer .meta { margin-top: 2px; color: var(--faint); font-size: 12px; word-break: break-word; }
+.ptd-drawer .nav { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 12px; }
+.ptd-drawer .grade { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.ptd-drawer .grade .big { font: 700 44px/1 var(--font-mono); }
+.ptd-drawer .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.ptd-drawer .chips span { padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--muted); font-size: 12px; }
+.ptd-drawer .chips b { color: var(--text); font-weight: 600; }
+.ptd-drawer .sec { padding: 14px 0; border-top: 1px solid var(--line); }
+.ptd-drawer .sec h4 { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--muted); font: 9px/1.6 var(--font-display); letter-spacing: var(--ls-pixel); text-transform: uppercase; }
+.ptd-drawer .sec h4 .mono { color: var(--text); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.ptd-drawer .sec p { margin: 0; white-space: pre-wrap; }
+.ptd-drawer .sec .none { color: var(--faint); font-style: italic; }
+.ptd-tip { position: fixed; z-index: 6; max-width: 260px; padding: 8px 10px; pointer-events: none; border: 1px solid var(--line-strong); border-radius: 8px; background: #050811; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); font-size: 12px; }
+@media (max-width: 1100px) { .ptd-g4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1000px) {
+  .ptd-kpis { grid-template-columns: repeat(3, 1fr); }
+  .ptd-g2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .ptd-kpis { grid-template-columns: 1fr 1fr; }
+  .ptd-kpis .ptd-kpi:first-child { grid-column: 1 / -1; }
+  .ptd-kpi .v { font-size: 26px; }
+  .ptd-g4 { grid-template-columns: 1fr; }
+  .ptd-metric { grid-template-columns: 1fr 56px; }
+  .ptd-metric .viz { grid-column: 1 / -1; grid-row: 2; }
+  .ptd-account { margin-left: 0; }
+  .ptd-search { flex: 1; width: auto; }
 }
 
 </style>
@@ -8602,7 +8903,7 @@ const EN = {
   "duel.how.pin": "Drop a pin on a place. The closer, the more points.",
   "duel.how.guess": "Guess a country's number. Points drop for every country that lies between your guess and the real value.",
   "duel.how.route": "Travel from one country to another through countries that border each other. The shortest route scores 1,000.",
-  "duel.how.bid": "Take turns bidding how many answers you can name; each raise gives the other player a fresh clock. The highest bidder names them: all of them scores 100 per name, too few loses 100 per name missed. One wrong name ends your turn.",
+  "duel.how.bid": "Take turns bidding how many answers you can name; each raise gives the other player a fresh clock. The highest bidder names them: all of them scores 100 per name, too few loses 100 per name missed. Three wrong names end your turn.",
   "duel.how.paint": "Paint every country that fits. Nothing shows right or wrong until you both lock in.",
   "duel.intro.pin": "Pin it on the globe. Closer is more points.",
   "duel.intro.guess": "Guess the number. Closer is more points.",
@@ -8660,9 +8961,12 @@ const EN = {
   "duel.lastCounts": "If time runs out, your last answer counts (without the speed bonus).",
   "duel.timedOut": "time ran out, last answer",
   "duel.roundShort": "ROUND {n}/{total}",
-  "duel.pts.wrongName": "A wrong name",
+  "duel.pts.wrongName": "{n} wrong names",
   "duel.pts.turnOver": "ends your turn",
-  "duel.wrongEnds": "{name} isn't on the list. Your turn is over.",
+  "duel.wrongEnds": "{name} isn't on the list. Third strike: your turn is over.",
+  "duel.wrongStrike": "{name} isn't on the list. Strike {n} of {total}.",
+  "duel.strikes": "STRIKES",
+  "duel.strikesLabel": "{n} of {total} strikes",
   "duel.wrongWas": "wrong: {name}",
   "duel.task.pin": "Drop your pin",
   "duel.task.guess": "Make your guess",
@@ -8798,9 +9102,140 @@ const EN = {
   "duel.place.2": "2ND",
   "duel.place.3": "3RD",
   "duel.place.4": "4TH",
-  "duel.nameHint": "Type a country or click it on the globe. One wrong name ends your turn.",
+  "duel.nameHint": "Type a country or click it on the globe. {n} wrong names end your turn.",
   "duel.paintReveal": "Here come the countries…",
-  "duel.paintedCountries": "countries painted"
+  "duel.paintedCountries": "countries painted",
+  // Playtest (26 November 2026, playtest.js): the welcome screen, the choice after each day
+  // and the feedback form. Only with ?playtest in the address.
+  "playtest.badge": "PLAYTEST",
+  "playtest.langTitle": "Pick your language",
+  "playtest.welcome": "Welcome, explorer!",
+  "playtest.welcomeBack": "Welcome back, explorer!",
+  "playtest.intro": "Thanks for helping us test Expedition, a daily geography game. Play one day (five rounds, about 10 minutes), then tell us what you think.",
+  "playtest.introBack": "Play another day from the archive, or tell us what you think. Your feedback is what this test is for.",
+  "playtest.howTitle": "HOW A DAY WORKS",
+  "playtest.rule.extreme": "One question about a statistic. Click the country with the highest (or lowest) value. The closer it ranks to #1, the more points.",
+  "playtest.rule.pin": "Drop a pin where the place is. The closer you get, the more points.",
+  "playtest.rule.paint": "Click every country that fits the question. A wrong one costs 200; five wrong and the round ends.",
+  "playtest.rule.mystery": "Guess the country from its clues. Every wrong guess opens a new clue and costs 200.",
+  "playtest.rule.iceberg": "Name one answer to the question. The more niche your answer, the more points. Answers that aren't on the list cost nothing.",
+  "playtest.rulesFoot": "Every round is worth up to 1,000 points. There's no clock: take your time.",
+  "playtest.start": "▶ START THE DAY",
+  "playtest.continue": "▶ CONTINUE THE DAY",
+  "playtest.continueDay": "▶ CONTINUE DAY {n}",
+  "playtest.pickDay": "or pick a day from the archive",
+  "playtest.results": "✓ SEE MY RESULT",
+  "playtest.anotherDay": "▶ PLAY ANOTHER DAY",
+  "playtest.giveFeedback": "✎ GIVE FEEDBACK",
+  "playtest.feedbackSent": "✓ FEEDBACK SENT · ADD MORE",
+  "playtest.endTitle": "Thanks for playing!",
+  "playtest.endText": "Play another day, or tell us what you think. You can do both.",
+  // The form
+  "playtest.title": "How was your expedition?",
+  "playtest.formIntro": "Tycho and Sky read <strong>every</strong> answer. It takes about 5 minutes.",
+  "playtest.tip": "<b>Specific beats general.</b> \"The volcano question in Paint the Map was impossible\" helps us far more than \"too hard\". Name the round, the question, the moment.",
+  "playtest.played": "You played",
+  "playtest.playedDay": "Day {n}",
+  "playtest.unfinished": "unfinished",
+  "playtest.close": "Close",
+  "playtest.s.you": "About you",
+  "playtest.s.you.d": "So we know who said what, and how you played.",
+  "playtest.name": "Your name",
+  "playtest.name.ph": "First name or nickname",
+  "playtest.device": "What did you play on?",
+  "playtest.device.phone": "Phone",
+  "playtest.device.tablet": "Tablet",
+  "playtest.device.computer": "Computer",
+  "playtest.habit": "How often do you play daily puzzle games (Wordle, Connections…)?",
+  "playtest.habit.never": "Never",
+  "playtest.habit.sometimes": "Sometimes",
+  "playtest.habit.weekly": "Every week",
+  "playtest.habit.daily": "Every day",
+  "playtest.geo": "How would you rate your own geography knowledge?",
+  "playtest.geo.1": "Lost without a map",
+  "playtest.geo.2": "Average",
+  "playtest.geo.3": "Pretty good",
+  "playtest.geo.4": "Geography nerd",
+  "playtest.s.overall": "Overall grade",
+  "playtest.s.overall.d": "If Expedition were a school report, what would it get?",
+  "playtest.grade.lo": "1 · not for me",
+  "playtest.grade.hi": "10 · I'm hooked",
+  "playtest.grade.1": "Not for me",
+  "playtest.grade.2": "Not for me",
+  "playtest.grade.3": "Needs a lot of work",
+  "playtest.grade.4": "Needs work",
+  "playtest.grade.5": "Fine",
+  "playtest.grade.6": "Decent",
+  "playtest.grade.7": "Good",
+  "playtest.grade.8": "Really good",
+  "playtest.grade.9": "Great",
+  "playtest.grade.10": "I'm hooked",
+  "playtest.rating": "Your rating",
+  "playtest.notes": "Your notes",
+  "playtest.nudge": "A sentence or two makes this 10× more useful",
+  "playtest.nudgeGood": "Thank you, that's gold",
+  "playtest.noSound": "I played with the sound off",
+  "playtest.q.questions": "Questions",
+  "playtest.q.questions.d": "Quality and appeal: were they interesting, fair and fun to think about?",
+  "playtest.q.questions.r": "Boring|Meh|OK|Good|Loved them",
+  "playtest.q.questions.p": "Which question was the best, and why?|Which one felt unfair or confusing?|Did any answer surprise you?|Was any question worded unclearly?",
+  "playtest.q.questions.ph": "Name the day and round if you can, e.g. 'Day 1 Iceberg: great, I learned something'.",
+  "playtest.q.ux": "User experience",
+  "playtest.q.ux.d": "Did you always know what to do, where to tap, and what happened?",
+  "playtest.q.ux.r": "Lost|Clunky|OK|Smooth|Effortless",
+  "playtest.q.ux.p": "Was anything unclear at the start?|Where did you get stuck?|Was something hard to tap or click?|What did you expect that didn't happen?",
+  "playtest.q.ux.ph": "e.g. 'I didn't see the LOCK IN button on my phone', 'Spinning the globe was fiddly'.",
+  "playtest.q.vibe": "Animations, sound & vibe",
+  "playtest.q.vibe.d": "The look, the sounds, the climb, the journey: did it feel like a world?",
+  "playtest.q.vibe.r": "Flat|Meh|OK|Charming|Love the vibe",
+  "playtest.q.vibe.p": "Which moment felt best?|Was any animation too slow or too long?|Were the sounds nice or annoying?|Did the journey (balloon, mine, …) mean anything to you?",
+  "playtest.q.vibe.ph": "e.g. 'The climb in Highs & Lows is great but I skipped it by day 2'.",
+  "playtest.q.difficulty": "Difficulty & accessibility",
+  "playtest.q.difficulty.d": "Was it the right challenge? Could anyone pick it up?",
+  "playtest.q.difficulty.r": "Way too hard|A bit hard|Just right|A bit easy|Way too easy",
+  "playtest.q.difficulty.p": "Which round was hardest?|Did you feel stupid at any point?|Was text readable (size, contrast)?|Was the language clear for you?",
+  "playtest.q.difficulty.ph": "e.g. 'Mystery Country was perfect, Paint the Map needed a hint'. Mention colour blindness or anything else that got in the way.",
+  "playtest.s.rounds": "The five rounds",
+  "playtest.s.rounds.d": "Pick one of each. Tell us why below.",
+  "playtest.fav": "Favourite round",
+  "playtest.least": "Least favourite round",
+  "playtest.why": "Why?",
+  "playtest.rounds.ph": "What made it fun, or what made it annoying?",
+  "playtest.s.again": "Coming back",
+  "playtest.s.again.d": "The honest answer helps most.",
+  "playtest.tomorrow": "Would you play again tomorrow?",
+  "playtest.friend": "Would you send it to a friend?",
+  "playtest.yes": "Yes",
+  "playtest.maybe": "Maybe",
+  "playtest.no": "No",
+  "playtest.again.n": "What would make you come back every day?",
+  "playtest.again.ph": "Playing with friends, a streak, shorter days, different questions…",
+  "playtest.s.bugs": "Bugs & broken bits",
+  "playtest.s.bugs.d": "Anything that froze, looked wrong, or didn't do what you expected.",
+  "playtest.bugs.none": "Nothing went wrong",
+  "playtest.bugs.some": "Something went wrong",
+  "playtest.bugs.n": "What happened?",
+  "playtest.bugs.ph": "Which day and round, what you did, what you saw.",
+  "playtest.facts": "Did you spot a wrong fact or answer?",
+  "playtest.optional": "optional",
+  "playtest.facts.ph": "e.g. Day 3, Highs & Lows: I'm sure Chile is higher than Peru because…",
+  "playtest.s.review": "Write a mini review :)",
+  "playtest.s.review.d": "Anything at all. Pretend it's an app store review, a text to a friend, or a letter to us.",
+  "playtest.review.ph": "★★★★☆ Would globe again…",
+  "playtest.email": "Email for follow-up questions",
+  "playtest.email.ph": "Only if we may ask you more",
+  "playtest.send": "SEND FEEDBACK",
+  "playtest.sending": "SENDING…",
+  "playtest.later": "KEEP PLAYING FIRST",
+  "playtest.auto": "We also send the days you played, your scores, your device and language.",
+  "playtest.need": "Still needed: {list}",
+  "playtest.needName": "your name",
+  "playtest.needGrade": "an overall grade",
+  "playtest.failed": "Couldn't send it just now. Your answers are kept here: try again in a moment.",
+  "playtest.thanks": "Feedback received!",
+  "playtest.thanksText": "Thank you, that really helps. Want to keep exploring? Every day in the archive is open.",
+  "playtest.edit": "CHANGE MY ANSWERS",
+  "playtest.backToGame": "BACK TO THE GAME"
 };
 
 return { EN };
@@ -10441,7 +10876,7 @@ const NL = {
   "duel.how.pin": "Zet een speld op een plek. Hoe dichterbij, hoe meer punten.",
   "duel.how.guess": "Raad het getal van een land. Je verliest punten voor elk land dat tussen je gok en de echte waarde ligt.",
   "duel.how.route": "Reis van het ene land naar het andere via landen die aan elkaar grenzen. De kortste route is 1.000 punten.",
-  "duel.how.bid": "Bied om de beurt hoeveel antwoorden je kunt noemen; elk hoger bod geeft de ander een nieuwe klok. Het hoogste bod noemt ze: allemaal goed is 100 per naam, te weinig kost 100 per gemiste naam. Eén foute naam en je beurt is voorbij.",
+  "duel.how.bid": "Bied om de beurt hoeveel antwoorden je kunt noemen; elk hoger bod geeft de ander een nieuwe klok. Het hoogste bod noemt ze: allemaal goed is 100 per naam, te weinig kost 100 per gemiste naam. Drie foute namen en je beurt is voorbij.",
   "duel.how.paint": "Kleur elk land dat past. Goed of fout zie je pas als jullie allebei vastzetten.",
   "duel.intro.pin": "Prik een speld op de globe. Hoe dichterbij, hoe meer punten.",
   "duel.intro.guess": "Raad het getal. Hoe dichterbij, hoe meer punten.",
@@ -10499,9 +10934,12 @@ const NL = {
   "duel.lastCounts": "Loopt de tijd af, dan telt je laatste antwoord (zonder snelheidsbonus).",
   "duel.timedOut": "tijd op, laatste antwoord",
   "duel.roundShort": "RONDE {n}/{total}",
-  "duel.pts.wrongName": "Een foute naam",
+  "duel.pts.wrongName": "{n} foute namen",
   "duel.pts.turnOver": "beurt voorbij",
-  "duel.wrongEnds": "{name} staat niet op de lijst. Je beurt is voorbij.",
+  "duel.wrongEnds": "{name} staat niet op de lijst. Derde fout: je beurt is voorbij.",
+  "duel.wrongStrike": "{name} staat niet op de lijst. Fout {n} van {total}.",
+  "duel.strikes": "FOUTEN",
+  "duel.strikesLabel": "{n} van {total} fouten",
   "duel.wrongWas": "fout: {name}",
   "duel.task.pin": "Zet je speld",
   "duel.task.guess": "Doe je gok",
@@ -10637,9 +11075,138 @@ const NL = {
   "duel.place.2": "2E",
   "duel.place.3": "3E",
   "duel.place.4": "4E",
-  "duel.nameHint": "Typ een land of klik het aan op de globe. Eén foute naam en je beurt is voorbij.",
+  "duel.nameHint": "Typ een land of klik het aan op de globe. {n} foute namen en je beurt is voorbij.",
   "duel.paintReveal": "Daar komen de landen…",
-  "duel.paintedCountries": "landen gekleurd"
+  "duel.paintedCountries": "landen gekleurd",
+  // Testversie (playtest.js)
+  "playtest.badge": "TESTVERSIE",
+  "playtest.langTitle": "Kies je taal",
+  "playtest.welcome": "Welkom, ontdekker!",
+  "playtest.welcomeBack": "Welkom terug, ontdekker!",
+  "playtest.intro": "Bedankt dat je Expedition wilt testen, een dagelijks aardrijkskundespel. Speel één dag (vijf rondes, zo'n 10 minuten) en vertel ons daarna wat je ervan vindt.",
+  "playtest.introBack": "Speel nog een dag uit het archief, of vertel ons wat je ervan vindt. Om je feedback draait deze test.",
+  "playtest.howTitle": "ZO WERKT EEN DAG",
+  "playtest.rule.extreme": "Eén vraag over een statistiek. Klik het land met de hoogste (of laagste) waarde. Hoe dichter het bij #1 staat, hoe meer punten.",
+  "playtest.rule.pin": "Zet een speld waar de plek ligt. Hoe dichterbij, hoe meer punten.",
+  "playtest.rule.paint": "Klik elk land aan dat bij de vraag past. Een fout kost 200; vijf fouten en de ronde is voorbij.",
+  "playtest.rule.mystery": "Raad het land aan de hand van aanwijzingen. Elke foute gok opent een nieuwe aanwijzing en kost 200.",
+  "playtest.rule.iceberg": "Noem één antwoord op de vraag. Hoe onbekender je antwoord, hoe meer punten. Antwoorden die niet op de lijst staan kosten niets.",
+  "playtest.rulesFoot": "Elke ronde is tot 1.000 punten waard. Er is geen klok: neem je tijd.",
+  "playtest.start": "▶ BEGIN DE DAG",
+  "playtest.continue": "▶ GA VERDER MET DE DAG",
+  "playtest.continueDay": "▶ GA VERDER MET DAG {n}",
+  "playtest.pickDay": "of kies zelf een dag in het archief",
+  "playtest.results": "✓ BEKIJK MIJN UITSLAG",
+  "playtest.anotherDay": "▶ SPEEL NOG EEN DAG",
+  "playtest.giveFeedback": "✎ GEEF FEEDBACK",
+  "playtest.feedbackSent": "✓ FEEDBACK VERSTUURD · MEER TOEVOEGEN",
+  "playtest.endTitle": "Bedankt voor het spelen!",
+  "playtest.endText": "Speel nog een dag, of vertel ons wat je ervan vindt. Allebei mag ook.",
+  "playtest.title": "Hoe was je expeditie?",
+  "playtest.formIntro": "Tycho en Sky lezen <strong>elk</strong> antwoord. Het duurt zo'n 5 minuten.",
+  "playtest.tip": "<b>Hoe specifieker, hoe beter.</b> \"De vulkaanvraag bij Kleur de kaart was onmogelijk\" helpt ons veel meer dan \"te moeilijk\". Noem de ronde, de vraag, het moment.",
+  "playtest.played": "Je speelde",
+  "playtest.playedDay": "Dag {n}",
+  "playtest.unfinished": "niet af",
+  "playtest.close": "Sluiten",
+  "playtest.s.you": "Over jou",
+  "playtest.s.you.d": "Zodat we weten wie wat zei, en hoe je speelde.",
+  "playtest.name": "Je naam",
+  "playtest.name.ph": "Voornaam of bijnaam",
+  "playtest.device": "Waarop speelde je?",
+  "playtest.device.phone": "Telefoon",
+  "playtest.device.tablet": "Tablet",
+  "playtest.device.computer": "Computer",
+  "playtest.habit": "Hoe vaak speel je dagelijkse puzzelspellen (Wordle, Connections…)?",
+  "playtest.habit.never": "Nooit",
+  "playtest.habit.sometimes": "Soms",
+  "playtest.habit.weekly": "Elke week",
+  "playtest.habit.daily": "Elke dag",
+  "playtest.geo": "Hoe goed is je eigen aardrijkskundekennis?",
+  "playtest.geo.1": "Verdwaald zonder kaart",
+  "playtest.geo.2": "Gemiddeld",
+  "playtest.geo.3": "Best goed",
+  "playtest.geo.4": "Aardrijkskundenerd",
+  "playtest.s.overall": "Eindcijfer",
+  "playtest.s.overall.d": "Als Expedition een rapport kreeg, welk cijfer zou het halen?",
+  "playtest.grade.lo": "1 · niks voor mij",
+  "playtest.grade.hi": "10 · verslaafd",
+  "playtest.grade.1": "Niks voor mij",
+  "playtest.grade.2": "Niks voor mij",
+  "playtest.grade.3": "Moet veel beter",
+  "playtest.grade.4": "Moet beter",
+  "playtest.grade.5": "Prima",
+  "playtest.grade.6": "Redelijk",
+  "playtest.grade.7": "Goed",
+  "playtest.grade.8": "Echt goed",
+  "playtest.grade.9": "Top",
+  "playtest.grade.10": "Verslaafd",
+  "playtest.rating": "Jouw oordeel",
+  "playtest.notes": "Jouw notities",
+  "playtest.nudge": "Een zin of twee maakt dit 10× nuttiger",
+  "playtest.nudgeGood": "Dank je, dit is goud",
+  "playtest.noSound": "Ik speelde zonder geluid",
+  "playtest.q.questions": "Vragen",
+  "playtest.q.questions.d": "Kwaliteit en aantrekkingskracht: waren ze interessant, eerlijk en leuk om over na te denken?",
+  "playtest.q.questions.r": "Saai|Matig|Oké|Goed|Geweldig",
+  "playtest.q.questions.p": "Welke vraag was de beste, en waarom?|Welke voelde oneerlijk of verwarrend?|Verraste een antwoord je?|Was een vraag onduidelijk?",
+  "playtest.q.questions.ph": "Noem de dag en ronde als je kunt, bv. 'Dag 1 IJsberg: top, ik leerde iets'.",
+  "playtest.q.ux": "Gebruiksgemak",
+  "playtest.q.ux.d": "Wist je steeds wat je moest doen, waar je moest tikken en wat er gebeurde?",
+  "playtest.q.ux.r": "Verdwaald|Stroef|Oké|Soepel|Moeiteloos",
+  "playtest.q.ux.p": "Was iets onduidelijk in het begin?|Waar liep je vast?|Was iets lastig aan te tikken?|Wat verwachtte je dat niet gebeurde?",
+  "playtest.q.ux.ph": "bv. 'Ik zag de LOCK IN-knop niet op mijn telefoon', 'De globe draaien was priegelig'.",
+  "playtest.q.vibe": "Animaties, geluid & sfeer",
+  "playtest.q.vibe.d": "De look, de geluiden, de klim, de tocht: voelde het als een wereld?",
+  "playtest.q.vibe.r": "Vlak|Matig|Oké|Charmant|Geweldige sfeer",
+  "playtest.q.vibe.p": "Welk moment voelde het best?|Was een animatie te traag of te lang?|Waren de geluiden fijn of irritant?|Zei de tocht (ballon, mijn, …) je iets?",
+  "playtest.q.vibe.ph": "bv. 'De klim in Highs & Lows is gaaf, maar op dag 2 sloeg ik hem over'.",
+  "playtest.q.difficulty": "Moeilijkheid & toegankelijkheid",
+  "playtest.q.difficulty.d": "Was het de juiste uitdaging? Kan iedereen het oppakken?",
+  "playtest.q.difficulty.r": "Veel te moeilijk|Wat moeilijk|Precies goed|Wat makkelijk|Veel te makkelijk",
+  "playtest.q.difficulty.p": "Welke ronde was het moeilijkst?|Voelde je je ergens dom?|Was de tekst goed leesbaar (grootte, contrast)?|Was de taal duidelijk voor je?",
+  "playtest.q.difficulty.ph": "bv. 'Mysterieland was perfect, Kleur de kaart had een hint nodig'. Noem ook kleurenblindheid of iets anders dat in de weg zat.",
+  "playtest.s.rounds": "De vijf rondes",
+  "playtest.s.rounds.d": "Kies er van elk één. Vertel hieronder waarom.",
+  "playtest.fav": "Favoriete ronde",
+  "playtest.least": "Minst favoriete ronde",
+  "playtest.why": "Waarom?",
+  "playtest.rounds.ph": "Wat maakte het leuk, of wat maakte het irritant?",
+  "playtest.s.again": "Terugkomen",
+  "playtest.s.again.d": "Het eerlijke antwoord helpt het meest.",
+  "playtest.tomorrow": "Zou je morgen weer spelen?",
+  "playtest.friend": "Zou je het naar een vriend sturen?",
+  "playtest.yes": "Ja",
+  "playtest.maybe": "Misschien",
+  "playtest.no": "Nee",
+  "playtest.again.n": "Waardoor zou je elke dag terugkomen?",
+  "playtest.again.ph": "Met vrienden spelen, een reeks, kortere dagen, andere vragen…",
+  "playtest.s.bugs": "Bugs & kapotte stukjes",
+  "playtest.s.bugs.d": "Alles wat vastliep, er raar uitzag of niet deed wat je verwachtte.",
+  "playtest.bugs.none": "Er ging niets mis",
+  "playtest.bugs.some": "Er ging iets mis",
+  "playtest.bugs.n": "Wat gebeurde er?",
+  "playtest.bugs.ph": "Welke dag en ronde, wat je deed, wat je zag.",
+  "playtest.facts": "Zag je een fout feit of antwoord?",
+  "playtest.optional": "optioneel",
+  "playtest.facts.ph": "bv. Dag 3, Highs & Lows: Chili is volgens mij hoger dan Peru omdat…",
+  "playtest.s.review": "Schrijf een mini-recensie :)",
+  "playtest.s.review.d": "Wat je maar wilt. Doe alsof het een recensie in de app store is, een appje aan een vriend, of een brief aan ons.",
+  "playtest.review.ph": "★★★★☆ Zou weer globen…",
+  "playtest.email": "E-mail voor vervolgvragen",
+  "playtest.email.ph": "Alleen als we je meer mogen vragen",
+  "playtest.send": "FEEDBACK VERSTUREN",
+  "playtest.sending": "VERSTUREN…",
+  "playtest.later": "EERST VERDER SPELEN",
+  "playtest.auto": "We sturen ook mee welke dagen je speelde, je scores, je apparaat en taal.",
+  "playtest.need": "Nog nodig: {list}",
+  "playtest.needName": "je naam",
+  "playtest.needGrade": "een eindcijfer",
+  "playtest.failed": "Versturen lukte nu niet. Je antwoorden blijven hier staan: probeer het zo nog eens.",
+  "playtest.thanks": "Feedback ontvangen!",
+  "playtest.thanksText": "Dank je wel, dit helpt echt. Nog verder ontdekken? Elke dag in het archief staat open.",
+  "playtest.edit": "MIJN ANTWOORDEN AANPASSEN",
+  "playtest.backToGame": "TERUG NAAR HET SPEL"
 };
 
 return { NL };
@@ -10975,6 +11542,12 @@ const NL_TEXT = {
   "Pocket Money": "Zakgeld",
   "In 2025, where did consumer prices rise the fastest?": "Waar stegen de consumentenprijzen in 2025 het snelst?",
   "Which country is seen as the least corrupt?": "Welk land geldt als het minst corrupt?",
+  "Which country is seen as the most corrupt?": "Welk land geldt als het meest corrupt?",
+  "Where are women the shortest?": "Waar zijn vrouwen het kleinst?",
+  "Which country spends the smallest share of its economy on health?": "Welk land besteedt het kleinste deel van zijn economie aan zorg?",
+  "Where does air pollution kill the fewest people?": "Waar doodt luchtvervuiling de minste mensen?",
+  "Where are the most children of primary school age not in school?": "Waar gaan de meeste kinderen van basisschoolleeftijd niet naar school?",
+  "Where are human rights least respected?": "Waar worden de mensenrechten het minst gerespecteerd?",
   "In 2025, whose currency took the most units to buy one US dollar?": "Van welk land kostte één Amerikaanse dollar in 2025 de meeste eenheden munt?",
   "In 2025, which country was the most expensive, with prices compared with the US?": "Welk land was in 2025 het duurst, met prijzen vergeleken met de VS?",
   "In 2025, whose economy grew the fastest?": "Welke economie groeide in 2025 het snelst?",
@@ -11160,6 +11733,15 @@ const NL_TEXT = {
   "Quito is the highest official capital on this list; Amsterdam lies around sea level.": "Quito is de hoogste officiële hoofdstad in dit rijtje; Amsterdam ligt rond zeeniveau.",
   "Addis Ababa": "Addis Abeba",
   "Lost and Found": "Verloren en gevonden",
+  "Name one of the Twelve Caesars: Julius Caesar and the first eleven Roman emperors after him.": "Noem een van de twaalf keizers: Julius Caesar en de eerste elf Romeinse keizers na hem.",
+  "The Twelve Caesars": "De twaalf keizers",
+  "The Roman historian Suetonius wrote the lives of Julius Caesar and the first eleven emperors after him around AD 121. Four of them ruled in AD 69 alone, the Year of the Four Emperors: Galba, Otho, Vitellius and Vespasian.": "De Romeinse geschiedschrijver Suetonius beschreef rond 121 n.Chr. het leven van Julius Caesar en de eerste elf keizers na hem. Vier van hen regeerden alleen al in 69 n.Chr., het Vierkeizerjaar: Galba, Otho, Vitellius en Vespasianus.",
+  "Caesars": "Keizers",
+  "Written": "Geschreven",
+  "c. AD 121": "ca. 121 n.Chr.",
+  "Emperors in AD 69": "Keizers in 69 n.Chr.",
+  "Vespasian": "Vespasianus",
+  "Domitian": "Domitianus",
   "The oldest known written story, the Epic of Gilgamesh, comes from here.": "Het oudst bekende geschreven verhaal, het Gilgamesj-epos, komt hiervandaan.",
   "The ruins of ancient Babylon are here.": "De ruïnes van het oude Babylon liggen hier.",
   "It lies in the land between two rivers, the Tigris and the Euphrates.": "Het ligt in het land tussen twee rivieren, de Tigris en de Eufraat.",
@@ -11926,6 +12508,7 @@ const NL_STATS = {
   over65: {"name":"Mensen van 65 of ouder","highest":"Welk land heeft het grootste aandeel mensen van 65 of ouder?","lowest":"Welk land heeft het kleinste aandeel mensen van 65 of ouder?"},
   under15: {"name":"Kinderen onder de 15","highest":"Welk land heeft het grootste aandeel kinderen onder de 15?","lowest":"Welk land heeft het kleinste aandeel kinderen onder de 15?"},
   medianage: {"name":"Mediane leeftijd","highest":"Welk land heeft de oudste bevolking?","lowest":"Welk land heeft de jongste bevolking?"},
+  averageage: {"name":"Gemiddelde leeftijd","highest":"Waar zijn mensen gemiddeld het oudst?","lowest":"Waar zijn mensen gemiddeld het jongst?"},
   motherage: {"name":"Leeftijd van moeders bij de geboorte","highest":"Waar zijn moeders het oudst als ze een baby krijgen?","lowest":"Waar zijn moeders het jongst als ze een baby krijgen?"},
   women: {"name":"Vrouwen in de bevolking","highest":"Welk land heeft het grootste aandeel vrouwen?","lowest":"Welk land heeft het kleinste aandeel vrouwen?"},
   migrants: {"name":"Immigranten","highest":"Waar vormen immigranten (mensen die in een ander land geboren zijn) het grootste deel van de bevolking?","lowest":"Waar vormen immigranten (mensen die in een ander land geboren zijn) het kleinste deel van de bevolking?"},
@@ -20227,6 +20810,10 @@ class PixelGlobe {
     dom.addEventListener("pointerdown", event => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       try { dom.setPointerCapture(event.pointerId); } catch { /* still turns, just without capture */ }
+      // A new first finger (or the mouse) means nothing else is down: forget any finger whose
+      // lift we missed. Otherwise a stale one stays in the map and every later one-finger drag
+      // is read as a pinch, so dragging sideways zoomed (28 November 2026, from a playtest).
+      if (event.isPrimary || event.pointerType === "mouse") { pointers.clear(); pinch = null; }
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 1) {
         this.isDragging = true;
@@ -20291,13 +20878,23 @@ class PixelGlobe {
     };
     dom.addEventListener("pointerup", event => release(event, false));
     dom.addEventListener("pointercancel", event => release(event, true));
+    // Capture lost without a pointerup (the page changed under the finger): that finger is up.
+    dom.addEventListener("lostpointercapture", event => release(event, true));
     dom.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") this.setHoveredMarker(-1); });
 
-    // Scroll (or trackpad pinch) zooms; the camera eases towards the target distance.
+    // Scroll (or trackpad pinch) zooms; the camera eases towards the target distance. A
+    // trackpad swipe that is mostly sideways turns the globe instead: before, its small
+    // up-down drift zoomed it in and out (28 November 2026).
     dom.addEventListener("wheel", event => {
       if (this.mode !== "game" && this.mode !== "menu") return;
       event.preventDefault();
       if (this.mode === "menu") this.touchMenu();
+      if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        const pixels = event.deltaMode === 1 ? event.deltaX * 16 : event.deltaX;
+        this.globeGroup.rotation.y -= pixels * 0.008 * this.getZoomFactor();
+        this.requestRender();
+        return;
+      }
       zoomBy(Math.exp(event.deltaY * (event.ctrlKey ? 0.01 : 0.0015)));
     }, { passive: false });
   }
@@ -23267,7 +23864,7 @@ const EXTREME_DAYS = {
     name: "Growing Up",
     theme: "Children and young people around the world.",
     rounds: [
-      ["medianage", "lowest", "Which country has the youngest population?"],
+      ["averageage", "lowest", "Which country has the youngest population?"],
       ["motherage", "highest", "Where are mothers the oldest, on average, when they have a baby?"],
       ["compulsory", "highest", "Where does the law keep children in school for the most years?"],
       ["schoolyears", "lowest", "Where do children spend the fewest years at school?"],
@@ -23286,7 +23883,7 @@ const EXTREME_DAYS = {
       ["overweight", "highest", "Where is the largest share of adults overweight?"],
       ["outofpocket", "highest", "Where do patients pay the largest share of health costs out of their own pocket?"],
       ["roaddeaths", "highest", "Where are the roads the deadliest?"],
-      ["doctors", "highest", "Which country has the most doctors for its people?"]
+      ["womenheight", "lowest", "Where are women the shortest?"]
     ]
   },
   // Water World: themes and picks by Claude at the team's request (docs/highs-lows-options-2026-11-07.md);
@@ -23426,7 +24023,7 @@ const EXTREME_DAYS = {
     name: "Doctor's Orders",
     theme: "Health care, from birth on.",
     rounds: [
-      ["nurses", "highest", "Where are there the most nurses and midwives?"],
+      ["healthgdp", "lowest", "Which country spends the smallest share of its economy on health?"],
       ["measles", "lowest", "Where are the fewest children vaccinated against measles?"],
       ["infantdeaths", "lowest", "Where do the fewest babies die in their first year?"],
       ["maternaldeaths", "highest", "Where is giving birth the most dangerous for mothers?"],
@@ -23537,7 +24134,7 @@ const EXTREME_DAYS = {
     name: "Generation Gap",
     theme: "Old countries and young countries.",
     rounds: [
-      ["medianage", "highest", "Which country has the oldest population?"],
+      ["averageage", "highest", "Which country has the oldest population?"],
       ["lifeexpmen", "highest", "Where do men live the longest?"],
       ["over65", "highest", "Where are the most people aged 65 or older?"],
       ["under15", "highest", "Where are the most people younger than 15?"],
@@ -23555,7 +24152,7 @@ const EXTREME_DAYS = {
       ["lifeexpwomen", "highest", "Where do women live the longest?"],
       ["lifeexpmen", "lowest", "Where is men's life expectancy the shortest?"],
       ["lifegap", "highest", "Where do women outlive men by the most years?"],
-      ["doctors", "highest", "Which country has the most doctors per person?"]
+      ["airpollutiondeaths", "lowest", "Where does air pollution kill the fewest people?"]
     ]
   },
   // Day 9 of the October run, moved to 2026-11-22 when the game restarted on 2026-11-01.
@@ -23644,7 +24241,7 @@ const EXTREME_DAYS = {
     theme: "Births, babies and big families.",
     rounds: [
       ["fertility", "highest", "Where do women have the most children?"],
-      ["doctors", "lowest", "Which country has the fewest doctors for its people?"],
+      ["outofschool", "highest", "Where are the most children of primary school age not in school?"],
       ["births", "highest", "Which country has the most babies born per person each year?"],
       ["healthspend", "lowest", "Where is the least spent on health per person?"],
       ["under15", "lowest", "Where is the smallest share of people younger than 15?"],
@@ -23686,7 +24283,7 @@ const EXTREME_DAYS = {
       ["rice", "highest", "Where do people eat the most rice?"],
       ["languages", "highest", "Which country has the most official languages?"],
       ["women", "highest", "Where do women make up the largest share of the population?"],
-      ["medianage", "lowest", "Which country has the youngest population?"],
+      ["averageage", "lowest", "Which country has the youngest population?"],
       ["growth", "highest", "Which country's population is growing the fastest?"]
     ]
   },
@@ -23841,9 +24438,9 @@ const EXTREME_DAYS = {
     name: "Grand Tour",
     theme: "A little of everything.",
     rounds: [
-      ["doctors", "lowest", "Which country has the fewest doctors for its people?"],
+      ["corruption", "lowest", "Which country is seen as the most corrupt?"],
       ["lifeexp", "lowest", "Where are lives the shortest?"],
-      ["medianage", "highest", "Which country has the oldest population?"],
+      ["averageage", "highest", "Which country has the oldest population?"],
       ["over65", "lowest", "Where is the smallest share of people aged 65 or older?"],
       ["under15", "highest", "Which country has the largest share of children under 15?"],
       ["gdppc", "lowest", "Which country is the poorest per person?"]
@@ -23988,7 +24585,7 @@ const PROPOSED_DAYS = [
       ["refugeeshost", "highest", "Which country has taken in the most refugees for the size of its population?"],
       ["remittancesusd", "highest", "Which country receives the most money in total from its people working abroad?"],
       ["migrants", "lowest", "Where is the smallest share of people born in another country?"],
-      ["armedforces", "highest", "Where does the largest share of workers serve in the armed forces?"],
+      ["humanrights", "lowest", "Where are human rights least respected?"],
       ["travelspend", "lowest", "Which country's people spend the least money on trips abroad, in total?"]
     ]
   },
@@ -24505,7 +25102,7 @@ const DAILY_DAYS = {
       question: "Click every country the Andes run through.",
       answers: ["VE", "CO", "EC", "PE", "BO", "CL", "AR"],
       view: [-15, -68],
-      picture: "Aconcagua"
+      picture: "Andes"
     },
     mystery: "KG",
     iceberg: {
@@ -24557,29 +25154,30 @@ const DAILY_DAYS = {
       picture: "Seven Wonders of the Ancient World"
     },
     mystery: "PE",
+    // Replaced 27 November 2026 (playtest: Paint the Map's card named every Wonder two
+    // rounds earlier); the team picked the Twelve Caesars of Suetonius.
     iceberg: {
-      countries: ["EG"],
-      question: "Name one of the Seven Wonders of the Ancient World.",
+      countries: ["IT"],
+      question: "Name one of the Twelve Caesars: Julius Caesar and the first eleven Roman emperors after him.",
       answers: {
-        "200": ["Great Pyramid of Giza"],
-        "400": ["Hanging Gardens of Babylon", "Colossus of Rhodes"],
-        "600": ["Lighthouse of Alexandria"],
-        "800": ["Temple of Artemis", "Statue of Zeus"],
-        "1000": ["Mausoleum at Halicarnassus"]
+        "200": ["Julius Caesar", "Nero"],
+        "400": ["Augustus", "Caligula"],
+        "600": ["Tiberius", "Claudius"],
+        "800": ["Vespasian", "Titus", "Domitian"],
+        "1000": ["Galba", "Otho", "Vitellius"]
       },
       aliases: {
-        "Mausoleum at Halicarnassus": ["Mausoleum of Halicarnassus"],
-        "Temple of Artemis": ["Temple of Artemis at Ephesus"],
-        "Statue of Zeus": ["Statue of Zeus at Olympia"],
-        "Lighthouse of Alexandria": ["Pharos of Alexandria"],
-        "Hanging Gardens of Babylon": ["Hanging Gardens"],
-        "Great Pyramid of Giza": ["Great Pyramid", "Pyramids of Giza"]
+        "Julius Caesar": ["Caesar", "Gaius Julius Caesar"],
+        Augustus: ["Octavian", "Octavianus", "Caesar Augustus"],
+        Caligula: ["Gaius"],
+        Vespasian: ["Vespasianus"],
+        Domitian: ["Domitianus"]
       },
       info: {
-        title: "The Seven Wonders",
-        text: "Only one of the Seven Wonders of the Ancient World still stands: the Great Pyramid of Giza, built around 2560 BC. It was the tallest building on Earth for almost 4,000 years.",
-        facts: [["Wonders", "7"], ["Still standing", "1"], ["Pyramid built", "c. 2560 BC"]],
-        picture: "Great Pyramid of Giza"
+        title: "The Twelve Caesars",
+        text: "The Roman historian Suetonius wrote the lives of Julius Caesar and the first eleven emperors after him around AD 121. Four of them ruled in AD 69 alone, the Year of the Four Emperors: Galba, Otho, Vitellius and Vespasian.",
+        facts: [["Caesars", "12"], ["Written", "c. AD 121"], ["Emperors in AD 69", "4"]],
+        picture: "The Twelve Caesars"
       }
     }
   },
@@ -26221,6 +26819,7 @@ const DUEL_CATEGORY_OFFER = 3; // categories shown at each pick
 const BID_MIN = 1;
 const BID_MAX = 10; // 100 × bid, so at most 1,000
 const BID_POINTS = 100; // per name bid, won or (as damage) per name missed
+const BID_STRIKES = 3; // wrong names that end the naming (28 November 2026; was 1)
 const ROUTE_STEP_PENALTY = 200;
 const GRACE_MS = 1500; // answers this late after the deadline still count (latency)
 
@@ -26536,7 +27135,7 @@ const rematchHost = state => rematchIn(state)[0] || null; // seat a while it's i
 const rematchReady = state => rematchIn(state).filter(seat => state.rematch?.ready?.[seat]);
 
 
-return { DUEL_ROUNDS, DUEL_TIMES, roundTime, DUEL_MAX_ROUND, DUEL_CATEGORY_OFFER, BID_MIN, BID_MAX, BID_POINTS, ROUTE_STEP_PENALTY, GRACE_MS, DUEL_MAX_SPEED_BONUS, speedMultiplier, withSpeed, PIN_RADII, kmBetween, scorePin, RANK_BANDS, rankBand, scoreHighs, normalizeAnswer, matchIceberg, GUESS_COST_PER_COUNTRY, countriesBetween, scoreGuess, OVERSEAS_BORDERS, routeGraph, shortestRoute, canStep, scoreRoute, bidWinner, scoreBid, scorePaint, picker, roundWinner, roundWinnerOf, SEATS, PARTY_SIZES, PARTY_MIN_START, seatsOf, activeSeats, standings, rivalOf, partyPicker, seededRandom, offerCategories, rematchSeats, rematchMinFor, rematchIn, rematchHost, rematchReady };
+return { DUEL_ROUNDS, DUEL_TIMES, roundTime, DUEL_MAX_ROUND, DUEL_CATEGORY_OFFER, BID_MIN, BID_MAX, BID_POINTS, BID_STRIKES, ROUTE_STEP_PENALTY, GRACE_MS, DUEL_MAX_SPEED_BONUS, speedMultiplier, withSpeed, PIN_RADII, kmBetween, scorePin, RANK_BANDS, rankBand, scoreHighs, normalizeAnswer, matchIceberg, GUESS_COST_PER_COUNTRY, countriesBetween, scoreGuess, OVERSEAS_BORDERS, routeGraph, shortestRoute, canStep, scoreRoute, bidWinner, scoreBid, scorePaint, picker, roundWinner, roundWinnerOf, SEATS, PARTY_SIZES, PARTY_MIN_START, seatsOf, activeSeats, standings, rivalOf, partyPicker, seededRandom, offerCategories, rematchSeats, rematchMinFor, rematchIn, rematchHost, rematchReady };
 })();
 
 // ---- stats-data.js
@@ -26800,7 +27399,8 @@ const STATS = {
   afcon: {"name":"Africa Cup of Nations won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=Africa_Cup_of_Nations&oldid=1384333078","year":2025,"values":{"AR":0,"AU":0,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":0,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":7,"ET":1,"FI":0,"FR":0,"DE":0,"GH":4,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":0,"MA":2,"NP":0,"NL":0,"NZ":0,"NG":3,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":1,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":3,"CM":5,"CD":2,"CG":1,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":2,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":0,"RO":0,"RW":0,"SD":1,"SN":1,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":1,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":1,"ZW":0},"years":{},"missing":{}},
   copa: {"name":"Copa América won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=Copa_Am%C3%A9rica&oldid=1381888266","year":2024,"values":{"AR":16,"AU":0,"AT":0,"BD":0,"BE":0,"BO":1,"BR":9,"CA":0,"CL":2,"CN":0,"CO":1,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":2,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":0,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":15,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":2,"PS":0,"QA":0,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
   goldcup: {"name":"CONCACAF Gold Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=CONCACAF_Gold_Cup&oldid=1386329207","year":2025,"values":{"AR":0,"AU":0,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":1,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":10,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":0,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":7,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":0,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
-  asiancup: {"name":"AFC Asian Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=AFC_Asian_Cup&oldid=1384305868","year":2023,"values":{"AR":0,"AU":1,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":0,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":3,"IQ":1,"IE":0,"IL":1,"IT":0,"JP":4,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":3,"SG":0,"ZA":0,"KR":2,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":1,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":2,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}}
+  asiancup: {"name":"AFC Asian Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=AFC_Asian_Cup&oldid=1384305868","year":2023,"values":{"AR":0,"AU":1,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":0,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":3,"IQ":1,"IE":0,"IL":1,"IT":0,"JP":4,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":3,"SG":0,"ZA":0,"KR":2,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":1,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":2,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
+  averageage: {"name":"Average age","unit":"years","decimals":1,"source":"UN World Population Prospects 2024","url":"https://population.un.org/wpp/","year":2023,"values":{"AR":35.5189,"AU":40.0172,"AT":43.6676,"BD":29.5309,"BE":42.4331,"BO":28.7405,"BR":36.0101,"CA":42.0489,"CL":38.5236,"CN":40.0511,"CO":34.6835,"CU":41.8138,"DK":42.3216,"EC":32.0987,"EG":28.2432,"ET":23.6408,"FI":43.9384,"FR":42.6784,"DE":45.0635,"GH":25.7753,"GR":45.4782,"IN":31.5094,"ID":32.557,"IR":33.879,"IQ":25.1876,"IE":39.2308,"IL":33.6067,"IT":46.5304,"JP":48.5077,"JO":28.0767,"KE":24.4048,"MY":32.8196,"MX":32.4117,"MA":32.2153,"NP":29.2609,"NL":42.5138,"NZ":39.6819,"NG":23.2628,"NO":41.2351,"PK":25.4616,"PE":32.9234,"PH":29.3093,"PL":42.4558,"PT":45.7456,"RU":40.6995,"SA":29.9239,"SG":38.8912,"ZA":30.9782,"KR":44.4269,"ES":44.6252,"SE":41.8344,"CH":43.1288,"TZ":22.5749,"TH":40.5317,"TR":34.9971,"UA":43.0869,"AE":31.811,"GB":41.4007,"US":40.1046,"UY":38.8514,"VE":32.9967,"VN":34.2522,"AF":21.8756,"AO":22.3415,"AL":39.5865,"AD":42.8869,"AM":37.9021,"AG":37.4502,"AZ":34.5317,"BI":21.7768,"BJ":23.2188,"BF":22.6577,"BG":44.1137,"BH":32.9894,"BS":37.2406,"BA":44.6549,"BY":41.468,"BZ":29.3827,"BB":39.9622,"BN":33.559,"BT":31.9764,"BW":26.4366,"CF":19.6566,"CI":23.3746,"CM":22.9957,"CD":21.7668,"CG":24.0313,"KM":25.6588,"CV":30.9818,"CR":36.6755,"CY":39.6475,"CZ":42.7404,"DJ":28.5198,"DM":38.0795,"DO":31.4663,"DZ":30.4939,"ER":24.4374,"EE":42.9887,"FJ":30.9212,"FM":27.8914,"GA":26.0282,"GE":38.5793,"GN":23.2244,"GM":23.4639,"GW":23.9463,"GQ":25.7243,"GD":36.3545,"GT":26.9291,"GY":29.9971,"HN":27.4207,"HR":44.5838,"HT":27.6102,"HU":43.2031,"IS":38.7367,"JM":34.4829,"KZ":31.9017,"KG":28.846,"KH":29.3789,"KI":26.7993,"KN":37.0163,"KW":33.803,"LA":28.0378,"LB":32.9962,"LR":23.9061,"LY":30.3351,"LC":36.1712,"LI":43.7267,"LK":35.532,"LS":25.5495,"LT":43.082,"LU":40.4532,"LV":43.5619,"MC":51.3951,"MD":39.1419,"MG":23.9366,"MV":32.1864,"MH":27.2513,"MK":40.9253,"ML":21.1224,"MT":42.8164,"MM":32.3611,"ME":40.2754,"MN":29.3717,"MZ":21.7302,"MR":22.9018,"MU":38.8703,"MW":22.5913,"NA":25.2537,"NE":21.0513,"NI":28.9876,"NR":25.1065,"OM":29.3615,"PA":33.0777,"PW":38.1223,"PG":26.4578,"KP":37.8086,"PY":29.9243,"PS":24.7516,"QA":33.0136,"RO":42.3862,"RW":24.7064,"SD":23.4329,"SN":24.2694,"SB":25.3147,"SL":24.2257,"SV":31.4738,"SM":45.8404,"SO":21.0544,"RS":43.9067,"SS":24.0759,"ST":24.9019,"SR":32.0819,"SK":41.7575,"SI":43.9372,"SZ":26.2605,"SC":35.234,"SY":27.5347,"TD":20.9195,"TG":24.1553,"TJ":26.0813,"TM":28.8457,"TL":26.3461,"TO":27.8133,"TT":37.8263,"TN":34.1669,"TV":29.3856,"UG":21.3352,"UZ":29.5334,"VA":57.3962,"VC":36.3449,"VU":25.4072,"WS":26.7762,"YE":22.9017,"ZM":22.3562,"ZW":23.4482},"years":{},"missing":{}}
 };
 
 return { STATS };
@@ -26808,7 +27408,7 @@ return { STATS };
 
 // ---- stat-citations.js
 __modules["stat-citations.js"] = (() => {
-// Generated by tools/build-citations.mjs on 2026-11-22. Do not edit by hand.
+// Generated by tools/build-citations.mjs on 2026-11-28. Do not edit by hand.
 // Where every stat in stats-data.js comes from: the original producer, what exactly is
 // measured, how the game works it out where it does, and links to check it.
 const CITATIONS = {
@@ -30630,6 +31230,22 @@ const CITATIONS = {
       }
     ],
     "note": "Israel won in 1964, when it still played in Asia; Australia has played since 2007."
+  },
+  "averageage": {
+    "short": "UN World Population Prospects 2024",
+    "producer": "UN, World Population Prospects 2024; the average worked out by the game",
+    "what": "The average age of everyone living in the country on 1 July 2023, worked out by the game from the UN's population by single year of age (0, 1, 2 … 99, and 100 or older): each person counts at the middle of their year of age (a 34-year-old as 34.5), people aged 100 or older as 100.5.",
+    "links": [
+      {
+        "label": "UN World Population Prospects 2024: population by single year of age (CSV, 62 MB)",
+        "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_1950-2023.csv.gz"
+      },
+      {
+        "label": "UN World Population Prospects 2024",
+        "url": "https://population.un.org/wpp/"
+      }
+    ],
+    "note": "The UN publishes the median age (half the people are younger, half older), not the average; the average here is the UN's own age counts added up. 2023 is the UN's latest estimate; later years are projections."
   }
 };
 
@@ -30737,6 +31353,7 @@ const STAT_WORDS = {
   over65: ask("People aged 65 or older", "Which country has the largest share of people aged 65 or older?", "Which country has the smallest share of people aged 65 or older?"),
   under15: ask("Children under 15", "Which country has the largest share of children under 15?", "Which country has the smallest share of children under 15?"),
   medianage: ask("Median age", "Which country has the oldest population?", "Which country has the youngest population?"),
+  averageage: ask("Average age", "Where are people the oldest on average?", "Where are people the youngest on average?"),
   motherage: ask("Age of mothers giving birth", "Where are mothers the oldest when they have a baby?", "Where are mothers the youngest when they have a baby?"),
   women: ask("Women in the population", "Which country has the largest share of women?", "Which country has the smallest share of women?"),
   migrants: ask("Immigrants", "Where do immigrants (people born in another country) make up the largest share of the population?", "Where do immigrants (people born in another country) make up the smallest share of the population?"),
@@ -32603,9 +33220,12 @@ const PLATE_LOG = [];
 function beginFrame() { queue = []; blockers = []; }
 // Something a plate must not cover (Atlas adds himself; scenes add their vehicles).
 function avoid(l, t, r, b) { blockers.push({ l, t, r, b }); }
-function plate(p, text, x, y, reached, { align = "left", color = null } = {}) {
+// `post`: the ground's height under the plate; it then stands on a post down to there,
+// wherever it ends up (a signpost, not a label in the air). `within(box)`: where the plate
+// may go (on the mountain). `fixed`: it stays where it is (hung on the summit's flagpole).
+function plate(p, text, x, y, reached, { align = "left", color = null, post = null, within = null, fixed = false } = {}) {
   if (!reached) return;
-  queue.push({ text: String(text), x, y, reached, align, color });
+  queue.push({ text: String(text), x, y, reached, align, color, post, within, fixed });
 }
 const hits = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
 // L, R, T, H: the edges of what the camera shows (a plate never sits half outside).
@@ -32619,12 +33239,21 @@ function flushPlates(p, { L = 0, R = 200, H = 400, T = 0 } = {}) {
     const y0 = Math.round(item.y - 3);
     const box = (l, t) => ({ l, t, r: l + w, b: t + h });
     const tries = [box(x0, y0)];
-    blockers.forEach(b => { tries.push(box(b.l - w - 2, y0), box(b.r + 2, y0), box(x0, b.t - h - 2), box(x0, b.b + 2)); });
-    const inside = c => c.l >= L + 1 && c.r <= R - 1 && c.t >= T + 1 && c.b <= H - 1;
+    if (!item.fixed) {
+      // The other side of its point too, then around whatever is in the way.
+      tries.push(box(item.align === "right" ? Math.round(item.x + 2) : Math.round(item.x - w + 2), y0));
+      blockers.forEach(b => { tries.push(box(b.l - w - 2, y0), box(b.r + 2, y0), box(x0, b.t - h - 2), box(x0, b.b + 2)); });
+    }
+    const inside = c => c.l >= L + 1 && c.r <= R - 1 && c.t >= T + 1 && c.b <= H - 1 && (!item.within || item.within(c));
     const free = c => inside(c) && !blockers.some(b => hits(c, b)) && !placed.some(o => hits(c, o));
-    const spot = tries.find(free) || tries.find(c => inside(c) && !blockers.some(b => hits(c, b))) || tries[0];
+    const spot = tries.find(free) || tries.find(c => inside(c) && !blockers.some(b => hits(c, b))) || tries.find(inside) || tries[0];
     placed.push(spot);
     PLATE_LOG.push(spot);
+    if (item.post != null && item.post > spot.b) {
+      const px = Math.round(Math.max(spot.l + 2, Math.min(spot.r - 3, item.x)));
+      p.rect(px - 1, spot.b, 3, item.post - spot.b, "#070b17");
+      p.rect(px, spot.b, 1, item.post - spot.b, "#8f9bbd");
+    }
     p.rect(spot.l, spot.t, w, h, "#070b17");
     p.rect(spot.l + 1, spot.t + 1, w - 2, h - 2, "#1b2342");
     p.rect(spot.l + 1, spot.t + 1, w - 2, 1, "#ffd45c");
@@ -32952,6 +33581,39 @@ function climb(summit, { h: H, w: CW = HD_W }) {
   const rnd = random(21);
   const starList = Array.from({ length: 50 }, () => [Math.floor(L + rnd() * (R - L)), Math.floor(rnd() * 50), rnd()]);
   const ridge = y => lerp(4, 96, clamp((y - T + 6) / (B - T + 26), 0, 1));
+  // The mountain is a triangle from the summit (100, T - 6) to the bottom corners: how far it
+  // reaches either side of the middle at height y. Everything on it is placed inside this,
+  // clear of the road, whatever the height of the phone (27 November 2026, from the playtest:
+  // at fixed spots the yeti, the avalanche sign, the hut and some pines and rocks stood off
+  // the mountain's edge on some screens).
+  const baseHalf = ridge(H) + 20;
+  const half = y => baseHalf * clamp((y - (T - 6)) / (H - (T - 6)), 0, 1);
+  const road = route.samples(0, 1);
+  const onMountain = (l, t, r, m = 1) => l >= 100 - half(t) + m && r <= 100 + half(t) - m;
+  const clearOfRoad = (l, t, r, b, m = 3) => !road.some(q => q.x > l - m && q.x < r + m && q.y > t - m && q.y < b + m);
+  // A spot for a w×h thing near height y on one side of the mountain (side -1 left, 1 right):
+  // from the outside in, a little higher or lower if the road is in the way. { x, y } or null.
+  const spotFor = (w, h, y, side) => {
+    for (const dy of [0, -4, 4, -8, 8, -12, 12, -16, 16, -20, 20, -24, 24, -28, 28]) {
+      const top = y + dy;
+      const edge = side < 0 ? Math.ceil(100 - half(top)) + 2 : Math.floor(100 + half(top)) - 2 - w;
+      for (let k = 0; k < 60; k += 1) {
+        const x = edge - side * k;
+        if (side < 0 ? x + w > 98 : x < 102) break;
+        if (onMountain(x, top, x + w, 2) && clearOfRoad(x, top, x + w, top + h)) return { x, y: top };
+      }
+    }
+    return null;
+  };
+  const hut = spotFor(24, 20, Math.round(lerp(B, T, 0.3)) - 26, 1);
+  const sign = spotFor(13, 16, Math.round(lerp(B, T, 0.62)) - 18, 1);
+  // The yeti, his arm and his boulder: 24 across, from the yeti's head down to the boulder.
+  const yeti = spotFor(24, 20, Math.round(lerp(B, T + 8, 3 / 8)) - 20, -1);
+  const pines = [[14, B - 14, 5], [26, B - 30, 4], [172, B - 18, 6], [186, B - 40, 5], [160, B - 44, 4], [8, B - 52, 4]].map(([x, y, sz]) => {
+    const at = spotFor(sz * 2 + 1, Math.round(sz * 2.6) + 3, y, x < 100 ? -1 : 1);
+    return at && [at.x, at.y, sz];
+  }).filter(Boolean);
+  const plateOnMountain = c => onMountain(c.l, c.t, c.r, 2);
   return {
     ox,
     route,
@@ -32973,6 +33635,8 @@ function climb(summit, { h: H, w: CW = HD_W }) {
         const x = Math.round(100 + (r2() * 2 - 1) * spread);
         const w = 5 + Math.floor(r2() * 8);
         const h = 3 + Math.floor(r2() * 4);
+        // Only on the mountain itself, not sticking out past its edge.
+        if (!onMountain(x - w / 2, y, x + w / 2, 1)) continue;
         const shade = x > 100 ? 0.25 : 0;
         p.poly([[x - w / 2, y + h], [x - 1, y], [x + 1, y], [x + w / 2, y + h]], darker("#6a7a9a", shade));
         p.poly([[x + 1, y], [x + w / 2, y + h], [x + 1, y + h]], darker("#4a5778", shade));
@@ -32983,31 +33647,36 @@ function climb(summit, { h: H, w: CW = HD_W }) {
       route.samples(0, 1).forEach(q => { p.rect(q.x - 3, q.y - 1, 7, 4, "#c9d6ef"); });
       route.samples(0, 1).forEach(q => { p.rect(q.x - 2, q.y, 5, 2, "#f4f7ff"); });
       // Pines on the lower slopes, rocks, the hut and base camp.
-      [[14, B - 14, 5], [26, B - 30, 4], [172, B - 18, 6], [186, B - 40, 5], [160, B - 44, 4], [8, B - 52, 4]].forEach(([x, y, sz]) => blit(p, pine(sz, { snow: "#f4f7ff", leaf: "#1d5b4a", light: "#2a7a5e" }), x, y));
-      blit(p, HUT, 150, lerp(B, T, 0.3) - 26);
-      blit(p, SIGN, 150, lerp(B, T, 0.62) - 18);
+      pines.forEach(([x, y, sz]) => blit(p, pine(sz, { snow: "#f4f7ff", leaf: "#1d5b4a", light: "#2a7a5e" }), x, y));
+      if (hut) blit(p, HUT, hut.x, hut.y);
+      if (sign) blit(p, SIGN, sign.x, sign.y);
       blit(p, TENT("#45e3ff"), 2, B + 4);
       blit(p, TENT("#ffd45c"), 16, B + 6);
       p.rect(L, H - 6, R - L, 6, "#e9eefb");
     },
     frame(p, s) {
       stars(p, starList.slice(0, 10), s.now, T);
-      smoke(p, 169, lerp(B, T, 0.3) - 26, s.now, { color: "#e9eefb" });
+      if (hut) smoke(p, hut.x + 19, hut.y, s.now, { color: "#e9eefb" });
+      // The signposts keep clear of the hut, the avalanche sign and the yeti.
+      if (hut) avoid(hut.x, hut.y - 8, hut.x + 24, hut.y + 20);
+      if (sign) avoid(sign.x, sign.y, sign.x + 13, sign.y + 16);
+      if (yeti) avoid(yeti.x, yeti.y, yeti.x + 24, yeti.y + 20);
       // The yeti peeks out from behind the boulder and waves as Atlas passes.
       // Outside the third bend on the left, clear of the road.
-      const yetiY = Math.round(lerp(B, T + 8, 3 / 8)) - 6;
-      const near = Math.abs(s.route.at(s.f).y - yetiY) < 26;
-      blit(p, YETI, 22, yetiY - 14);
-      blit(p, YETI_ARM[near && Math.floor(s.now * 4) % 2 ? 1 : 0], 36, yetiY - 10);
-      blit(p, BOULDER(18), 26, yetiY - 6);
+      if (yeti) {
+        const near = Math.abs(s.route.at(s.f).y - yeti.y - 14) < 26;
+        blit(p, YETI, yeti.x, yeti.y);
+        blit(p, YETI_ARM[near && Math.floor(s.now * 4) % 2 ? 1 : 0], yeti.x + 14, yeti.y + 4);
+        blit(p, BOULDER(18), yeti.x + 4, yeti.y + 8);
+      }
+      // Each 1,000 a signpost in the snow beside the road, on the mountain.
       eachMark(s, (f, text, reached) => {
         const q = s.route.at(f);
-        p.rect(q.x, q.y - 6, 1, 6, "#4a5778");
-        p.rect(q.x - 1, q.y - 7, 3, 2, reached ? "#ffd45c" : "#8f9bbd");
-        plate(p, text, q.x > 100 ? q.x + 4 : q.x - 4, q.y - 12, reached, { align: q.x > 100 ? "left" : "right" });
+        plate(p, text, q.x > 100 ? q.x - 6 : q.x + 6, q.y - 16, reached, { align: q.x > 100 ? "right" : "left", post: q.y + 2, within: plateOnMountain });
       });
+      // The goal's plate hangs from the summit flagpole.
       blit(p, FLAG(s.goal ? "#ffd45c" : "#8f9bbd", Math.floor(s.now * 3) % 2), 100, T - 22);
-      plate(p, goalText(s), 114, T - 18, s.goal, { color: "#ffd45c" });
+      plate(p, goalText(s), 100, T - 19, s.goal, { color: "#ffd45c", align: "right", fixed: true });
       if (s.goal) bigStar(p, 106, T - 26, "#ffd45c", s.now, true);
       // Snowmobile tracks where it has been, and a marker wand where each round ended.
       s.route.samples(0, s.f).forEach(q => { p.px(q.x, q.y - 1, "#b8c5e2"); p.px(q.x, q.y + 1, "#b8c5e2"); });
@@ -33460,11 +34129,12 @@ function dive(summit, { h: H, w: CW = HD_W }) {
       const swim = (speed, off) => L + ((s.now * speed + off) % (R - L + 60)) - 30;
       const lamp = q => Math.hypot(q[0] - s.route.at(s.f).x, q[1] - s.route.at(s.f).y) < 34;
       const school = FISH("#ffd45c", "#fff3b0", 8);
-      for (let k = 0; k < 7; k += 1) blit(p, school, swim(14, k * 9) , yOf(0.05) + (k % 3) * 5 + Math.round(Math.sin(s.now * 2 + k)));
-      blit(p, TURTLE, R + L - swim(6, 40), yOf(0.16), { flip: true });
-      blit(p, FISH("#ff8a3d", "#ffd0a0", 11), swim(9, 120), yOf(0.24));
+      // (FISH, TURTLE and WHALE are drawn facing left: flipped when they swim right.)
+      for (let k = 0; k < 7; k += 1) blit(p, school, swim(14, k * 9), yOf(0.05) + (k % 3) * 5 + Math.round(Math.sin(s.now * 2 + k)), { flip: true });
+      blit(p, TURTLE, R + L - swim(6, 40), yOf(0.16));
+      blit(p, FISH("#ff8a3d", "#ffd0a0", 11), swim(9, 120), yOf(0.24), { flip: true });
       blit(p, JELLY(Math.floor(s.now * 2) % 2), 34, yOf(0.32) + Math.round(Math.sin(s.now) * 3));
-      blit(p, WHALE, R + L - swim(4, 10) - 30, yOf(0.42), { flip: true });
+      blit(p, WHALE, R + L - swim(4, 10) - 30, yOf(0.42));
       const deep = (item, x, y, glow) => {
         const visible = glow || lamp([x, y]);
         p.ctx.globalAlpha = visible ? 1 : 0.18;
@@ -33624,8 +34294,10 @@ function sled(summit, { h: H, w: CW = HD_W }) {
       stars(p, starList.slice(0, 12), s.now, horizon);
       // The station's light, the bear and the narwhal.
       if (s.now % 1.2 < 0.6) p.px(186, lerp(B, horizon, 0.3) - 24, "#e0484f");
-      const bx = ((s.now * 3) % 80) + 10;
-      blit(p, BEAR(Math.floor(s.now * 3) % 2), bx, lerp(B, horizon, 0.62) - 14);
+      // To and fro, turning round at each end (it used to jump back to the start).
+      const walk = (s.now * 3) % 160;
+      const bx = 10 + (walk < 80 ? walk : 160 - walk);
+      blit(p, BEAR(Math.floor(s.now * 3) % 2), bx, lerp(B, horizon, 0.62) - 14, { flip: walk >= 80 });
       const up = (s.now % 5) / 5;
       if (up < 0.4) blit(p, NARWHAL, 140, lead - 6 + Math.round(Math.abs(Math.sin(up / 0.4 * Math.PI)) * -5), { alpha: 1 });
       blit(p, POLE, 97, horizon - 22);
@@ -33803,14 +34475,22 @@ function makePlates() {
     // `small`: the score tile, too small to read a plate, so none are drawn.
     begin(view, small = false) { placed = []; soft = []; bounds = view || { x: 0, y: 0, w: W, h: H }; hidden = small; },
     avoid(box) { soft.push(box); PLATE_LOG.push(box); },
-    put(p, text, qx, qy, { lift = 6 } = {}) {
+    // `post`: a signpost standing on the ground at (qx, qy): the plate goes above its point
+    // and a post runs down from it to the ground, wherever the plate ends up (27 November
+    // 2026, from the playtest: plates floated beside a tiny post, linked by a thin line).
+    // Without it, a label near its point (depths, altitudes).
+    put(p, text, qx, qy, { lift = 6, post = false } = {}) {
       if (hidden) return;
       const w = plateWidth(text) + 6;
       const h = 11;
       const ax = Math.round(qx);
       const ay = Math.round(qy - lift);
       const tries = [];
-      for (const d of [4, 8, 12, 18, 24, 32, 44, 56, 72]) {
+      if (post) {
+        for (const d of [0, 4, 8, 12, 16, 22, 28, 36, 46]) {
+          tries.push([ax - w / 2, ay - h - d], [ax - 4, ay - h - d], [ax - w + 4, ay - h - d], [ax + 8, ay - h - d], [ax - w - 8, ay - h - d]);
+        }
+      } else for (const d of [4, 8, 12, 18, 24, 32, 44, 56, 72]) {
         tries.push([ax + d, ay - h + 3], [ax - d - w, ay - h + 3], [ax + d, ay - h - d], [ax - d - w, ay - h - d],
           [ax - w / 2, ay - h - d], [ax + d, ay + 6], [ax - d - w, ay + 6], [ax - w / 2, ay + 4 + d]);
       }
@@ -33821,9 +34501,33 @@ function makePlates() {
       const spot = boxes.find(ok) || boxes.find(b => !soft.some(o => hits(b, o)) && !placed.some(o => hits(b, o))) || boxes[0];
       placed.push(spot);
       PLATE_LOG.push(spot);
-      const cx = clamp(ax, spot.l, spot.r - 1);
-      const cy = clamp(ay, spot.t, spot.b - 1);
-      if (Math.hypot(cx - ax, cy - ay) > 5) p.line(ax, ay, cx, cy, "rgba(40,48,80,0.75)", 2);
+      if (post) {
+        // The post: from under the plate down to the ground at its own spot.
+        const px = clamp(ax, spot.l + 2, spot.r - 3);
+        const ground = Math.round(qy);
+        if (ground > spot.b) {
+          p.rect(px - 1, spot.b, 3, ground - spot.b, "#070b17");
+          p.rect(px, spot.b, 1, ground - spot.b, "#8f9bbd");
+        }
+      } else {
+        const cx = clamp(ax, spot.l, spot.r - 1);
+        const cy = clamp(ay, spot.t, spot.b - 1);
+        if (Math.hypot(cx - ax, cy - ay) > 5) p.line(ax, ay, cx, cy, "rgba(40,48,80,0.75)", 2);
+      }
+      this.draw(p, text, spot);
+    },
+    // A plate at a fixed place (the goal's, hung from the summit flagpole).
+    hang(p, text, right, top) {
+      if (hidden) return;
+      const w = plateWidth(text) + 6;
+      const spot = { l: Math.round(right - w), t: Math.round(top), r: Math.round(right), b: Math.round(top) + 11 };
+      placed.push(spot);
+      PLATE_LOG.push(spot);
+      this.draw(p, text, spot);
+    },
+    draw(p, text, spot) {
+      const w = spot.r - spot.l;
+      const h = 11;
       p.rect(spot.l, spot.t, w, h, "#070b17");
       p.rect(spot.l + 1, spot.t + 1, w - 2, h - 2, "#1b2342");
       p.rect(spot.l + 1, spot.t + 1, w - 2, 1, "#ffd45c");
@@ -34015,6 +34719,8 @@ function climb(summit = 6000) {
   plates.block(yeti.x - 2, yeti.y - 28, yeti.x + 28, yeti.y + 2);
   plates.block(hut.x - 1, hut.y - 1, hut.x + 32, hut.y + 26);
   plates.block(PEAK.x - 6, 0, PEAK.x + 22, PEAK.y + 10);
+  // Signposts stand on the mountain, not in the sky above its skyline.
+  for (let x = 0; x < W; x += 1) plates.block(x, 0, x + 1, skyline(x) + 2);
   plates.block(305, 95, 323, 116); // the avalanche sign
   plates.block(0, 196, 56, H);
 
@@ -34171,13 +34877,10 @@ function climb(summit = 6000) {
       if (s.goal) bigStar(p, PEAK.x + 7, PEAK.y - 26, "#ffd45c", s.now, true);
       // A post and its plate at every 1,000 reached (the rest stay hidden).
       eachReached(s, (f, v, top) => {
-        if (top) { plates.put(p, distance(v), PEAK.x + 6, PEAK.y + 18); return; }
+        // The goal's plate hangs from the summit flagpole; the others are signposts.
+        if (top) { plates.hang(p, distance(v), PEAK.x - 1, PEAK.y - 18); return; }
         const q = s.route.at(f);
-        const qx = Math.round(q.x);
-        const qy = Math.round(q.y);
-        p.rect(qx, qy - 7, 1, 7, "#4a5778");
-        p.rect(qx - 1, qy - 8, 3, 2, "#ffd45c");
-        plates.put(p, distance(v), qx, qy);
+        plates.put(p, distance(v), Math.round(q.x), Math.round(q.y) + 1, { post: true });
       });
     }
   };
@@ -34720,9 +35423,7 @@ function train(summit = 6000) {
         const q = s.route.at(f);
         const qx = Math.round(q.x);
         const qy = Math.round(q.y);
-        p.rect(qx + 6, qy - 8, 1, 8, "#f4f1e8");
-        p.rect(qx + 4, qy - 11, 5, 4, "#f4f1e8"); p.rect(qx + 5, qy - 10, 3, 2, INK);
-        plates.put(p, distance(v, "km"), qx + 6, qy - 4, { lift: 6 });
+        plates.put(p, distance(v, "km"), qx + 6, qy + 1, { post: true });
       });
     }
   };
@@ -34851,10 +35552,11 @@ function dive(summit = 6000) {
       const swim = (speed, off) => ((s.now * speed + off) % (W + 80)) - 40;
       const lamp = (qx, qy) => Math.hypot(qx - x, qy - y) < 40;
       const school = FISH("#c8ccd4", "#eef0f4", 7);
-      for (let k = 0; k < 9; k += 1) blit(p, school, swim(14, k * 8), SEA + 10 + (k % 3) * 4 + Math.round(Math.sin(s.now * 2 + k)));
-      blit(p, TURTLE, W - swim(6, 40), SEA + 26, { flip: true });
+      // (FISH, TURTLE and WHALE are drawn facing left: flipped when they swim right.)
+      for (let k = 0; k < 9; k += 1) blit(p, school, swim(14, k * 8), SEA + 10 + (k % 3) * 4 + Math.round(Math.sin(s.now * 2 + k)), { flip: true });
+      blit(p, TURTLE, W - swim(6, 40), SEA + 26);
       blit(p, JELLY(Math.floor(s.now * 2) % 2), 40, yOf(0.12) + Math.round(Math.sin(s.now) * 3));
-      blit(p, WHALE, W - swim(4, 10) - 30, yOf(0.18), { flip: true });
+      blit(p, WHALE, W - swim(4, 10) - 30, yOf(0.18));
       const deep = (item, qx, qy) => { p.ctx.globalAlpha = lamp(qx, qy) ? 1 : 0.14; blit(p, item, qx, qy); p.ctx.globalAlpha = 1; };
       deep(SQUID(Math.floor(s.now * 3) % 2), 40, yOf(0.4));
       deep(ANGLER, 400, yOf(0.62));
@@ -35016,7 +35718,9 @@ function sled(summit = 6000) {
       }
       p.ctx.globalAlpha = 1;
       // A bear wandering far out, a narwhal surfacing in the lead.
-      blit(p, BEAR(Math.floor(s.now * 3) % 2), ((s.now * 3) % 120) + 300, 168);
+      // To and fro, turning round at each end (it used to jump back to the start).
+      const walk = (s.now * 3) % 240;
+      blit(p, BEAR(Math.floor(s.now * 3) % 2), 300 + (walk < 120 ? walk : 240 - walk), 168, { flip: walk >= 120 });
       const up = (s.now % 6) / 6;
       if (up < 0.35) blit(p, NARWHAL, 120, LEAD - 7 + Math.round(Math.abs(Math.sin(up / 0.35 * Math.PI)) * -4));
       // The Pole.
@@ -35054,9 +35758,7 @@ function sled(summit = 6000) {
         const q = s.route.at(f);
         const qx = Math.round(q.x);
         const qy = Math.round(q.y);
-        p.rect(qx, qy - 8, 1, 8, "#5c3a1f");
-        p.rect(qx + 1, qy - 8, 4, 3, "#c8402e");
-        plates.put(p, distance(v, "km"), qx, qy - 2);
+        plates.put(p, distance(v, "km"), qx, qy + 1, { post: true });
       });
     }
   };
@@ -35911,7 +36613,858 @@ const getLiveContacts = () => call("live_contacts");
 const sendMatchInvites = (ids, code) => call("send_match_invites", { targets: ids, match_code: code });
 const takeMatchInvites = () => call("take_match_invites");
 
-return { PROVIDERS, isConfigured, initAuth, getUser, getProfile, signIn, sendEmailLink, verifyEmailCode, takeAuthRedirectError, getAccountLanguage, saveLanguage, getAccountUnits, saveUnits, saveBase, saveCampPitched, saveTent, saveTentColor, saveTentLook, saveAtlasQuiet, signOut, pullDays, pushDay, getMyProfile, setDisplayName, addFriend, removeFriend, getFriends, createGroup, setGroupKind, setGroupAdmin, addToGroup, leaveGroup, getGroups, createChallenge, getChallenge, setPublicTent, getCrewTents, getCrewPicks, sendNudge, takeNudges, setGroupWebhook, getGroupWebhook, testGroupPost, setPublicLook, joinGroup, renameGroup, newJoinCode, removeFromGroup, getGroupBoard, callDuel, watchDuel, getDuelHistory, findOpenDuel, sendReaction, getDayReactions, takeReactions, getLiveContacts, sendMatchInvites, takeMatchInvites };
+// The playtest form (playtest.js) goes to its own table (supabase/playtest.sql): anyone may
+// send one, signed in or not; only the team reads them. Throws when it didn't arrive.
+async function sendPlaytestFeedback(row) {
+  const supabase = await getClient();
+  if (!supabase) throw new Error("Accounts aren't set up.");
+  const { error } = await supabase.from("playtest_feedback").insert({ ...row, user_id: user?.id || null });
+  if (error) throw new Error(error.message);
+}
+
+// The playtest dashboard (playtest-dashboard.js): who is signed in (waits for the session, so it
+// works straight after the page loads), whether they're on the team (playtest_team), and every
+// answer, newest first. The table only gives rows to the team.
+async function currentUser() {
+  const supabase = await getClient();
+  if (!supabase) return null;
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user || null;
+}
+async function isPlaytestTeam() {
+  const supabase = await getClient();
+  if (!supabase) return false;
+  const { data, error } = await supabase.rpc("is_playtest_team");
+  if (error) throw new Error(error.message);
+  return data === true;
+}
+async function getPlaytestFeedback() {
+  const supabase = await getClient();
+  if (!supabase) throw new Error("Accounts aren't set up.");
+  const { data, error } = await supabase.from("playtest_feedback").select("*").order("created_at", { ascending: false }).limit(2000);
+  if (error) throw new Error(error.message);
+  return data || [];
+}
+
+
+return { PROVIDERS, isConfigured, initAuth, getUser, getProfile, signIn, sendEmailLink, verifyEmailCode, takeAuthRedirectError, getAccountLanguage, saveLanguage, getAccountUnits, saveUnits, saveBase, saveCampPitched, saveTent, saveTentColor, saveTentLook, saveAtlasQuiet, signOut, pullDays, pushDay, getMyProfile, setDisplayName, addFriend, removeFriend, getFriends, createGroup, setGroupKind, setGroupAdmin, addToGroup, leaveGroup, getGroups, createChallenge, getChallenge, setPublicTent, getCrewTents, getCrewPicks, sendNudge, takeNudges, setGroupWebhook, getGroupWebhook, testGroupPost, setPublicLook, joinGroup, renameGroup, newJoinCode, removeFromGroup, getGroupBoard, callDuel, watchDuel, getDuelHistory, findOpenDuel, sendReaction, getDayReactions, takeReactions, getLiveContacts, sendMatchInvites, takeMatchInvites, sendPlaytestFeedback, currentUser, isPlaytestTeam, getPlaytestFeedback };
+})();
+
+// ---- playtest.js
+__modules["playtest.js"] = (() => {
+// The playtest (26 November 2026, request from the team): one link for testers.
+// https://…/?playtest turns it on for this browser (?playtest=off turns it off again):
+//   1. a welcome screen: pick English or Dutch, read how a Daily day works, START;
+//   2. after every finished day, on the end screen: PLAY ANOTHER DAY (the archive) or
+//      GIVE FEEDBACK;
+//   3. the feedback form (mockups/playtest-feedback/ is where it was designed), sent to the
+//      table playtest_feedback in Supabase (supabase/playtest.sql); the team reads it on the
+//      playtest dashboard. The answers wait in this browser as a draft until sent.
+const { LANGUAGES, getLang, num, onLangChange, setLang, t } = __modules["i18n.js"];
+const { MODE_NAME } = __modules["extremes.js"];
+const { ROUND_COLORS } = __modules["journeys.js"];
+const { sounds } = __modules["audio.js"];
+
+const FLAG_KEY = "daily-geography:playtest:v1";
+const DRAFT_KEY = "daily-geography:playtest-draft:v1";
+
+// Daily's five rounds, in their order (daily-days.js).
+const ROUNDS = [
+  { id: "extreme", name: () => MODE_NAME },
+  { id: "pin", name: () => t("round.pin") },
+  { id: "paint", name: () => t("round.paint") },
+  { id: "mystery", name: () => t("round.mystery") },
+  { id: "iceberg", name: () => t("round.deepcut") }
+];
+// The rated sections of the form; difficulty's middle (3) is "just right".
+const RATED = ["questions", "ux", "vibe", "difficulty"];
+
+function readFlag() {
+  const param = new URLSearchParams(location.search).get("playtest");
+  try {
+    if (param === "off") { localStorage.removeItem(FLAG_KEY); return false; }
+    if (param !== null) { localStorage.setItem(FLAG_KEY, "1"); return true; }
+    return localStorage.getItem(FLAG_KEY) === "1";
+  } catch {
+    return param !== null && param !== "off";
+  }
+}
+
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(child => child != null && child !== false));
+  return node;
+};
+const esc = text => String(text ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// getDays(): every Daily day a tester may play, up to today ({ dateKey, puzzleNumber, started,
+// completed, score }). play(dateKey) starts that day; openArchive() opens Daily's archive;
+// send(row) sends the form (throws on failure).
+function initPlaytest({ getDays, play, openArchive, send }) {
+  const active = readFlag();
+  if (!active) return { active, renderEnd() {} };
+  document.documentElement.dataset.playtest = "on";
+
+  let draft = { name: "", email: "", review: "", grade: 0, choice: {}, rate: {}, notes: {}, noSound: false, sentAt: null };
+  try { Object.assign(draft, JSON.parse(localStorage.getItem(DRAFT_KEY) || "null") || {}); } catch { /* a fresh form */ }
+  const saveDraft = () => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* kept for this visit */ } };
+  // Guess the device for them; they can change it.
+  if (!draft.choice.device) {
+    const coarse = matchMedia("(pointer: coarse)").matches;
+    draft.choice.device = !coarse ? "computer" : Math.min(screen.width, screen.height) >= 700 ? "tablet" : "phone";
+  }
+
+  // Which day PLAY starts (27 November 2026, request from the team: a random day every time,
+  // so the testers between them cover the whole calendar): a day left halfway is finished
+  // first; otherwise a random day this tester hasn't started, or any day once all are played.
+  const openDay = () => getDays().find(day => day.started && !day.completed) || null;
+  function nextDay() {
+    const days = getDays();
+    const open = days.find(day => day.started && !day.completed);
+    if (open) return open.dateKey;
+    const fresh = days.filter(day => !day.started);
+    const pool = fresh.length ? fresh : days;
+    return pool[Math.floor(Math.random() * pool.length)]?.dateKey || null;
+  }
+  const playNext = () => { const date = nextDay(); if (date) play(date); };
+
+  /* ---------- 1. the welcome screen ---------- */
+  const welcome = el("div", { className: "playtest-screen", id: "playtestWelcome", role: "dialog" });
+  welcome.setAttribute("aria-modal", "true");
+  document.body.appendChild(welcome);
+
+  function renderWelcome() {
+    const open = openDay();
+    const back = getDays().some(day => day.started);
+    const played = getDays().some(day => day.completed);
+    welcome.innerHTML = `
+      <div class="playtest-card">
+        <header class="playtest-head">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div><strong class="playtest-brand">EXPEDITION</strong><span class="playtest-badge">${t("playtest.badge")}</span></div>
+        </header>
+        <div class="playtest-langs" role="radiogroup" aria-label="${esc(t("playtest.langTitle"))}">
+          ${LANGUAGES.map(language => `<button type="button" role="radio" aria-checked="${language.code === getLang()}" data-lang="${language.code}">
+            <img src="https://flagcdn.com/w40/${language.flag}.png" alt="" width="28" height="20"><span>${language.name}</span></button>`).join("")}
+        </div>
+        <h1>${t(back ? "playtest.welcomeBack" : "playtest.welcome")}</h1>
+        <p class="playtest-intro">${t(back ? "playtest.introBack" : "playtest.intro")}</p>
+        <section class="playtest-rules">
+          <h2>${t("playtest.howTitle")}</h2>
+          <ol>${ROUNDS.map((round, index) => `<li style="--round-color:${ROUND_COLORS[index]}"><b>${index + 1}</b><div><strong>${esc(round.name())}</strong><span>${t(`playtest.rule.${round.id}`)}</span></div></li>`).join("")}</ol>
+          <p class="playtest-foot">${t("playtest.rulesFoot")}</p>
+        </section>
+        <div class="playtest-actions">
+          <button class="btn btn-primary" type="button" data-act="play">${open ? t("playtest.continueDay", { n: open.puzzleNumber }) : t(played ? "playtest.anotherDay" : "playtest.start")}</button>
+          ${back ? `<button class="btn btn-secondary" type="button" data-act="feedback">${t(draft.sentAt ? "playtest.feedbackSent" : "playtest.giveFeedback")}</button>` : ""}
+          ${played ? `<button class="playtest-link" type="button" data-act="archive">${t("playtest.pickDay")}</button>` : ""}
+        </div>
+      </div>`;
+  }
+  welcome.addEventListener("click", event => {
+    const lang = event.target.closest("[data-lang]");
+    if (lang) { sounds.playClick(); setLang(lang.dataset.lang); return; }
+    const act = event.target.closest("[data-act]")?.dataset.act;
+    if (!act) return;
+    sounds.playClick();
+    if (act === "play") { welcome.classList.add("hidden"); playNext(); }
+    if (act === "archive") { welcome.classList.add("hidden"); openArchive(); }
+    if (act === "feedback") openForm();
+  });
+  renderWelcome();
+  welcome.querySelector("[data-act]")?.focus();
+
+  /* ---------- 2. after each day ---------- */
+  // Under the end screen's pages, above HOME: the two ways on.
+  const endBox = el("div", { className: "playtest-end", id: "playtestEnd", hidden: true });
+  document.querySelector("#victoryModal .end-actions")?.before(endBox);
+  function renderEnd(mode) {
+    endBox.hidden = mode !== "daily";
+    if (endBox.hidden) return;
+    endBox.innerHTML = `
+      <p><strong>${t("playtest.endTitle")}</strong> ${t("playtest.endText")}</p>
+      <div class="playtest-end-buttons">
+        <button class="btn btn-primary" type="button" data-act="another">${t("playtest.anotherDay")}</button>
+        <button class="btn btn-secondary" type="button" data-act="feedback">${t(draft.sentAt ? "playtest.feedbackSent" : "playtest.giveFeedback")}</button>
+      </div>`;
+  }
+  endBox.addEventListener("click", event => {
+    const act = event.target.closest("[data-act]")?.dataset.act;
+    if (!act) return;
+    sounds.playClick();
+    if (act === "another") playNext();
+    if (act === "feedback") openForm();
+  });
+
+  /* ---------- 3. the feedback form ---------- */
+  const form = el("div", { className: "playtest-screen playtest-form hidden", id: "playtestForm", role: "dialog" });
+  form.setAttribute("aria-modal", "true");
+  document.body.appendChild(form);
+  let sentView = false;
+
+  const pills = (key, options, cls = "") => `<div class="pt-pills ${cls}" data-choice="${key}">${options.map(([value, label]) =>
+    `<button type="button" data-v="${value}" class="${draft.choice[key] === value ? "is-on" : ""}">${esc(label)}</button>`).join("")}</div>`;
+  const yesNo = key => pills(key, ["yes", "maybe", "no"].map(v => [v, t(`playtest.${v}`)]));
+  const note = (key, placeholder, { label = t("playtest.notes"), prompts = null, meta = true } = {}) => `
+    <div class="pt-note">
+      <span class="pt-label">${label}</span>
+      ${prompts ? `<div class="pt-prompts">${prompts.map(p => `<button type="button">${esc(p)}</button>`).join("")}</div>` : ""}
+      <textarea data-note="${key}" placeholder="${esc(placeholder)}">${esc(draft.notes[key] || "")}</textarea>
+      ${meta ? `<div class="pt-meta"><span class="pt-nudge"></span></div>` : ""}
+    </div>`;
+  const section = (key, title, desc, body) => `
+    <section class="pt-card" data-sec="${key}">
+      <div class="pt-sec-head"><span class="pt-num"></span><h2>${title}</h2></div>
+      ${desc ? `<p class="pt-desc">${desc}</p>` : ""}
+      ${body}
+    </section>`;
+
+  function renderForm() {
+    const days = getDays().filter(day => day.started);
+    if (sentView) {
+      form.innerHTML = `<div class="pt-wrap"><section class="pt-card pt-thanks">
+        <span class="brand-mark is-big" aria-hidden="true"></span>
+        <h1>${t("playtest.thanks")}</h1>
+        <p>${t("playtest.thanksText")}</p>
+        <div class="pt-actions">
+          <button class="btn btn-primary" type="button" data-act="another">${t("playtest.anotherDay")}</button>
+          <button class="btn btn-secondary" type="button" data-act="close">${t("playtest.backToGame")}</button>
+          <button class="btn btn-secondary" type="button" data-act="edit">${t("playtest.edit")}</button>
+        </div></section></div>`;
+      return;
+    }
+    const rated = RATED.map(id => {
+      const labels = t(`playtest.q.${id}.r`).split("|");
+      return section(id, t(`playtest.q.${id}`), t(`playtest.q.${id}.d`), `
+        <div class="pt-q"><div class="pt-q-text">${t("playtest.rating")}</div>
+          <div class="pt-rate" data-rate="${id}">${labels.map((label, i) => {
+            const n = i + 1;
+            const pips = [1, 2, 3, 4, 5].map(p => `<i class="${(id === "difficulty" ? p === n : p <= n) ? "f" : ""}"></i>`).join("");
+            return `<button type="button" data-v="${n}" class="${draft.rate[id] === n ? "is-on" : ""}"><span class="n">${n}</span><span class="pips">${pips}</span><span>${esc(label)}</span></button>`;
+          }).join("")}</div>
+          ${id === "vibe" ? `<label class="pt-check"><input type="checkbox" data-nosound ${draft.noSound ? "checked" : ""}><span>${t("playtest.noSound")}</span></label>` : ""}
+        </div>
+        ${note(id, t(`playtest.q.${id}.ph`), { prompts: t(`playtest.q.${id}.p`).split("|") })}`);
+    }).join("");
+    const roundPills = ROUNDS.map(round => [round.id, round.name()]);
+    form.innerHTML = `
+      <header class="pt-top">
+        <div class="pt-top-row">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div><strong class="playtest-brand">EXPEDITION</strong><span class="playtest-badge">${t("playtest.badge")}</span></div>
+          <div class="pt-langs">${LANGUAGES.map(language => `<button type="button" data-lang="${language.code}" aria-pressed="${language.code === getLang()}">${language.code.toUpperCase()}</button>`).join("")}</div>
+          <button class="modal-close" type="button" data-act="close" aria-label="${esc(t("playtest.close"))}">×</button>
+        </div>
+        <div class="pt-progress"><span></span></div>
+      </header>
+      <div class="pt-wrap">
+        <section class="pt-card pt-hero">
+          <h1>${t("playtest.title")}</h1>
+          <p>${t("playtest.formIntro")}</p>
+          ${days.length ? `<div class="pt-played"><span class="pt-chip">${t("playtest.played")}</span>${days.map(day =>
+            `<span class="pt-chip"><b>${t("playtest.playedDay", { n: day.puzzleNumber })}</b> · ${day.completed ? num(day.score) : t("playtest.unfinished")}</span>`).join("")}</div>` : ""}
+          <div class="pt-tip">${t("playtest.tip")}</div>
+        </section>
+        ${section("you", t("playtest.s.you"), t("playtest.s.you.d"), `
+          <label class="pt-field"><span class="pt-label">${t("playtest.name")}</span>
+            <input type="text" data-field="name" autocomplete="given-name" maxlength="80" placeholder="${esc(t("playtest.name.ph"))}" value="${esc(draft.name)}"></label>
+          <div class="pt-q"><div class="pt-q-text">${t("playtest.device")}</div>${pills("device", ["phone", "tablet", "computer"].map(v => [v, t(`playtest.device.${v}`)]))}</div>
+          <div class="pt-q"><div class="pt-q-text">${t("playtest.habit")}</div>${pills("habit", ["never", "sometimes", "weekly", "daily"].map(v => [v, t(`playtest.habit.${v}`)]))}</div>
+          <div class="pt-q"><div class="pt-q-text">${t("playtest.geo")}</div>${pills("geo", ["1", "2", "3", "4"].map(v => [v, t(`playtest.geo.${v}`)]))}</div>`)}
+        ${section("overall", t("playtest.s.overall"), t("playtest.s.overall.d"), `
+          <div class="pt-grade-big"></div><div class="pt-grade-word"></div>
+          <div class="pt-grade">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-grade="${i + 1}">${i + 1}</button>`).join("")}</div>
+          <div class="pt-grade-scale"><span>${t("playtest.grade.lo")}</span><span>${t("playtest.grade.hi")}</span></div>`)}
+        ${rated}
+        ${section("rounds", t("playtest.s.rounds"), t("playtest.s.rounds.d"), `
+          <div class="pt-q"><div class="pt-q-text">${t("playtest.fav")}</div>${pills("fav", roundPills)}</div>
+          <div class="pt-q"><div class="pt-q-text">${t("playtest.least")}</div>${pills("least", roundPills, "is-gold")}</div>
+          ${note("rounds", t("playtest.rounds.ph"), { label: t("playtest.why"), meta: false })}`)}
+        ${section("again", t("playtest.s.again"), t("playtest.s.again.d"), `
+          <div class="pt-q"><div class="pt-q-text">${t("playtest.tomorrow")}</div>${yesNo("tomorrow")}</div>
+          <div class="pt-q"><div class="pt-q-text">${t("playtest.friend")}</div>${yesNo("friend")}</div>
+          ${note("again", t("playtest.again.ph"), { label: t("playtest.again.n"), meta: false })}`)}
+        ${section("bugs", t("playtest.s.bugs"), t("playtest.s.bugs.d"), `
+          ${pills("bugs", [["none", t("playtest.bugs.none")], ["some", t("playtest.bugs.some")]])}
+          <div class="pt-bug-note" ${draft.choice.bugs === "some" ? "" : "hidden"}>${note("bugs", t("playtest.bugs.ph"), { label: t("playtest.bugs.n"), meta: false })}</div>
+          ${note("facts", t("playtest.facts.ph"), { label: `${t("playtest.facts")}<span class="pt-opt">${t("playtest.optional")}</span>`, meta: false })}`)}
+        ${section("review", t("playtest.s.review"), t("playtest.s.review.d"), `
+          <textarea class="pt-review" data-field="review" placeholder="${esc(t("playtest.review.ph"))}">${esc(draft.review)}</textarea>
+          <label class="pt-field pt-email"><span class="pt-label">${t("playtest.email")}<span class="pt-opt">${t("playtest.optional")}</span></span>
+            <input type="email" data-field="email" autocomplete="email" maxlength="160" placeholder="${esc(t("playtest.email.ph"))}" value="${esc(draft.email)}"></label>`)}
+        <div class="pt-actions">
+          <p class="pt-missing" role="status"></p>
+          <button class="btn btn-primary" type="button" data-act="send">${t("playtest.send")}</button>
+          <button class="btn btn-secondary" type="button" data-act="close">${t("playtest.later")}</button>
+          <p class="pt-small">${t("playtest.auto")}</p>
+        </div>
+      </div>`;
+    form.querySelectorAll(".pt-num").forEach((num, index) => { num.textContent = index + 1; });
+    refresh();
+  }
+
+  const gradeColour = v => ["#ff5a4f", "#ff5a4f", "#ff6f45", "#ff8a3d", "#ffa843", "#ffc94a", "#d9d85a", "#a8e46a", "#7aec78", "#5cf28a"][v - 1];
+  function refresh() {
+    if (sentView) return;
+    form.querySelectorAll("[data-grade]").forEach(button => {
+      const on = draft.grade > 0 && +button.dataset.grade <= draft.grade;
+      button.classList.toggle("is-on", on);
+      button.style.background = on ? gradeColour(draft.grade) : "";
+    });
+    const big = form.querySelector(".pt-grade-big");
+    big.textContent = draft.grade || "";
+    big.style.color = draft.grade ? gradeColour(draft.grade) : "";
+    form.querySelector(".pt-grade-word").textContent = draft.grade ? t(`playtest.grade.${draft.grade}`) : "";
+    const done = {
+      you: Boolean(draft.name.trim()), overall: draft.grade > 0,
+      rounds: Boolean(draft.choice.fav || draft.choice.least), again: Boolean(draft.choice.tomorrow || draft.choice.friend),
+      bugs: Boolean(draft.choice.bugs), review: Boolean(draft.review.trim())
+    };
+    RATED.forEach(id => { done[id] = Boolean(draft.rate[id]); });
+    form.querySelectorAll("[data-sec]").forEach(sec => sec.classList.toggle("is-done", Boolean(done[sec.dataset.sec])));
+    const values = Object.values(done);
+    form.querySelector(".pt-progress span").style.width = `${Math.round(100 * values.filter(Boolean).length / values.length)}%`;
+    form.querySelectorAll(".pt-note").forEach(box => {
+      const nudge = box.querySelector(".pt-nudge");
+      if (!nudge) return;
+      const long = box.querySelector("textarea").value.trim().length >= 40;
+      nudge.textContent = t(long ? "playtest.nudgeGood" : "playtest.nudge");
+      nudge.classList.toggle("is-good", long);
+    });
+    form.querySelector(".pt-bug-note").hidden = draft.choice.bugs !== "some";
+  }
+
+  form.addEventListener("click", event => {
+    const lang = event.target.closest("[data-lang]");
+    if (lang) { sounds.playClick(); setLang(lang.dataset.lang); return; }
+    const grade = event.target.closest("[data-grade]");
+    if (grade) { draft.grade = +grade.dataset.grade; refresh(); saveDraft(); return; }
+    const rate = event.target.closest("[data-rate] button");
+    if (rate) {
+      draft.rate[rate.parentElement.dataset.rate] = +rate.dataset.v;
+      rate.parentElement.querySelectorAll("button").forEach(button => button.classList.toggle("is-on", button === rate));
+      refresh(); saveDraft(); return;
+    }
+    const choice = event.target.closest("[data-choice] button");
+    if (choice) {
+      const key = choice.parentElement.dataset.choice;
+      draft.choice[key] = draft.choice[key] === choice.dataset.v ? undefined : choice.dataset.v;
+      choice.parentElement.querySelectorAll("button").forEach(button => button.classList.toggle("is-on", button.dataset.v === draft.choice[key]));
+      refresh(); saveDraft(); return;
+    }
+    const prompt = event.target.closest(".pt-prompts button");
+    if (prompt) {
+      const area = prompt.closest(".pt-note").querySelector("textarea");
+      area.value = area.value ? `${area.value.trimEnd()}\n${prompt.textContent} ` : `${prompt.textContent} `;
+      area.focus();
+      area.setSelectionRange(area.value.length, area.value.length);
+      draft.notes[area.dataset.note] = area.value;
+      refresh(); saveDraft(); return;
+    }
+    const act = event.target.closest("[data-act]")?.dataset.act;
+    if (!act) return;
+    sounds.playClick();
+    if (act === "close") closeForm();
+    if (act === "send") submit(event.target.closest("[data-act]"));
+    if (act === "edit") { sentView = false; renderForm(); form.scrollTop = 0; }
+    if (act === "another") { closeForm(); welcome.classList.add("hidden"); playNext(); }
+  });
+  form.addEventListener("input", event => {
+    const target = event.target;
+    if (target.dataset.field) draft[target.dataset.field] = target.value;
+    else if (target.dataset.note) draft.notes[target.dataset.note] = target.value;
+    else if (target.matches("[data-nosound]")) draft.noSound = target.checked;
+    refresh(); saveDraft();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !form.classList.contains("hidden")) closeForm();
+  });
+
+  async function submit(button) {
+    const missing = [];
+    if (!draft.name.trim()) missing.push(t("playtest.needName"));
+    if (!draft.grade) missing.push(t("playtest.needGrade"));
+    const status = form.querySelector(".pt-missing");
+    if (missing.length) {
+      status.textContent = t("playtest.need", { list: missing.join(", ") });
+      const first = form.querySelector(!draft.name.trim() ? '[data-field="name"]' : ".pt-grade");
+      first.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (first.matches("input")) first.focus({ preventScroll: true });
+      return;
+    }
+    status.textContent = "";
+    button.disabled = true;
+    button.textContent = t("playtest.sending");
+    const clean = obj => Object.fromEntries(Object.entries(obj).filter(([, v]) => v != null && String(v).trim() !== ""));
+    try {
+      await send({
+        tester: draft.name.trim().slice(0, 80),
+        email: draft.email.trim().slice(0, 160) || null,
+        lang: getLang(),
+        device: draft.choice.device || null,
+        overall: draft.grade,
+        answers: {
+          ratings: Object.fromEntries(RATED.map(id => [id, draft.rate[id] ?? null])),
+          notes: clean(draft.notes),
+          choices: clean(draft.choice),
+          noSound: draft.noSound,
+          review: draft.review.trim()
+        },
+        played: getDays().filter(day => day.started).map(day => ({ date: day.dateKey, day: day.puzzleNumber, completed: day.completed, score: day.score })),
+        client: { width: innerWidth, height: innerHeight, touch: matchMedia("(pointer: coarse)").matches, agent: navigator.userAgent.slice(0, 200) }
+      });
+      draft.sentAt = new Date().toISOString();
+      saveDraft();
+      sentView = true;
+      renderForm();
+      form.scrollTop = 0;
+      renderEnd(document.getElementById("victoryModal")?.dataset.mode);
+    } catch (error) {
+      console.warn("Playtest feedback wasn't sent.", error);
+      status.textContent = t("playtest.failed");
+      button.disabled = false;
+      button.textContent = t("playtest.send");
+    }
+  }
+
+  function openForm() {
+    sentView = false;
+    renderForm();
+    form.classList.remove("hidden");
+    form.scrollTop = 0;
+  }
+  function closeForm() {
+    form.classList.add("hidden");
+    renderWelcome();
+    renderEnd(document.getElementById("victoryModal")?.dataset.mode);
+  }
+
+  onLangChange(() => {
+    if (!welcome.classList.contains("hidden")) renderWelcome();
+    if (!form.classList.contains("hidden")) {
+      const scroll = form.scrollTop;
+      renderForm();
+      form.scrollTop = scroll;
+    }
+    if (!endBox.hidden) renderEnd("daily");
+  });
+
+  return { active, renderEnd };
+}
+
+return { initPlaytest };
+})();
+
+// ---- playtest-dashboard.js
+__modules["playtest-dashboard.js"] = (() => {
+// The team's playtest dashboard (27 November 2026, request from the team): …/?dashboard.
+// Every answer from the playtest form (playtest.js → playtest_feedback in Supabase), with
+// averages per metric, the grades, the rounds, who tested, the days played, every note by
+// section, and each tester's whole form. Only people in playtest_team can read the rows (sign
+// in with Google first). Designed in mockups/playtest-feedback/dashboard.html. English only:
+// it's a tool for the team, not part of the game.
+const { currentUser, getPlaytestFeedback, getProfile, isPlaytestTeam, signIn, signOut } = __modules["auth.js"];
+const { MODE_NAME } = __modules["extremes.js"];
+
+// Google sends you back without the ?dashboard, so the wish to open it waits here.
+const RETURN_KEY = "daily-geography:dashboard-return:v1";
+
+const METRICS = [
+  { id: "questions", name: "Questions", sub: "quality & appeal" },
+  { id: "ux", name: "User experience", sub: "clear, easy to use" },
+  { id: "vibe", name: "Animations, sound & vibe", sub: "" },
+  { id: "difficulty", name: "Difficulty & accessibility", sub: "3 = just right", balance: true }
+];
+const BALANCE = ["Way too hard", "A bit hard", "Just right", "A bit easy", "Way too easy"];
+const DIFF_COLOURS = ["var(--ptd-hard)", "color-mix(in srgb, var(--ptd-hard) 55%, var(--ptd-mid))", "var(--ptd-mid)", "color-mix(in srgb, var(--ptd-easy) 55%, var(--ptd-mid))", "var(--ptd-easy)"];
+const ROUNDS = { extreme: MODE_NAME, pin: "Drop a Pin", paint: "Paint the Map", mystery: "Mystery Country", iceberg: "Iceberg" };
+const LABELS = {
+  device: { phone: "Phone", tablet: "Tablet", computer: "Computer" },
+  habit: { never: "Never", sometimes: "Sometimes", weekly: "Every week", daily: "Every day" },
+  geo: { 1: "Lost without a map", 2: "Average", 3: "Pretty good", 4: "Geography nerd" },
+  yn: { yes: "Yes", maybe: "Maybe", no: "No" }
+};
+const NOTE_TABS = [
+  ["questions", "Questions"], ["ux", "User experience"], ["vibe", "Vibe"], ["difficulty", "Difficulty"],
+  ["rounds", "Rounds"], ["again", "Coming back"], ["bugs", "Bugs"], ["facts", "Wrong facts"], ["review", "Mini reviews"]
+];
+
+const esc = text => String(text ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const avg = list => list.length ? list.reduce((a, b) => a + b, 0) / list.length : null;
+const f1 = v => v == null ? "–" : v.toFixed(1);
+const pct = (n, d) => d ? Math.round((100 * n) / d) : 0;
+const when = iso => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const gradeColour = v => ["#ff5a4f", "#ff5a4f", "#ff6f45", "#ff8a3d", "#ffa843", "#ffc94a", "#d9d85a", "#a8e46a", "#7aec78", "#5cf28a"][Math.max(1, Math.min(10, v)) - 1];
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+// A row of the table → what the dashboard reads.
+function toResponse(row, index) {
+  const answers = row.answers || {};
+  const choices = answers.choices || {};
+  return {
+    i: index, id: row.id, name: row.tester || "?", email: row.email, at: row.created_at,
+    lang: row.lang || "en", device: row.device || choices.device || null, overall: row.overall,
+    habit: choices.habit, geo: choices.geo, fav: choices.fav, least: choices.least,
+    tomorrow: choices.tomorrow, friend: choices.friend, bugs: choices.bugs,
+    ratings: answers.ratings || {}, notes: answers.notes || {}, noSound: Boolean(answers.noSound),
+    review: answers.review || "", played: Array.isArray(row.played) ? row.played : [], client: row.client || null
+  };
+}
+
+// ?dashboard=sample on this computer (localhost, 127.0.0.1) shows made-up rows without signing
+// in, to check the layout; it never runs on the live site.
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const SAMPLE_ROWS = [
+  { id: "s1", tester: "Sample Lotte", lang: "nl", device: "phone", overall: 8, created_at: "2026-11-27T19:12:00Z", email: null,
+    answers: { ratings: { questions: 4, ux: 3, vibe: 5, difficulty: 2 }, noSound: false, review: "Superleuk, iets te moeilijk soms.",
+      choices: { habit: "daily", geo: "3", fav: "mystery", least: "paint", tomorrow: "yes", friend: "yes", bugs: "some" },
+      notes: { ux: "Op mijn telefoon zag ik de LOCK IN-knop eerst niet.", difficulty: "Kleur de kaart was te moeilijk.", bugs: "De globe draaide vanzelf weg." } },
+    played: [{ date: "2026-11-04", day: 4, completed: true, score: 3840 }, { date: "2026-11-12", day: 12, completed: false, score: null }],
+    client: { width: 390, height: 844, touch: true, agent: "Sample" } },
+  { id: "s2", tester: "Sample James", lang: "en", device: "computer", overall: 7, created_at: "2026-11-27T20:40:00Z", email: "sample@example.com",
+    answers: { ratings: { questions: 4, ux: 4, vibe: 4, difficulty: 4 }, noSound: true, review: "Polished and clever, a bit easy.",
+      choices: { habit: "weekly", geo: "4", fav: "extreme", least: "pin", tomorrow: "maybe", friend: "yes", bugs: "none" },
+      notes: { questions: "Highs & Lows questions are the best part.", again: "A streak and my friends' scores." } },
+    played: [{ date: "2026-11-09", day: 9, completed: true, score: 4410 }], client: null },
+  { id: "s3", tester: "Sample Tom", lang: "en", device: "phone", overall: 5, created_at: "2026-11-28T09:02:00Z", email: null,
+    answers: { ratings: { questions: 3, ux: 2, vibe: 3, difficulty: 1 }, noSound: false, review: "",
+      choices: { habit: "never", geo: "1", fav: "pin", least: "iceberg", tomorrow: "no", friend: "maybe", bugs: "some" },
+      notes: { ux: "Didn't know I had to press LOCK IN.", bugs: "Text overlapped on the end screen.", facts: "Day 4: I think the answer was wrong." } },
+    played: [{ date: "2026-11-04", day: 4, completed: true, score: 1420 }], client: null }
+];
+
+function initPlaytestDashboard() {
+  const params = new URLSearchParams(location.search);
+  let wanted = params.has("dashboard");
+  try {
+    if (sessionStorage.getItem(RETURN_KEY)) { wanted = true; sessionStorage.removeItem(RETURN_KEY); }
+  } catch { /* storage blocked */ }
+  if (!wanted) return;
+  if (!params.has("dashboard")) history.replaceState(null, "", `${location.pathname}?dashboard${location.hash}`);
+
+  const root = document.createElement("div");
+  root.id = "playtestDashboard";
+  root.setAttribute("role", "dialog");
+  root.setAttribute("aria-modal", "true");
+  root.setAttribute("aria-label", "Playtest dashboard");
+  document.body.appendChild(root);
+  const $ = selector => root.querySelector(selector);
+
+  let all = [];
+  const S = { lang: "", device: "", latest: true, q: "", tab: "questions", sort: ["at", -1], open: -1 };
+
+  function shell(body, { filters = false, account = null } = {}) {
+    root.innerHTML = `
+      <header class="ptd-top"><div class="ptd-top-in">
+        <div class="ptd-brand"><span class="brand-mark" aria-hidden="true"></span><div>EXPEDITION<small>Playtest dashboard</small></div></div>
+        ${filters ? `<div class="ptd-filters">
+          <div class="ptd-seg" data-filter="latest"><button data-v="1" aria-pressed="${S.latest}" title="One form per tester: their newest">Latest per tester</button><button data-v="" aria-pressed="${!S.latest}">Every send</button></div>
+          <div class="ptd-seg" data-filter="lang"><button data-v="" aria-pressed="${S.lang === ""}">All</button><button data-v="en" aria-pressed="${S.lang === "en"}">EN</button><button data-v="nl" aria-pressed="${S.lang === "nl"}">NL</button></div>
+          <div class="ptd-seg" data-filter="device"><button data-v="" aria-pressed="${S.device === ""}">All</button><button data-v="phone" aria-pressed="${S.device === "phone"}">Phone</button><button data-v="tablet" aria-pressed="${S.device === "tablet"}">Tablet</button><button data-v="computer" aria-pressed="${S.device === "computer"}">Computer</button></div>
+          <input class="ptd-search" type="search" placeholder="Search notes or names" value="${esc(S.q)}">
+        </div>` : ""}
+        <div class="ptd-account">${account ? `<span>${esc(account)}</span>` : ""}
+          ${filters ? `<button class="ptd-btn" data-act="reload" title="Load the newest answers">↻ Refresh</button>` : ""}
+          <button class="ptd-btn" data-act="close">✕ Back to the game</button></div>
+      </div></header>
+      <main class="ptd-main">${body}</main>
+      <div class="ptd-scrim" hidden></div><aside class="ptd-drawer" hidden role="dialog" aria-modal="true"></aside><div class="ptd-tip" hidden></div>`;
+  }
+  const message = (title, text, buttons = "") => `<section class="ptd-card ptd-message"><h2>${title}</h2><p>${text}</p>${buttons}</section>`;
+
+  const sample = LOCAL && params.get("dashboard") === "sample";
+  async function load() {
+    shell(message("Loading…", "Fetching the answers."));
+    if (sample) {
+      all = SAMPLE_ROWS.map(toResponse);
+      showData("SAMPLE DATA (this computer only)");
+      return;
+    }
+    let user = null;
+    try { user = await currentUser(); } catch { /* signed out */ }
+    if (!user) {
+      shell(message("Sign in to see the answers", "Only the team can read the playtest feedback. Sign in with the Google account that's on the team list.",
+        `<button class="btn btn-primary" data-act="signin">Sign in with Google</button>`));
+      return;
+    }
+    const who = user.email || getProfile(user).name;
+    try {
+      if (!(await isPlaytestTeam())) {
+        shell(message("Not on the team list", `You're signed in as <b>${esc(who)}</b>, which isn't on the playtest team list (playtest_team in Supabase).`,
+          `<button class="btn btn-secondary" data-act="signout">Sign out and use another account</button>`), { account: who });
+        return;
+      }
+      all = (await getPlaytestFeedback()).map(toResponse);
+    } catch (error) {
+      shell(message("Couldn't load the answers", esc(error.message), `<button class="btn btn-primary" data-act="reload">Try again</button>`), { account: who });
+      return;
+    }
+    showData(who);
+  }
+  function showData(who) {
+    shell(`
+      <div class="ptd-grid ptd-kpis" data-part="kpis"></div>
+      <div class="ptd-grid ptd-g2">
+        <section class="ptd-card"><h2>Scores per metric <span>average out of 5 · hover for the spread</span></h2><div data-part="metrics"></div></section>
+        <section class="ptd-card"><h2>Overall grade <span>how many testers gave each grade</span></h2><div data-part="hist"></div></section>
+      </div>
+      <div class="ptd-grid ptd-g4">
+        <section class="ptd-card"><h2>Rounds <span>favourite vs least favourite</span></h2><div data-part="rounds"></div></section>
+        <section class="ptd-card"><h2>Days played <span>testers · avg score</span></h2><div data-part="days"></div></section>
+        <section class="ptd-card"><h2>Who tested</h2><div data-part="who"></div></section>
+        <section class="ptd-card"><h2>By group <span>avg overall grade</span></h2><div data-part="groups"></div></section>
+      </div>
+      <section class="ptd-card ptd-gap"><h2>What they wrote <span>click a name to open their whole form</span></h2><div class="ptd-tabs" data-part="tabs"></div><div class="ptd-notes" data-part="notes"></div></section>
+      <section class="ptd-card"><h2>All responses <span>click a row for everything they answered</span></h2><div class="ptd-table-wrap"><table data-part="table"></table></div></section>`,
+    { filters: true, account: who });
+    render();
+  }
+
+  function rows() {
+    const q = S.q.trim().toLowerCase();
+    let list = all.filter(r => (!S.lang || r.lang === S.lang) && (!S.device || r.device === S.device));
+    // Resending the form makes a new row: keep each tester's newest (by name).
+    if (S.latest) {
+      const seen = new Set();
+      list = list.filter(r => { const key = r.name.trim().toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; });
+    }
+    if (q) list = list.filter(r => [r.name, r.review, ...Object.values(r.notes)].join(" ").toLowerCase().includes(q));
+    return list;
+  }
+  const part = name => $(`[data-part="${name}"]`);
+
+  function render() {
+    if (!part("kpis")) return;
+    const rs = rows();
+    if (!all.length) {
+      part("kpis").outerHTML = message("No feedback yet", `Send testers the link: <b>${esc(location.origin + location.pathname)}?playtest</b>. Their answers show up here (↻ Refresh).`);
+    }
+    kpis(rs); metrics(rs); hist(rs); rounds(rs); days(rs); who(rs); groups(rs); notes(rs); table(rs);
+  }
+
+  function kpis(rs) {
+    const el = part("kpis");
+    if (!el) return;
+    const n = rs.length;
+    const yes = key => rs.filter(r => r[key] === "yes").length;
+    const maybe = key => rs.filter(r => r[key] === "maybe").length;
+    const bugs = rs.filter(r => r.bugs === "some").length;
+    const facts = rs.filter(r => r.notes.facts).length;
+    const daysPlayed = rs.reduce((sum, r) => sum + r.played.filter(p => p.completed).length, 0);
+    const grades = rs.map(r => r.overall);
+    el.innerHTML = [
+      ["Responses", `${n}`, `${plural(daysPlayed, "day")} played in total`],
+      ["Overall grade", `${f1(avg(grades))}<small>/10</small>`, n ? `from ${Math.min(...grades)} to ${Math.max(...grades)}` : ""],
+      ["Play again tomorrow", `${pct(yes("tomorrow"), n)}<small>%</small>`, `${yes("tomorrow")} yes · ${maybe("tomorrow")} maybe`],
+      ["Would send to a friend", `${pct(yes("friend"), n)}<small>%</small>`, `${yes("friend")} yes · ${maybe("friend")} maybe`],
+      ["Bug reports", `${bugs}`, plural(facts, "wrong-fact report")]
+    ].map(([label, value, sub]) => `<div class="ptd-card ptd-kpi"><div class="l">${label}</div><div class="v">${value}</div><div class="s">${sub}</div></div>`).join("");
+  }
+
+  function metrics(rs) {
+    part("metrics").innerHTML = METRICS.map(m => {
+      const vals = rs.map(r => r.ratings[m.id]).filter(Boolean);
+      const a = avg(vals);
+      const counts = [1, 2, 3, 4, 5].map(v => vals.filter(x => x === v).length);
+      const spread = esc(counts.map((c, i) => `${m.balance ? BALANCE[i] : i + 1}: <b>${c}</b>`).join("<br>"));
+      const muted = m.id === "vibe" ? rs.filter(r => r.noSound).length : 0;
+      const sub = [m.sub, muted ? `${muted} played muted` : ""].filter(Boolean).join(" · ");
+      const total = vals.length || 1;
+      const viz = m.balance
+        ? `<div class="ptd-dist" data-tip="<b>${m.name}</b><br>${spread}">${counts.map((c, i) => c ? `<span style="width:${(100 * c) / total}%;background:${DIFF_COLOURS[i]}"></span>` : "").join("")}</div>
+           <div class="ptd-ticks"><span>too hard</span><span>just right</span><span>too easy</span></div>`
+        : `<div class="ptd-track" data-tip="<b>${m.name}</b><br>${spread}"><div class="ptd-fill" style="width:${a ? (a / 5) * 100 : 0}%"></div></div>
+           <div class="ptd-ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>`;
+      const avgText = m.balance && a ? `${f1(a)}<small><br>${a < 2.6 ? "on the hard side" : a > 3.4 ? "on the easy side" : "about right"}</small>` : `${f1(a)}<small>/5</small>`;
+      return `<div class="ptd-metric"><div class="name">${m.name}<small>${sub ? `${sub} · ` : ""}n=${vals.length}</small></div><div class="viz">${viz}</div><div class="avg">${avgText}</div></div>`;
+    }).join("") + `<div class="ptd-legend"><span><i style="background:var(--ptd-hard)"></i>Too hard</span><span><i style="background:var(--ptd-mid)"></i>Just right</span><span><i style="background:var(--ptd-easy)"></i>Too easy</span></div>`;
+  }
+
+  function hist(rs) {
+    const counts = Array.from({ length: 10 }, (_, i) => rs.filter(r => r.overall === i + 1));
+    const max = Math.max(1, ...counts.map(list => list.length));
+    part("hist").innerHTML = `<div class="ptd-hist">${counts.map((list, i) => `<div class="col" data-tip="Grade <b>${i + 1}</b>: ${plural(list.length, "tester")}${list.length ? `<br>${esc(list.map(r => r.name).join(", "))}` : ""}">
+      <span class="n">${list.length || ""}</span><span class="b" style="height:${(list.length / max) * 110}px"></span></div>`).join("")}</div>
+      <div class="ptd-hist-axis">${counts.map((_, i) => `<span>${i + 1}</span>`).join("")}</div>`;
+  }
+
+  function rounds(rs) {
+    const fav = key => rs.filter(r => r.fav === key).length;
+    const least = key => rs.filter(r => r.least === key).length;
+    const keys = Object.keys(ROUNDS);
+    const max = Math.max(1, ...keys.flatMap(key => [fav(key), least(key)]));
+    part("rounds").innerHTML = [...keys].sort((a, b) => (fav(b) - least(b)) - (fav(a) - least(a))).map(key => `<div class="ptd-round"><div>${ROUNDS[key]}</div><div class="bars">
+        <div data-tip="<b>${ROUNDS[key]}</b><br>favourite of ${fav(key)}"><span style="width:${(fav(key) / max) * 80}%;background:var(--ptd-fav)"></span>${fav(key)}</div>
+        <div data-tip="<b>${ROUNDS[key]}</b><br>least favourite of ${least(key)}"><span style="width:${(least(key) / max) * 80}%;background:var(--ptd-least)"></span>${least(key)}</div>
+      </div></div>`).join("") +
+      `<div class="ptd-legend"><span><i style="background:var(--ptd-fav)"></i>Favourite</span><span><i style="background:var(--ptd-least)"></i>Least favourite</span></div>`;
+  }
+
+  // Which Daily days the testers played (they get a random one), so a bad day stands out.
+  function days(rs) {
+    const byDay = new Map();
+    rs.forEach(r => r.played.forEach(p => {
+      if (!byDay.has(p.day)) byDay.set(p.day, { day: p.day, testers: 0, scores: [] });
+      const entry = byDay.get(p.day);
+      entry.testers += 1;
+      if (p.completed && p.score != null) entry.scores.push(p.score);
+    }));
+    const list = [...byDay.values()].sort((a, b) => a.day - b.day);
+    part("days").innerHTML = list.length
+      ? `<div class="ptd-days">${list.map(d => `<div class="ptd-mini-row"><span>Day ${d.day}</span><span class="mono">${d.testers} · ${d.scores.length ? Math.round(avg(d.scores)).toLocaleString("en-GB") : "–"}</span></div>`).join("")}</div>`
+      : `<p class="ptd-empty">No days yet.</p>`;
+  }
+
+  function who(rs) {
+    const block = (title, key) => `<div class="ptd-mini"><h3>${title}</h3>${Object.entries(LABELS[key]).map(([v, l]) =>
+      `<div class="ptd-mini-row"><span>${l}</span><span class="mono">${rs.filter(r => String(r[key]) === v).length}</span></div>`).join("")}</div>`;
+    part("who").innerHTML = block("Played on", "device") + block("Plays daily puzzles", "habit") + block("Own geography", "geo") +
+      `<div class="ptd-mini"><h3>Language</h3><div class="ptd-mini-row"><span>English</span><span class="mono">${rs.filter(r => r.lang === "en").length}</span></div><div class="ptd-mini-row"><span>Dutch</span><span class="mono">${rs.filter(r => r.lang === "nl").length}</span></div></div>`;
+  }
+
+  function groups(rs) {
+    const line = (label, list) => {
+      const a = avg(list.map(r => r.overall));
+      return `<div class="ptd-mini-row"><span>${label} <span class="dim">· ${list.length}</span></span><span class="mono" style="color:${a ? gradeColour(Math.round(a)) : "var(--faint)"}">${f1(a)}</span></div>`;
+    };
+    const by = key => Object.entries(LABELS[key]).map(([v, l]) => line(l, rs.filter(r => String(r[key]) === v))).join("");
+    part("groups").innerHTML = `<div class="ptd-mini"><h3>By device</h3>${by("device")}</div><div class="ptd-mini"><h3>By own geography</h3>${by("geo")}</div>` +
+      `<div class="ptd-mini"><h3>By language</h3>${line("English", rs.filter(r => r.lang === "en"))}${line("Dutch", rs.filter(r => r.lang === "nl"))}</div>`;
+  }
+
+  const noteOf = (r, tab) => tab === "review" ? r.review : r.notes[tab];
+  function notes(rs) {
+    part("tabs").innerHTML = NOTE_TABS.map(([key, label]) => `<button data-tab="${key}" aria-pressed="${S.tab === key}">${label}<span class="c">${rs.filter(r => noteOf(r, key)).length}</span></button>`).join("");
+    const list = rs.filter(r => noteOf(r, S.tab));
+    const context = r => {
+      const metric = METRICS.find(m => m.id === S.tab);
+      if (metric) { const v = r.ratings[S.tab]; return v ? `<span class="pill">${metric.balance ? BALANCE[v - 1] : `${v}/5`}</span>` : ""; }
+      if (S.tab === "rounds") return `<span class="pill">♥ ${ROUNDS[r.fav] || "–"} · ✕ ${ROUNDS[r.least] || "–"}</span>`;
+      if (S.tab === "again") return `<span class="pill">tomorrow: ${LABELS.yn[r.tomorrow] || "–"}</span>`;
+      return `<span class="pill">${r.overall}/10</span>`;
+    };
+    part("notes").innerHTML = list.length
+      ? list.map(r => `<div class="ptd-note"><div class="head"><button data-open="${r.i}">${esc(r.name)}</button><span>${r.lang.toUpperCase()}${r.device ? ` · ${LABELS.device[r.device]}` : ""}</span>${context(r)}</div><p>${esc(noteOf(r, S.tab))}</p></div>`).join("")
+      : `<p class="ptd-empty">No notes here${S.q ? " for this search" : ""}.</p>`;
+  }
+
+  const COLS = [
+    ["name", "Name", r => esc(r.name)], ["at", "Sent", r => when(r.at)], ["lang", "Lang", r => r.lang.toUpperCase()],
+    ["device", "Device", r => LABELS.device[r.device] || "–"], ["days", "Days", r => r.played.filter(p => p.completed).length, "n"],
+    ["overall", "Overall", r => `<span class="score" style="background:${gradeColour(r.overall)}">${r.overall}</span>`, "n"],
+    ["questions", "Quest.", r => r.ratings.questions ?? "–", "n"], ["ux", "UX", r => r.ratings.ux ?? "–", "n"],
+    ["vibe", "Vibe", r => r.ratings.vibe ?? "–", "n"], ["difficulty", "Diff.", r => r.ratings.difficulty ? BALANCE[r.ratings.difficulty - 1] : "–"],
+    ["tomorrow", "Again?", r => LABELS.yn[r.tomorrow] || "–"],
+    ["bugs", "Bug", r => r.bugs === "some" ? `<span class="bug">● yes</span>` : `<span class="dim">–</span>`]
+  ];
+  const sortValue = (r, key) => key === "days" ? r.played.filter(p => p.completed).length : key in METRICS.reduce((o, m) => ({ ...o, [m.id]: 1 }), {}) ? r.ratings[key] ?? 0 : r[key] ?? "";
+  function table(rs) {
+    const [key, dir] = S.sort;
+    const list = [...rs].sort((a, b) => { const x = sortValue(a, key), y = sortValue(b, key); return (x > y ? 1 : x < y ? -1 : 0) * dir; });
+    part("table").innerHTML = `<thead><tr>${COLS.map(([id, label, , cls]) => `<th class="${cls || ""}" data-sort="${id}" aria-sort="${key === id ? (dir > 0 ? "ascending" : "descending") : "none"}">${label}</th>`).join("")}</tr></thead>
+      <tbody>${list.map(r => `<tr data-open="${r.i}">${COLS.map(([, , fn, cls]) => `<td class="${cls || ""}">${fn(r)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length}" class="dim">No responses match.</td></tr>`}</tbody>`;
+  }
+
+  function openDrawer(i) {
+    const r = all[i];
+    if (!r) return;
+    S.open = i;
+    const rs = rows();
+    const pos = rs.findIndex(x => x.i === i);
+    const prev = rs[pos - 1], next = rs[pos + 1];
+    const text = v => v ? `<p>${esc(v)}</p>` : `<p class="none">No note</p>`;
+    const sec = (title, right, body) => `<div class="sec"><h4><span>${title}</span>${right ? `<span class="mono">${right}</span>` : ""}</h4>${body}</div>`;
+    const drawer = $(".ptd-drawer");
+    drawer.innerHTML = `
+      <div class="head"><div><h3>${esc(r.name)}</h3><div class="meta">${when(r.at)} · ${r.lang === "nl" ? "Dutch" : "English"}${r.device ? ` · ${LABELS.device[r.device]}` : ""}${r.email ? ` · ${esc(r.email)}` : ""}</div></div>
+        <button class="ptd-btn" data-close aria-label="Close">✕</button></div>
+      <div class="nav"><button class="ptd-btn" data-open="${prev ? prev.i : ""}" ${prev ? "" : "disabled"}>‹ Previous</button><button class="ptd-btn" data-open="${next ? next.i : ""}" ${next ? "" : "disabled"}>Next ›</button><span class="dim">${pos + 1} of ${rs.length}</span></div>
+      <div class="grade"><span class="big" style="color:${gradeColour(r.overall)}">${r.overall}</span><span class="dim">/10 overall</span></div>
+      <div class="chips">
+        ${r.played.map(p => `<span>Day ${p.day} · <b>${p.completed && p.score != null ? p.score.toLocaleString("en-GB") : "unfinished"}</b></span>`).join("")}
+        <span>Puzzles: <b>${LABELS.habit[r.habit] || "–"}</b></span><span>Geography: <b>${LABELS.geo[r.geo] || "–"}</b></span>
+      </div>
+      ${METRICS.map(m => sec(m.name, r.ratings[m.id] ? (m.balance ? BALANCE[r.ratings[m.id] - 1] : `${r.ratings[m.id]}/5`) : "–",
+        (m.id === "vibe" && r.noSound ? `<p class="dim">Played with the sound off</p>` : "") + text(r.notes[m.id]))).join("")}
+      ${sec("Rounds", "", `<div class="chips"><span>Favourite: <b>${ROUNDS[r.fav] || "–"}</b></span><span>Least: <b>${ROUNDS[r.least] || "–"}</b></span></div>${text(r.notes.rounds)}`)}
+      ${sec("Coming back", "", `<div class="chips"><span>Tomorrow: <b>${LABELS.yn[r.tomorrow] || "–"}</b></span><span>Send to a friend: <b>${LABELS.yn[r.friend] || "–"}</b></span></div>${text(r.notes.again)}`)}
+      ${sec("Bugs", r.bugs === "some" ? "something went wrong" : r.bugs === "none" ? "nothing went wrong" : "–", r.bugs === "some" ? text(r.notes.bugs) : "")}
+      ${sec("Wrong facts", "", text(r.notes.facts))}
+      ${sec("Mini review", "", r.review ? `<p>${esc(r.review)}</p>` : `<p class="none">No review</p>`)}
+      ${r.client ? sec("Device", "", `<p class="dim">${r.client.width}×${r.client.height}${r.client.touch ? " · touch" : ""}<br>${esc(r.client.agent || "")}</p>`) : ""}`;
+    drawer.hidden = false;
+    $(".ptd-scrim").hidden = false;
+    drawer.scrollTop = 0;
+  }
+  function closeDrawer() {
+    S.open = -1;
+    const drawer = $(".ptd-drawer");
+    if (drawer) drawer.hidden = true;
+    const scrim = $(".ptd-scrim");
+    if (scrim) scrim.hidden = true;
+  }
+
+  root.addEventListener("click", async event => {
+    const act = event.target.closest("[data-act]")?.dataset.act;
+    if (act === "close") {
+      root.remove();
+      history.replaceState(null, "", `${location.pathname}${location.hash}`);
+      return;
+    }
+    if (act === "reload") { load(); return; }
+    if (act === "signin") {
+      try { sessionStorage.setItem(RETURN_KEY, "1"); } catch { /* reopen it by hand */ }
+      signIn("google").catch(error => { shell(message("Couldn't sign in", esc(error.message))); });
+      return;
+    }
+    if (act === "signout") { await signOut(); load(); return; }
+    const filter = event.target.closest("[data-filter] button");
+    if (filter) {
+      const key = filter.parentElement.dataset.filter;
+      S[key] = key === "latest" ? filter.dataset.v === "1" : filter.dataset.v;
+      filter.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === filter)));
+      render();
+      return;
+    }
+    const tab = event.target.closest("[data-tab]");
+    if (tab) { S.tab = tab.dataset.tab; notes(rows()); return; }
+    const th = event.target.closest("th[data-sort]");
+    if (th) { const key = th.dataset.sort; S.sort = [key, S.sort[0] === key ? -S.sort[1] : key === "name" ? 1 : -1]; table(rows()); return; }
+    const open = event.target.closest("[data-open]");
+    if (open && open.dataset.open !== "") { openDrawer(+open.dataset.open); return; }
+    if (event.target.closest("[data-close]") || event.target.classList.contains("ptd-scrim")) closeDrawer();
+  });
+  root.addEventListener("input", event => {
+    if (!event.target.matches(".ptd-search")) return;
+    S.q = event.target.value;
+    render();
+  });
+  document.addEventListener("keydown", event => {
+    if (!root.isConnected) return;
+    const drawer = $(".ptd-drawer");
+    if (!drawer || drawer.hidden) return;
+    if (event.key === "Escape") closeDrawer();
+    const rs = rows();
+    const pos = rs.findIndex(x => x.i === S.open);
+    if (event.key === "ArrowRight" && rs[pos + 1]) openDrawer(rs[pos + 1].i);
+    if (event.key === "ArrowLeft" && rs[pos - 1]) openDrawer(rs[pos - 1].i);
+  });
+  root.addEventListener("pointermove", event => {
+    const tip = $(".ptd-tip");
+    if (!tip) return;
+    const target = event.target.closest("[data-tip]");
+    if (!target || event.pointerType === "touch") { tip.hidden = true; return; }
+    tip.innerHTML = target.dataset.tip;
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = `${Math.min(event.clientX + 14, innerWidth - w - 8)}px`;
+    tip.style.top = `${event.clientY + 16 + h > innerHeight ? event.clientY - h - 10 : event.clientY + 16}px`;
+  });
+
+  load();
+}
+
+return { initPlaytestDashboard };
 })();
 
 // ---- round-pictures.js
@@ -36198,7 +37751,7 @@ const ROUND_PICTURES = {
   },
   "daily:2026-11-09": {
     pin: {"src":"pictures/daily-2026-11-09-pin.webp","width":640,"height":425,"credit":"Pavel Špindler","license":"CC BY 3.0","link":"https://commons.wikimedia.org/wiki/File:Lhasa_-_Pot%C3%A1la_-_panoramio.jpg","article":"Lhasa","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Lhasa_-_Pot%C3%A1la_-_panoramio.jpg/960px-Lhasa_-_Pot%C3%A1la_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
-    paint: {"src":"pictures/2026-11-17-rank.webp","width":640,"height":353,"credit":"Bjørn Christian Tørrissen","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Aconcagua2016.jpg","article":"Aconcagua","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Aconcagua2016.jpg/960px-Aconcagua2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/2026-11-09-paint.webp","width":640,"height":341,"credit":"Diego Delso","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Panoramic_view_Andes-Chile.jpg","article":"Andes","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Panoramic_view_Andes-Chile.jpg/960px-Panoramic_view_Andes-Chile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     mystery: {"src":"pictures/2026-11-17-mystery.webp","width":640,"height":427,"credit":"Aitenir","license":"CC0","link":"https://commons.wikimedia.org/wiki/File:Bishkek_City%27s_business_center.jpg","article":"Bishkek","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bishkek_City%27s_business_center.jpg/960px-Bishkek_City%27s_business_center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     iceberg: {"src":"pictures/2026-11-17-deepcut.webp","width":640,"height":427,"credit":"Rdevany","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg","article":"Mount Everest","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg/960px-Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
   },
@@ -36206,7 +37759,7 @@ const ROUND_PICTURES = {
     pin: {"src":"pictures/2026-11-18-rank.webp","width":640,"height":394,"credit":"Carsten Steger","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg","article":"Pompeii","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg/960px-Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     paint: {"src":"pictures/2026-11-18-paint.webp","width":640,"height":1056,"credit":"The original uploader was Mark22 at English Wikipedia.","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:SevenWondersOfTheWorld.png","article":"Seven Wonders of the Ancient World","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/SevenWondersOfTheWorld.png/960px-SevenWondersOfTheWorld.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     mystery: {"src":"pictures/2026-11-18-mystery.webp","width":640,"height":432,"credit":"David Felipe Ruiz Hoyos","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_(cropped).jpg","article":"Lima","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_%28cropped%29.jpg/960px-Bas%C3%ADlica_Catedral_Metropolitana_de_Lima_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
-    iceberg: {"src":"pictures/2026-11-18-deepcut.webp","width":640,"height":360,"credit":"Douwe C. van der Zee","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg","article":"Great Pyramid of Giza","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
+    iceberg: {"src":"pictures/daily-2026-11-10-iceberg.webp","width":640,"height":1086,"credit":"Suetonius","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:Suetonius,_De_vita_Caesarum,_Berlin,_Ms._lat._fol._28.jpg","article":"The Twelve Caesars","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Suetonius%2C_De_vita_Caesarum%2C_Berlin%2C_Ms._lat._fol._28.jpg/960px-Suetonius%2C_De_vita_Caesarum%2C_Berlin%2C_Ms._lat._fol._28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
   },
   "daily:2026-11-11": {
     pin: {"src":"pictures/daily-2026-11-11-pin.webp","width":640,"height":429,"credit":"Pavel Kazachkov from Moscow, Russia","license":"CC BY 2.0","link":"https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_(8281675670).jpg","article":"Moscow Kremlin","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Moscow_Kremlin_%288281675670%29.jpg/960px-Moscow_Kremlin_%288281675670%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
@@ -41081,12 +42634,12 @@ const DUEL_CATEGORIES = [
   {
     id: "people",
     name: "People & Cities",
-    stats: ["population", "density", "urban", "growth", "fertility", "medianage", "over65", "under15", "migrants", "motherage", "women", "births", "capitalpop", "migrantstock"]
+    stats: ["population", "density", "urban", "growth", "fertility", "averageage", "over65", "under15", "migrants", "motherage", "women", "births", "capitalpop", "migrantstock"]
   },
   {
     id: "health",
     name: "Health & Body",
-    stats: ["lifeexp", "lifeexpwomen", "lifeexpmen", "lifegap", "menheight", "womenheight", "obesity", "overweight", "diabetes", "smokers", "alcoholwho", "doctors", "nurses", "roaddeaths", "infantdeaths", "inactive", "healthspend", "measles", "anaemia", "airpollutiondeaths", "healthgdp", "smokingmen"]
+    stats: ["lifeexp", "lifeexpwomen", "lifeexpmen", "lifegap", "menheight", "womenheight", "obesity", "overweight", "diabetes", "smokers", "alcoholwho", "roaddeaths", "infantdeaths", "inactive", "healthspend", "measles", "anaemia", "airpollutiondeaths", "healthgdp", "smokingmen"]
   },
   {
     id: "money",
@@ -41148,7 +42701,7 @@ const { COUNTRIES, TERRITORIES } = __modules["countries.js"];
 const { BORDER_KM } = __modules["border-data.js"];
 const { formatValue, getStat } = __modules["extremes.js"];
 const { DUEL_CATEGORIES, GUESS_SHOWN } = __modules["duel-categories.js"];
-const { BID_MAX, BID_MIN, BID_POINTS, DUEL_MAX_ROUND, DUEL_MAX_SPEED_BONUS, DUEL_ROUNDS, DUEL_TIMES, GRACE_MS, GUESS_COST_PER_COUNTRY, PIN_RADII, ROUTE_STEP_PENALTY, PARTY_MIN_START, activeSeats, canStep, rematchHost, rematchIn, rematchReady, rematchSeats, rivalOf, roundTime, routeGraph, seatsOf, standings } = __modules["duel-rules.js"];
+const { BID_MAX, BID_MIN, BID_POINTS, BID_STRIKES, DUEL_MAX_ROUND, DUEL_MAX_SPEED_BONUS, DUEL_ROUNDS, DUEL_TIMES, GRACE_MS, GUESS_COST_PER_COUNTRY, PIN_RADII, ROUTE_STEP_PENALTY, PARTY_MIN_START, activeSeats, canStep, rematchHost, rematchIn, rematchReady, rematchSeats, rivalOf, roundTime, routeGraph, seatsOf, standings } = __modules["duel-rules.js"];
 const { getTentLook } = __modules["base.js"];
 const { callDuel, findOpenDuel, getUser, isConfigured, watchDuel } = __modules["auth.js"];
 const { createCountryInput, createFlagImage, normalizeCountryName, onTap, drawCountryOutline } = __modules["ui.js"];
@@ -41501,6 +43054,8 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const left = Math.max(0, s.deadline - now);
     clockFill.style.transform = `scaleX(${left / total})`;
     clockText.textContent = `${Math.ceil(left / 1000)} s`;
+    // The last seconds: make sure the referee has what you selected, now.
+    if (s.phase === "play" && left < 2000 && !draftBusy && Date.now() - draftTried > 400 && draftPending()) { clearTimeout(draftTimer); flushDraft(); }
     top.dataset.clock = left < 5000 ? "low" : "run";
     const grace = ["pick", "reveal", "intro"].includes(s.phase) ? 0 : GRACE_MS;
     if (now > s.deadline + grace + 300 && syncedFor !== s.deadline) {
@@ -41647,22 +43202,60 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     clearTimeout(draftTimer);
     await move({ type: "answer", answer });
   }
-  // While you play, your answer goes to the referee as a draft (at most every 0.4 s): if the
-  // clock runs out before you lock in, your last answer counts, without the speed bonus.
+  // While you play, your answer goes to the referee as a draft: if the clock runs out before
+  // you lock in, your last answer counts, without the speed bonus. Drafts skip the queue of
+  // moves and are sent until the referee has the one you have now: a draft that failed (a
+  // busy match, a slow connection) is sent again, and in the last seconds it goes at once,
+  // so a country you selected but didn't lock in still counts (28 November 2026).
   let draftTimer = 0;
-  function sendDraft() {
+  let draftHeld = ""; // the round and answer the referee has
+  let draftBusy = false;
+  let draftAgain = false;
+  let draftTried = 0;
+  function sendDraft(delay = 250) {
     clearTimeout(draftTimer);
-    draftTimer = setTimeout(() => {
-      const s = state();
-      if (s?.phase !== "play" || s.locked?.[me()] || serverNow() < s.opensAt) return;
-      const answer = currentAnswer();
-      if (answer) move({ type: "draft", answer });
-    }, 400);
+    draftTimer = setTimeout(flushDraft, delay);
+  }
+  // Whether the answer you have now still has to reach the referee.
+  function draftPending() {
+    const s = state();
+    if (s?.phase !== "play" || s.locked?.[me()] || serverNow() < s.opensAt || serverNow() > s.deadline + GRACE_MS) return false;
+    const answer = currentAnswer();
+    return Boolean(answer) && draftHeld !== `${localKey}|${JSON.stringify(answer)}`;
+  }
+  async function flushDraft() {
+    if (draftBusy) { draftAgain = true; return; }
+    if (!match || !draftPending()) return;
+    const answer = currentAnswer();
+    const held = `${localKey}|${JSON.stringify(answer)}`;
+    draftBusy = true;
+    draftTried = Date.now();
+    let ok = false;
+    try {
+      const data = await callDuel("move", { id: match.id, move: { type: "draft", answer } });
+      ok = Boolean(data) && !data.problem && !data.outcome?.problem;
+      if (data?.id) take(data); // an older referee answers with the whole match
+    } catch { /* sent again below */ }
+    draftBusy = false;
+    if (ok) draftHeld = held;
+    if (draftAgain || !ok) { draftAgain = false; if (draftPending()) sendDraft(ok ? 0 : 600); }
   }
 
   // -------------------------------------------------------------------------
   // Rendering
   // -------------------------------------------------------------------------
+  // Fill the panel without ever detaching the box you're typing in: taking a focused field
+  // out of the page blurs it, and on a phone every live update (the other players' drafts,
+  // the clock) then closed the keyboard and opened it again after each letter.
+  function fillPanel(...parts) {
+    const focused = document.activeElement;
+    const keep = focused && focused !== document.body && parts.find(part => part.parentNode === panel && part.contains(focused));
+    if (!keep) { panel.replaceChildren(...parts); return; }
+    [...panel.childNodes].forEach(node => { if (node !== keep) node.remove(); });
+    const at = parts.indexOf(keep);
+    keep.before(...parts.slice(0, at));
+    keep.after(...parts.slice(at + 1));
+  }
   function render() {
     if (!open) return;
     renderTop();
@@ -41855,7 +43448,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
   const leaveLink = () => button(t("duel.leave"), "duel-link", leaveMatch);
 
   function renderSignedOut() {
-    panel.replaceChildren(
+    fillPanel(
       head(modeLabel(startSize), t(startSize > 2 ? "duel.party.signInTitle" : "duel.signInTitle"), t(!isConfigured ? "duel.notSetUp" : startSize > 2 ? "duel.party.signInText" : "duel.signInText")),
       ...(isConfigured ? [button(t("duel.signIn"), "duel-go", onSignIn)] : [])
     );
@@ -41872,7 +43465,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const joinRow = el("div", "duel-join");
     joinRow.append(field, button(t("duel.join"), "duel-go is-small", joinIt));
     const party = startSize > 2;
-    panel.replaceChildren(
+    fillPanel(
       head(modeLabel(startSize), party ? t("duel.party.startTitle", { n: startSize }) : t("duel.startTitle"), party ? t("duel.party.startText", { n: startSize }) : t("duel.startText")),
       button(party ? t("duel.party.create", { n: startSize }) : t("duel.create"), "duel-go", () => send("create", { size: startSize })),
       el("span", "duel-or", t("duel.or")),
@@ -41897,7 +43490,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     }));
     if (navigator.share) actions.append(button(t("duel.share"), "duel-go is-small is-ghost", () => navigator.share({ title: `Expedition ${modeLabel()}`, text: isParty() ? t("duel.party.shareText", { n: seats().length }) : t("duel.shareText"), url: link }).catch(() => {})));
     if (!isParty()) {
-      panel.replaceChildren(head("1V1", t("duel.waitingTitle"), t("duel.waitingText")), code, actions, el("p", "duel-fine", t("duel.waitingNote")), leaveLink());
+      fillPanel(head("1V1", t("duel.waitingTitle"), t("duel.waitingText")), code, actions, el("p", "duel-fine", t("duel.waitingNote")), leaveLink());
       return;
     }
     // A Party: the seats, filling as friends come in; the host can start a Party of 4 with 3.
@@ -41920,7 +43513,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
       parts.push(button(t("duel.party.startNow", { n: filled.length }), "duel-go", () => move({ type: "start" })));
     } else if (me() === "a" && seats().length > PARTY_MIN_START) parts.push(el("p", "duel-fine", t("duel.party.startAt", { n: PARTY_MIN_START })));
     parts.push(el("p", "duel-fine", t("duel.waitingNote")), leaveLink());
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   function renderPick() {
@@ -41935,7 +43528,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     });
     box.push(list);
     if (!mine) box.push(el("p", "duel-fine", t("duel.pickWait")));
-    panel.replaceChildren(...box);
+    fillPanel(...box);
   }
 
   // The question, as each style asks it.
@@ -42052,7 +43645,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const parts = [head(roundKicker(), t(`duel.task.${round.style}`)), questionBlock(round)];
     if (locked) {
       parts.push(lockedNote());
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     const go = button(t("duel.lockIn"), "duel-go", lockIn);
@@ -42116,11 +43709,11 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
         parts.push(misses);
       }
       parts.push(el("p", "duel-fine", t("duel.icebergFree")));
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     parts.push(el("p", "duel-fine is-last-counts", t("duel.lastCounts")));
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   function chip(country, className = "") {
@@ -42205,12 +43798,12 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     parts.push(standing);
     if (isParty() && out.includes(me())) {
       parts.push(el("p", "duel-wait", t("duel.party.youreOut")));
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     if (!mine) {
       parts.push(el("p", "duel-wait", t("duel.theirTurn", { name: nameOf(turn) })));
-      panel.replaceChildren(...parts);
+      fillPanel(...parts);
       return;
     }
     if (!(local.bid > high)) local.bid = null;
@@ -42224,7 +43817,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     go.disabled = !local.bid;
     const pass = button(leader ? (isParty() ? t("duel.party.passOut") : t("duel.letThem", { name: nameOf(leader) })) : t("duel.pass"), "duel-go is-small is-ghost", () => move({ type: "pass" }));
     parts.push(el("p", "duel-wait is-turn", leader ? t("duel.yourTurnRaise", { n: high }) : t("duel.yourTurnFirst")), el("p", "duel-hint", t("duel.bidHint")), grid, go, pass);
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   // The question card, in the middle: who picked which category, and the question. The
@@ -42238,7 +43831,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const ready = s.ready[me()];
     const go = button(ready ? waitingLabel() : t("duel.continue"), "duel-go", () => move({ type: "ready" }));
     go.disabled = ready;
-    panel.replaceChildren(
+    fillPanel(
       head(roundKicker(), t(`duel.intro.${round.style}`)),
       timeChip(round.style),
       picked,
@@ -42259,7 +43852,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
   let versus = null; // { node, matchId }
   function renderVersus() {
     const s = state();
-    panel.replaceChildren();
+    fillPanel();
     if (!versus || versus.matchId !== match.id) {
       versus?.node.remove();
       versus = { node: el("div", `duel-versus is-in${isParty() ? " is-party" : ""}`), matchId: match.id };
@@ -42389,7 +43982,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     } else if (round.style === "route") {
       rows = [[t("duel.pts.shortest"), pts(DUEL_MAX_ROUND), "plus"], [t("duel.pts.extraHop"), pts(-ROUTE_STEP_PENALTY), "minus"], [t("duel.pts.notThere"), "0", ""]];
     } else if (round.style === "bid") {
-      rows = [[t("duel.pts.nameAll"), t("duel.pts.each", { n: pts(BID_POINTS) }), "plus"], [t("duel.pts.missOne"), t("duel.pts.each", { n: pts(-BID_POINTS) }), "minus"], [t("duel.pts.wrongName"), t("duel.pts.turnOver"), "minus"], [t("duel.pts.outbid"), "0", ""]];
+      rows = [[t("duel.pts.nameAll"), t("duel.pts.each", { n: pts(BID_POINTS) }), "plus"], [t("duel.pts.missOne"), t("duel.pts.each", { n: pts(-BID_POINTS) }), "minus"], [t("duel.pts.wrongName", { n: BID_STRIKES }), t("duel.pts.turnOver"), "minus"], [t("duel.pts.outbid"), "0", ""]];
     } else if (round.style === "highs") {
       rows = [[t("duel.pts.highs1"), pts(1000), "plus"], [t("duel.pts.highs23"), `${pts(950)} · ${pts(900)}`, "plus"],
         [t("duel.pts.highsTop10"), `${pts(650)}–${num(880)}`, "plus"], [t("duel.pts.highsFar"), t("duel.pts.highsLess"), ""]];
@@ -42423,8 +44016,38 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     if (serverNow() < state().opensAt) return;
     const outcome = await move({ type: "name", iso: country.iso });
     if (outcome?.right) sounds.playGuess();
-    if (outcome?.wrong) { sounds.playError(); showToastNotice(t("duel.wrongEnds", { name: countryName(country) }), { problem: true }); }
+    if (outcome?.wrong) {
+      sounds.playError();
+      const name = countryName(country);
+      showToastNotice(outcome.over ? t("duel.wrongEnds", { name }) : t("duel.wrongStrike", { name, n: outcome.strikes, total: BID_STRIKES }), { problem: true });
+    }
     if (outcome?.already) showToastNotice(t("duel.already"), { problem: true });
+  }
+
+  // Bid It's strikes (28 November 2026): three boxes, a red ✕ in each one used, and the wrong
+  // names under them. Everyone sees them, so the others can follow how close it is.
+  let strikesShown = "";
+  function strikesRow(wrongs) {
+    // Only a strike that's new since the last redraw pops in.
+    const key = `${localKey}:${wrongs.length}`;
+    const fresh = key !== strikesShown && wrongs.length > 0;
+    strikesShown = key;
+    const row = el("div", "duel-strikes");
+    row.setAttribute("aria-label", t("duel.strikesLabel", { n: wrongs.length, total: BID_STRIKES }));
+    const boxes = el("div", "duel-strike-boxes");
+    for (let i = 0; i < BID_STRIKES; i++) {
+      const box = el("span", `duel-strike${i < wrongs.length ? " is-used" : ""}${fresh && i === wrongs.length - 1 ? " is-new" : ""}`);
+      // A pixel X (the pixel font has no ✕).
+      if (i < wrongs.length) box.innerHTML = '<svg viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h2v1h1v1h1V1h1V0h2v2H6v1H5v1h1v1h1v2H5V6H4V5H3v1H2v1H0V5h1V4h1V3H1V2H0z"/></svg>';
+      boxes.append(box);
+    }
+    row.append(el("span", "duel-kicker", t("duel.strikes")), boxes);
+    if (wrongs.length) {
+      const list = el("div", "duel-chips");
+      wrongs.forEach(iso => list.append(chip(COUNTRY.get(iso), "is-wrong")));
+      row.append(list);
+    }
+    return row;
   }
 
   function renderName() {
@@ -42444,12 +44067,12 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     ];
     const chips = el("div", "duel-chips");
     named.forEach(iso => chips.append(chip(COUNTRY.get(iso), "is-right")));
-    parts.push(chips);
+    parts.push(strikesRow(s.bid.wrongs || []), chips);
     if (mine) {
-      parts.push(el("p", "duel-hint", t("duel.nameHint")));
+      parts.push(el("p", "duel-hint", t("duel.nameHint", { n: BID_STRIKES })));
       parts.push(countryEntry(nameCountry, t("duel.typeName"), !ready));
     } else parts.push(el("p", "duel-wait", t("duel.watchNaming")));
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   // -------------------------------------------------------------------------
@@ -42481,8 +44104,8 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
       case "bid": {
         if (!(r && state().bid?.bidder === who)) return t("duel.didntBid");
         const named = t("duel.bidResult", { named: entry.named, bid: entry.bid });
-        const wrong = entry.wrong && COUNTRY.get(entry.wrong);
-        return wrong ? `${named} · ${t("duel.wrongWas", { name: countryName(wrong) })}` : named;
+        const wrongs = (entry.wrongs || (entry.wrong ? [entry.wrong] : [])).map(iso => COUNTRY.get(iso)).filter(Boolean);
+        return wrongs.length ? `${named} · ${t("duel.wrongWas", { name: wrongs.map(countryName).join(", ") })}` : named;
       }
       default: return "";
     }
@@ -42645,7 +44268,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
         side.append(el("span", "duel-kicker", label(who)), el("strong", "duel-count", String((r[who]?.countries || []).length)), el("small", "duel-detail", t("duel.paintedCountries")));
         counts.append(side);
       }
-      panel.replaceChildren(head(roundKicker(), t("duel.paintReveal")), counts);
+      fillPanel(head(roundKicker(), t("duel.paintReveal")), counts);
       return;
     }
     const verdict = r.winner === me() ? t("duel.youWin") : r.winner ? t("duel.theyWin", { name: nameOf(r.winner) }) : t("duel.draw");
@@ -42671,7 +44294,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const next = button(ready ? waitingLabel() : s.round >= DUEL_ROUNDS.length - 1 ? t("duel.seeFinal") : t("duel.next"), "duel-go", () => move({ type: "ready" }));
     next.disabled = ready;
     parts.push(next);
-    panel.replaceChildren(...parts);
+    fillPanel(...parts);
   }
 
   // After the match, a screen of its own in two pages (18 November 2026, the standard of the
@@ -42745,7 +44368,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     }, { passive: true });
     const actions = el("div", "duel-actions");
     actions.append(...doneActions(2));
-    panel.replaceChildren(pages, dots, actions);
+    fillPanel(pages, dots, actions);
   }
 
   // Under both end screens: REMATCH and BACK TO THE LOBBY (the lobby on the VERSUS card),
@@ -42838,7 +44461,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const size = seats().length;
     const actions = el("div", "duel-actions");
     actions.append(...doneActions(size));
-    panel.replaceChildren(pages, dots, actions);
+    fillPanel(pages, dots, actions);
   }
 
   // The match in a few lines to send a friend: the score, and a square per round in the
@@ -45598,7 +47221,9 @@ const { JOURNEYS, ROUND_COLORS, createJourney, scoreColor, scoreTier } = __modul
 const { setJourneyLook } = __modules["journey-explorer.js"];
 const { getAccountUnits, getDuelHistory, saveUnits } = __modules["auth.js"];
 const { DUEL_ROUNDS, PARTY_MIN_START, rematchHost, rematchIn, rematchReady, rematchSeats, seatsOf, standings } = __modules["duel-rules.js"];
-const { getAccountLanguage, getProfile, getUser, initAuth, isConfigured: isAuthConfigured, pullDays, pushDay, saveLanguage, sendEmailLink, signIn, signOut, takeAuthRedirectError, verifyEmailCode } = __modules["auth.js"];
+const { getAccountLanguage, getProfile, getUser, initAuth, isConfigured: isAuthConfigured, pullDays, pushDay, saveLanguage, sendEmailLink, sendPlaytestFeedback, signIn, signOut, takeAuthRedirectError, verifyEmailCode } = __modules["auth.js"];
+const { initPlaytest } = __modules["playtest.js"];
+const { initPlaytestDashboard } = __modules["playtest-dashboard.js"];
 const { ROUND_PICTURES } = __modules["round-pictures.js"];
 const { CLUES } = __modules["clues.js"];
 const { sounds } = __modules["audio.js"];
@@ -45669,6 +47294,8 @@ const AUTO_CONTINUE_CLUE_MS = 3500;
 const AUTO_CONTINUE_WRONG_MS = 2000;
 
 const today = toUtcDateKey(new Date());
+// The playtest (playtest.js), set up once the menu and archive exist; null when it's off.
+let playtest = null;
 
 // DAILY's icon (24 November 2026, team choice from mockups/menu-icons, option G): a calendar
 // page with today's date (the puzzle day, which changes at midnight UTC). The same
@@ -48722,11 +50349,10 @@ function showFinalModal() {
   document.getElementById("victoryModal").dataset.mode = activeMode;
   document.getElementById("victoryModal").classList.remove("hidden");
   document.getElementById("endPages").scrollLeft = 0;
+  // Playtest: PLAY ANOTHER DAY or GIVE FEEDBACK under the pages. Before the journey, which
+  // takes its size from the room left (added after it, they squashed the standing journey).
+  playtest?.renderEnd(activeMode);
   const onPhone = window.matchMedia("(max-width: 760px)").matches;
-  // The day's journey, round by round in each round's colour.
-  endClimb = journeyIn(endClimb, "endClimb", { tall: onPhone ? { top: 0.05, bottom: 0.96 } : null });
-  const stretches = getStretches(dayScore);
-  // Played once, then it stays at the day's total.
   // Where the world's top 50, 20, 5 and 1 % started today, as signs on the route, and
   // your own top % over the explorer (sample numbers for now, and the sign says so).
   const worldStats = getDayStats(activeDate, activeMode);
@@ -48737,6 +50363,15 @@ function showFinalModal() {
   const crewBox = document.getElementById("endCrew");
   if (onPhone) document.querySelector("#victoryModal .end-more").prepend(crewBox);
   else document.getElementById("endVersus").after(crewBox);
+  // A challenge you took for this day, and CHALLENGE A FRIEND (challenge.js).
+  challenges?.renderEnd(activeDate, activeMode, dayScore.total, dayScore.completed);
+  crewCard?.renderEnd(document.getElementById("endCrew"), { show: activeMode === MAIN_MODE && dayScore.completed });
+  // The day's journey, round by round in each round's colour. Made last of page 1: it takes
+  // its size from the room that's left, so everything else on the page comes first (27
+  // November 2026: the ruler, CHALLENGE A FRIEND and the playtest buttons came after it, and
+  // the standing journey on a phone was squashed into the smaller box).
+  endClimb = journeyIn(endClimb, "endClimb", { tall: onPhone ? { top: 0.05, bottom: 0.96 } : null });
+  const stretches = getStretches(dayScore);
   if (onPhone) endClimb.setRanks?.(null);
   else endClimb.setRanks?.({
     marks: [50, 20, 5, 1].map(n => ({ value: scoreAtTopPercent(worldStats, n), label: t("end.rankMark", { n }), short: `${n}%` })),
@@ -48756,9 +50391,6 @@ function showFinalModal() {
   const hideSkip = endSkip;
   const skipTimer = setTimeout(hideSkip, Math.max(1800, replayMs || 0));
 
-  // A challenge you took for this day, and CHALLENGE A FRIEND (challenge.js).
-  challenges?.renderEnd(activeDate, activeMode, dayScore.total, dayScore.completed);
-  crewCard?.renderEnd(document.getElementById("endCrew"), { show: activeMode === MAIN_MODE && dayScore.completed });
 
   // You against everyone who played today (sample numbers for now).
   const stats = getDayStats(activeDate, activeMode);
@@ -50281,7 +51913,7 @@ function flyFromMenu() {
 // the example is as true as the game: Dutch men are the tallest (NCD Risk Factor
 // Collaboration). The first card also shows two more questions the game asks.
 const HOW_TO_EXAMPLE = { stat: "menheight", find: "highest" };
-const HOW_TO_MORE_QUESTIONS = [["chickens", "highest"], ["medianage", "lowest"]];
+const HOW_TO_MORE_QUESTIONS = [["chickens", "highest"], ["averageage", "lowest"]];
 function fillHowToExample() {
   const standings = getStandings(HOW_TO_EXAMPLE.stat, HOW_TO_EXAMPLE.find);
   document.getElementById("howToExampleQuestions").replaceChildren(
@@ -51045,6 +52677,25 @@ const archive = initializeHistoryScreens({
   getDayRecord,
   onPlayDay: (...args) => { if (!lobbyBlocks()) enterGameView(...args); },
 });
+
+// The playtest: ?playtest in the address (playtest.js). Testers play a random Daily day up to
+// today (playtest.js picks it); the team's dashboard is ?dashboard (playtest-dashboard.js).
+{
+  const dailyDates = () => getAllPuzzleDays().filter(date => date <= today && hasDailyDay(date));
+  playtest = initPlaytest({
+    getDays: () => dailyDates().map(date => getDayRecord(date, "daily")),
+    play: date => { if (!lobbyBlocks()) mainMenu.showGame("daily", date); },
+    openArchive: () => {
+      endSkip();
+      document.getElementById("victoryModal").classList.add("hidden");
+      archive.openArchive(null, "daily");
+    },
+    send: sendPlaytestFeedback
+  });
+  if (!playtest.active) playtest = null;
+}
+// The team's dashboard of the playtest answers: ?dashboard (playtest-dashboard.js).
+initPlaytestDashboard();
 duel = createDuel({
   globe,
   onExit: () => {
