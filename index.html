@@ -12558,6 +12558,12 @@ const NL_TEXT = {
   "Drop a pin on Rovaniemi, the capital of Finnish Lapland.": "Zet een speld op Rovaniemi, de hoofdstad van Fins Lapland.",
   "Click the home country of each of these pioneers of medicine: Hippocrates, Louis Pasteur, Edward Jenner and Robert Koch.": "Klik het land aan van elk van deze pioniers van de geneeskunde: Hippocrates, Louis Pasteur, Edward Jenner en Robert Koch.",
   "Click the country where each of these winter sights is: the Harbin Ice Festival, the Sapporo Snow Festival, the Quebec Winter Carnival, the Icehotel and the ski slopes of Zermatt.": "Klik het land aan waar elk van deze winterse bezienswaardigheden ligt: het ijsfestival van Harbin, het sneeuwfestival van Sapporo, het wintercarnaval van Quebec, het Icehotel en de skipistes van Zermatt.",
+  "Where do people get the least fat from their food?": "Waar halen mensen het minste vet uit hun eten?",
+  "Which country has lost the most matches at men's World Cups?": "Welk land heeft de meeste wedstrijden verloren op WK's voor mannen?",
+  "Where does the average person cause the least greenhouse gas emissions?": "Waar stoot de gemiddelde persoon de minste broeikasgassen uit?",
+  "Which country has the most threatened bird species?": "Welk land heeft de meeste bedreigde vogelsoorten?",
+  "Where is there the least fresh water per person?": "Waar is er het minste zoet water per persoon?",
+  "In 2025, from which country had the most people fled as refugees?": "Uit welk land waren in 2025 de meeste mensen gevlucht?",
   "Harbin Ice Festival": "IJsfestival van Harbin",
   "Sapporo Snow Festival": "Sneeuwfestival van Sapporo",
   "Quebec Winter Carnival": "Wintercarnaval van Quebec",
@@ -12837,7 +12843,7 @@ const NL_STATS = {
   anaemia: {"name": "Vrouwen met bloedarmoede", "highest": "Waar hebben de meeste vrouwen bloedarmoede (te weinig ijzer in het bloed)?", "lowest": "Waar hebben de minste vrouwen bloedarmoede (te weinig ijzer in het bloed)?"},
   ncddeaths: {"name": "Vroeg sterven aan hartziekte, kanker of diabetes", "highest": "Waar heeft een dertigjarige de grootste kans om voor zijn zeventigste te sterven aan hartziekte, kanker, diabetes of longziekte?", "lowest": "Waar heeft een dertigjarige de kleinste kans om voor zijn zeventigste te sterven aan hartziekte, kanker, diabetes of longziekte?"},
   healthgdp: {"name": "Zorguitgaven, deel van de economie", "highest": "Welk land besteedt het grootste deel van zijn economie aan zorg?", "lowest": "Welk land besteedt het kleinste deel van zijn economie aan zorg?"},
-  refugeesout: {"name": "Vluchtelingen uit het land", "highest": "Uit welk land zijn de meeste mensen gevlucht?", "lowest": "Uit welk land zijn de minste mensen gevlucht?"},
+  refugeesout: {"name": "Vluchtelingen uit het land", "highest": "Uit welk land waren in 2025 de meeste mensen gevlucht?", "lowest": "Uit welk land waren in 2025 de minste mensen gevlucht?"},
   ghgpp: {"name": "Broeikasgassen per persoon", "highest": "Waar stoot de gemiddelde persoon de meeste broeikasgassen uit?", "lowest": "Waar stoot de gemiddelde persoon de minste broeikasgassen uit?"},
   hunger: {"name": "Mensen die niet genoeg te eten krijgen", "highest": "Waar krijgen de meeste mensen niet genoeg te eten?", "lowest": "Waar krijgen de minste mensen niet genoeg te eten?"},
   govhealth: {"name": "Overheidsuitgaven die naar zorg gaan", "highest": "Waar besteedt de overheid het grootste deel van haar budget aan gezondheidszorg?", "lowest": "Waar besteedt de overheid het kleinste deel van haar budget aan gezondheidszorg?"},
@@ -26240,6 +26246,159 @@ const DAILY_DAYS = {
         picture: "Great Lakes"
       }
     }
+  },
+  // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
+  "2026-12-02": {
+    name: "Second Helpings",
+    theme: "What the world eats.",
+    highs: ["fat", "lowest", "Where do people get the least fat from their food?"],
+    // https://en.wikipedia.org/wiki/Bolognese_sauce (ragù alla bolognese, from Bologna)
+    pin: { text: "Drop a pin on Bologna, the city that gave its name to bolognese sauce.", wiki: "Bologna", kind: "spot" },
+    paint: {
+      question: "Click the home country of each of these dishes: sushi, paella, goulash, kimchi and tacos.",
+      // https://en.wikipedia.org/wiki/Sushi, /Paella, /Goulash, /Kimchi, /Taco
+      answers: ["JP", "ES", "HU", "KR", "MX"],
+      labels: { JP: "Sushi", ES: "Paella", HU: "Goulash", KR: "Kimchi", MX: "Tacos" },
+      picture: "Paella"
+    },
+    mystery: "PT",
+    iceberg: {
+      // https://eur-lex.europa.eu/eli/reg/2011/1169/oj (Regulation 1169/2011, Annex II: the 14
+      // allergens; applies since 13 December 2014)
+      question: "Name one of the 14 allergens that food labels in the EU must point out.",
+      answers: {
+        "200": ["Peanuts", "Milk", "Eggs"],
+        "400": ["Nuts", "Fish", "Gluten", "Soy"],
+        "600": ["Crustaceans", "Sesame"],
+        "800": ["Celery", "Mustard", "Molluscs"],
+        "1000": ["Sulphites", "Lupin"]
+      },
+      aliases: {
+        Peanuts: ["Peanut", "Pinda", "Pindas", "Pinda's"], Milk: ["Dairy", "Lactose", "Melk"], Eggs: ["Egg", "Ei", "Eieren"],
+        Nuts: ["Tree nuts", "Nut", "Noten"], Fish: ["Vis"], Gluten: ["Cereals containing gluten", "Wheat", "Tarwe"],
+        Soy: ["Soya", "Soybeans", "Soja"], Crustaceans: ["Shellfish", "Shrimp", "Prawns", "Crab", "Schaaldieren"],
+        Sesame: ["Sesame seeds", "Sesam", "Sesamzaad"], Celery: ["Selderij"], Mustard: ["Mosterd"],
+        Molluscs: ["Mollusks", "Mussels", "Oysters", "Squid", "Weekdieren"], Sulphites: ["Sulfites", "Sulphur dioxide", "Sulfiet", "Sulfieten"],
+        Lupin: ["Lupine", "Lupines", "Lupinen"]
+      },
+      info: {
+        title: "Allergen labels in the EU",
+        text: "Since December 2014, EU food labels must make 14 allergens stand out, for example in bold in the list of ingredients, and restaurants must be able to say which dishes contain them.",
+        facts: [["Allergens", "14"], ["Rule since", "2014"], ["Law", "Regulation 1169/2011"]],
+        picture: "Peanut"
+      }
+    }
+  },
+  // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
+  "2026-12-03": {
+    name: "Final Whistle",
+    theme: "Sport.",
+    highs: ["wclost", "highest", "Which country has lost the most matches at men's World Cups?"],
+    // https://en.wikipedia.org/wiki/Wembley_Stadium (home of the England national team)
+    pin: { text: "Drop a pin on Wembley Stadium, home of England's national football team.", wiki: "Wembley Stadium", kind: "spot" },
+    paint: {
+      question: "Click the home country of each of these sports stars: Usain Bolt, Novak Djokovic, Sachin Tendulkar, Eliud Kipchoge and Mohamed Salah.",
+      // Wikipedia articles of each: Bolt (Jamaica), Drogba (Ivory Coast), Djokovic (Serbia),
+      // Tendulkar (India), Kipchoge (Kenya), Pacquiao (Philippines), Salah (Egypt), Comăneci (Romania)
+      answers: ["JM", "RS", "IN", "KE", "EG"],
+      labels: { JM: "Usain Bolt", RS: "Novak Djokovic", IN: "Sachin Tendulkar", KE: "Eliud Kipchoge", EG: "Mohamed Salah" },
+      picture: "Usain Bolt"
+    },
+    mystery: "CL",
+    iceberg: {
+      // https://en.wikipedia.org/wiki/FIFA_World_Cup_hosts (1930 Uruguay … 2026 Canada, Mexico and
+      // the United States; Mexico the first to host three times: 1970, 1986, 2026; 1974 was in West Germany)
+      question: "Name a country that has hosted the men's football World Cup.",
+      answers: {
+        "200": ["Brazil", "Germany", "France", "United States", "Qatar"],
+        "400": ["Italy", "Spain", "England", "Mexico", "Russia", "Argentina"],
+        "600": ["Japan", "South Korea", "South Africa", "Canada"],
+        "800": ["Uruguay", "Sweden", "Chile"],
+        "1000": ["Switzerland"]
+      },
+      aliases: { Germany: ["West Germany"], England: ["United Kingdom", "UK", "Great Britain", "Britain"], "United States": ["USA", "America"], "South Korea": ["Korea"] },
+      info: {
+        title: "The men's World Cup",
+        text: "Uruguay hosted the first World Cup in 1930. In 2026 three countries shared it for the first time, and Mexico became the first country to host three times.",
+        facts: [["First", "Uruguay 1930"], ["Most", "Mexico, 3 times"], ["2026", "Canada, Mexico, US"]],
+        picture: "FIFA World Cup Trophy"
+      }
+    }
+  },
+  // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
+  "2026-12-05": {
+    name: "Paws and Claws",
+    theme: "Animals.",
+    highs: ["threatenedbirds", "highest", "Which country has the most threatened bird species?"],
+    // https://en.wikipedia.org/wiki/Serengeti (the great wildebeest migration)
+    pin: { text: "Drop a pin on the Serengeti, the African plains famous for lions, elephants and the great migration of zebras.", wiki: "Serengeti", kind: "area" },
+    paint: {
+      question: "Click the one country where each of these animals lives in the wild: the kiwi, the giant panda, the lemur, the koala and the Galápagos giant tortoise.",
+      // Wikipedia articles of each: kiwi (New Zealand), giant panda (China), lemurs (Madagascar),
+      // koala (Australia), okapi (DR Congo), Galápagos tortoise (Ecuador)
+      answers: ["NZ", "CN", "MG", "AU", "EC"],
+      labels: { NZ: "Kiwi", CN: "Giant panda", MG: "Lemur", AU: "Koala", EC: "Galápagos giant tortoise" },
+      picture: "Giant panda"
+    },
+    mystery: "BD",
+    iceberg: {
+      // https://en.wikipedia.org/wiki/Chinese_zodiac (the twelve animals; 2026 is the Year of the
+      // Horse, from 17 February 2026)
+      question: "Name one of the twelve animals of the Chinese zodiac.",
+      answers: {
+        "200": ["Dragon", "Tiger", "Rat"],
+        "400": ["Monkey", "Snake", "Horse"],
+        "600": ["Ox", "Rabbit", "Dog"],
+        "800": ["Pig", "Rooster"],
+        "1000": ["Goat"]
+      },
+      aliases: {
+        Dragon: ["Draak"], Tiger: ["Tijger"], Rat: ["Mouse"], Monkey: ["Aap"], Snake: ["Slang"], Horse: ["Paard"],
+        Ox: ["Cow", "Bull", "Buffalo", "Koe", "Buffel"], Rabbit: ["Hare", "Konijn", "Haas"], Dog: ["Hond"],
+        Pig: ["Boar", "Varken", "Zwijn"], Rooster: ["Chicken", "Cock", "Hen", "Haan", "Kip"], Goat: ["Sheep", "Ram", "Geit", "Schaap"]
+      },
+      info: {
+        title: "The Chinese zodiac",
+        text: "Each year in the twelve-year cycle has its own animal. 2026 is the Year of the Horse, which began with the Lunar New Year on 17 February.",
+        facts: [["Animals", "12"], ["Cycle", "12 years"], ["2026", "Year of the Horse"]],
+        picture: "Chinese zodiac"
+      }
+    }
+  },
+  // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
+  "2026-12-07": {
+    name: "Cleared for Takeoff",
+    theme: "Travel, on International Civil Aviation Day.",
+    highs: ["refugeesout", "highest", "In 2025, from which country had the most people fled as refugees?"],
+    // https://en.wikipedia.org/wiki/Wright_Brothers_National_Memorial (site of the first powered flights, 1903)
+    pin: { text: "Drop a pin on the Wright Brothers National Memorial, where the first powered flight took off in 1903.", wiki: "Wright Brothers National Memorial", kind: "spot" },
+    paint: {
+      question: "Click the home country of each of these airlines: Qantas, Lufthansa, Emirates, KLM and Iberia.",
+      // Wikipedia articles of each: Qantas (Australia), Lufthansa (Germany), Emirates (United Arab
+      // Emirates), KLM (Netherlands), Aeroflot (Russia), Avianca (Colombia), Iberia (Spain)
+      answers: ["AU", "DE", "AE", "NL", "ES"],
+      labels: { AU: "Qantas", DE: "Lufthansa", AE: "Emirates", NL: "KLM", ES: "Iberia" },
+      picture: "Airbus A380"
+    },
+    mystery: "BR",
+    iceberg: {
+      // https://en.wikipedia.org/wiki/NATO_phonetic_alphabet (the 26 code words, in use since 1956)
+      question: "Name a code word of the NATO phonetic alphabet, the one pilots use, other than Alfa.",
+      answers: {
+        "200": ["Bravo", "Charlie", "Delta", "Echo", "Zulu"],
+        "400": ["Foxtrot", "Golf", "Hotel", "Tango", "Victor", "Romeo", "Juliett"],
+        "600": ["India", "Lima", "Oscar", "Papa", "Sierra", "Whiskey"],
+        "800": ["Kilo", "Mike", "November", "Uniform", "X-ray", "Yankee"],
+        "1000": ["Quebec"]
+      },
+      aliases: { Juliett: ["Juliet"], "X-ray": ["Xray", "X ray"], Whiskey: ["Whisky"] },
+      info: {
+        title: "The NATO phonetic alphabet",
+        text: "Pilots and air traffic controllers spell with it so letters aren't misheard on the radio. It has been in use since 1956, after years of testing with speakers of many languages.",
+        facts: [["Code words", "26"], ["In use since", "1956"], ["Used by", "Pilots, ships, armies"]],
+        picture: "Air traffic controller"
+      }
+    }
   }
 };
 
@@ -31930,7 +32089,7 @@ const STAT_WORDS = {
   endemiccrabs: ask("Freshwater crabs found nowhere else", "Where do the most freshwater crab species live that live nowhere else?", "Where do the fewest freshwater crab species live that live nowhere else?"),
   refugeesin: ask("Refugees taken in", "Which country has taken in the most refugees?", "Which country has taken in the fewest refugees?"),
   refugeeshost: ask("Refugees taken in per person", "Which country has taken in the most refugees for its population?", "Which country has taken in the fewest refugees for its population?"),
-  refugeesout: ask("Refugees from the country", "From which country have the most people fled as refugees?", "From which country have the fewest people fled as refugees?"),
+  refugeesout: ask("Refugees from the country", "In 2025, from which country had the most people fled as refugees?", "In 2025, from which country had the fewest people fled as refugees?"),
   refugeesoutpp: ask("Refugees from the country per person", "Which country have the most people fled as refugees, for its population?", "Which country have the fewest people fled as refugees, for its population?"),
   urbangrowth: ask("Growth of cities", "Where are cities growing the fastest?", "Where are cities growing the slowest (or shrinking)?"),
   basicwater: ask("Basic drinking water", "Where do the most people have at least basic drinking water?", "Where do the fewest people have at least basic drinking water?"),
@@ -38029,7 +38188,7 @@ const ROUND_PICTURES = {
     rank: {"src":"pictures/2026-11-24-rank.webp","width":640,"height":423,"credit":"Moahim","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:2018_-_Christiansborg_from_the_Marble_Bridge.jpg","article":"Copenhagen","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/2018_-_Christiansborg_from_the_Marble_Bridge.jpg/960px-2018_-_Christiansborg_from_the_Marble_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
   },
   "2026-11-25": {
-    pinpoint: {"src":"pictures/2026-11-25-pinpoint.webp","width":640,"height":288,"credit":"Superbass","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Schoenbrunn_philharmoniker_2012.jpg","article":"Vienna","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Schoenbrunn_philharmoniker_2012.jpg/960px-Schoenbrunn_philharmoniker_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    pinpoint: {"src":"pictures/2026-11-25-pinpoint.webp","width":640,"height":427,"credit":"Kasa Fue","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Palais_Schwarzenberg_Wien_Sept_2020_1.jpg","article":"Vienna","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Palais_Schwarzenberg_Wien_Sept_2020_1.jpg/960px-Palais_Schwarzenberg_Wien_Sept_2020_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     deepcut: {"src":"pictures/2026-11-25-deepcut.webp","width":640,"height":498,"credit":"Dezo Hoffmann, Distributed by Capitol Records","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg","article":"The Beatles","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg/960px-The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     paint: {"src":"pictures/2026-11-25-paint.webp","width":640,"height":388,"credit":"MrSilesian","license":"CC0","link":"https://commons.wikimedia.org/wiki/File:Eurovision_Song_Contest_2025_ST_Jakobshalle.jpg","article":"St. Jakobshalle","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Eurovision_Song_Contest_2025_ST_Jakobshalle.jpg/960px-Eurovision_Song_Contest_2025_ST_Jakobshalle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     rank: {"src":"pictures/2026-11-25-rank.webp","width":640,"height":853,"credit":"Johann Nepomuk della Croce","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg","article":"Wolfgang Amadeus Mozart","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg/960px-The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
@@ -38325,6 +38484,48 @@ const ROUND_PICTURES = {
     paint: {"src":"pictures/2026-12-08-paint.webp","width":640,"height":425,"credit":"Andrew Hitchcock","license":"CC BY 2.0","link":"https://commons.wikimedia.org/wiki/File:Dusk_on_the_Yangtze_River.jpg","article":"Yangtze","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Dusk_on_the_Yangtze_River.jpg/960px-Dusk_on_the_Yangtze_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     mystery: {"src":"pictures/2026-12-08-mystery.webp","width":640,"height":309,"credit":"Wael El Sisi","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Cairo_From_Tower_(cropped).jpg","article":"Cairo","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cairo_From_Tower_%28cropped%29.jpg/960px-Cairo_From_Tower_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
     iceberg: {"src":"pictures/2026-12-08-deepcut.webp","width":640,"height":492,"credit":"NASA","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:Great_Lakes,_No_Clouds_(4968915002)_Brighter.jpg","article":"Great Lakes","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Great_Lakes%2C_No_Clouds_%284968915002%29_Brighter.jpg/960px-Great_Lakes%2C_No_Clouds_%284968915002%29_Brighter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
+  },
+  "daily:2026-12-01": {
+    pin: {"src":"pictures/daily-2026-12-01-pin.webp","width":640,"height":418,"credit":"fr:Utilisateur:Stéphane_Pecorini","license":"CC BY-SA 2.0 fr","link":"https://commons.wikimedia.org/wiki/File:Geneve_2005_001_Ork.ch.jpg","article":"Geneva","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Geneve_2005_001_Ork.ch.jpg/960px-Geneve_2005_001_Ork.ch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/daily-2026-12-01-paint.webp","width":640,"height":882,"credit":"Paul Nadar","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:Louis_Pasteur,_foto_av_Paul_Nadar,_Crisco_edit.jpg","article":"Louis Pasteur","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg/960px-Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    mystery: {"src":"pictures/daily-2026-12-01-mystery.webp","width":640,"height":360,"credit":"RenaatPeeters","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:DJI_0197_crp_wiki.jpg","article":"Havana","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/DJI_0197_crp_wiki.jpg/960px-DJI_0197_crp_wiki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    iceberg: {"src":"pictures/daily-2026-12-01-iceberg.webp","width":640,"height":412,"credit":"InvictaHOG","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:ABO_blood_type.svg","article":"Blood type","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/ABO_blood_type.svg/960px-ABO_blood_type.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
+  },
+  "daily:2026-12-02": {
+    pin: {"src":"pictures/daily-2026-12-02-pin.webp","width":640,"height":427,"credit":"Fabio Ciminelli","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Torri_di_Bologna,_Bologna.jpg","article":"Bologna","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Torri_di_Bologna%2C_Bologna.jpg/960px-Torri_di_Bologna%2C_Bologna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/daily-2026-12-02-paint.webp","width":640,"height":427,"credit":"Jan Harenburg","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg","article":"Paella","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valenciana_original.jpg/960px-01_Paella_Valenciana_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    mystery: {"src":"pictures/2026-12-03-pinpoint.webp","width":640,"height":331,"credit":"Deensel","license":"CC BY 2.0","link":"https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg","article":"Lisbon","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lisbon_%2836831596786%29_%28cropped%29.jpg/960px-Lisbon_%2836831596786%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    iceberg: {"src":"pictures/daily-2026-12-02-iceberg.webp","width":640,"height":951,"credit":"Franz Eugen Köhler, Köhler's Medizinal-Pflanzen","license":"Public domain","link":"https://commons.wikimedia.org/wiki/File:Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg","article":"Peanut","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg/960px-Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
+  },
+  "daily:2026-12-03": {
+    pin: {"src":"pictures/daily-2026-12-03-pin.webp","width":640,"height":479,"credit":"Arne Müseler","license":"CC BY-SA 3.0 de","link":"https://commons.wikimedia.org/wiki/File:London_Wembley.jpg","article":"Wembley Stadium","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/London_Wembley.jpg/960px-London_Wembley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/daily-2026-12-03-paint.webp","width":514,"height":640,"credit":"Erik van Leeuwen","license":"GFDL","link":"https://commons.wikimedia.org/wiki/File:Usain_Bolt_smiling_Berlin_2009.JPG","article":"Usain Bolt","remote":"https://upload.wikimedia.org/wikipedia/commons/c/c3/Usain_Bolt_smiling_Berlin_2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"},
+    mystery: {"src":"pictures/2026-12-04-pinpoint.webp","width":640,"height":427,"credit":"Miguel hernandez","license":"CC BY-SA 2.0","link":"https://commons.wikimedia.org/wiki/File:Palacio_de_La_Moneda_-_miguelreflex.jpg","article":"Santiago","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Palacio_de_La_Moneda_-_miguelreflex.jpg/960px-Palacio_de_La_Moneda_-_miguelreflex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    iceberg: {"src":"pictures/2026-11-11-paint.webp","width":640,"height":867,"credit":"Djuradj Vujcic","license":"CC BY 2.0","link":"https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg","article":"FIFA World Cup Trophy","remote":"https://upload.wikimedia.org/wikipedia/commons/c/ce/FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"}
+  },
+  "daily:2026-12-04": {
+    pin: {"src":"pictures/daily-2026-12-04-pin.webp","width":640,"height":512,"credit":"Mariordo (Mario Roberto Durán Ortiz)","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:2017_Aerial_view_Hoover_Dam_4774.jpg","article":"Hoover Dam","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/2017_Aerial_view_Hoover_Dam_4774.jpg/960px-2017_Aerial_view_Hoover_Dam_4774.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/daily-2026-12-04-paint.webp","width":640,"height":1062,"credit":"KMJ, alpha masking by Edokter","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.png","article":"Incandescent light bulb","remote":"https://upload.wikimedia.org/wikipedia/commons/b/b4/Gluehlampe_01_KMJ.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"},
+    mystery: {"src":"pictures/daily-2026-12-04-mystery.webp","width":640,"height":426,"credit":"Alex Sergeev (www.asergeev.com)","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:The_Pearl_Marina_in_Nov_2013.jpg","article":"Doha","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/The_Pearl_Marina_in_Nov_2013.jpg/960px-The_Pearl_Marina_in_Nov_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    iceberg: {"src":"pictures/daily-2026-12-04-iceberg.webp","width":640,"height":360,"credit":"Omarius257","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Solar_System_True_Color_EN.png","article":"Solar System","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Solar_System_True_Color_EN.png/960px-Solar_System_True_Color_EN.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
+  },
+  "daily:2026-12-05": {
+    pin: {"src":"pictures/daily-2026-12-05-pin.webp","width":640,"height":662,"credit":"Bamse","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Parks_Tanzania.svg","article":"Serengeti","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Parks_Tanzania.svg/960px-Parks_Tanzania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/daily-2026-12-05-paint.webp","width":640,"height":427,"credit":"J. Patrick Fischer","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG","article":"Giant panda","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Grosser_Panda.JPG/960px-Grosser_Panda.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    mystery: {"src":"pictures/daily-2026-12-05-mystery.webp","width":640,"height":367,"credit":"Sifat777","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Drone_view_from_Kamal_Atat%C3%BCrk_Avenue.jpg","article":"Dhaka","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Drone_view_from_Kamal_Atat%C3%BCrk_Avenue.jpg/960px-Drone_view_from_Kamal_Atat%C3%BCrk_Avenue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    iceberg: {"src":"pictures/daily-2026-12-05-iceberg.webp","width":640,"height":640,"credit":"Jakub Hałun","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Chinese_Zodiac_carvings_on_ceiling_of_Kushida_Shrine,_Fukuoka.jpg","article":"Chinese zodiac","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Chinese_Zodiac_carvings_on_ceiling_of_Kushida_Shrine%2C_Fukuoka.jpg/960px-Chinese_Zodiac_carvings_on_ceiling_of_Kushida_Shrine%2C_Fukuoka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
+  },
+  "daily:2026-12-06": {
+    pin: {"src":"pictures/daily-2026-12-06-pin.webp","width":640,"height":1036,"credit":"Jari Kolehmainen, Flickr user lindstormORG, Idobi, Andriychenko, Biergerry, Arktikum, and Vincent Guth vingtcent","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Rovaniemi_Montage.jpg","article":"Rovaniemi","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Rovaniemi_Montage.jpg/960px-Rovaniemi_Montage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/daily-2026-12-06-paint.webp","width":640,"height":480,"credit":"Original uploader was LiYan at zh.wikipedia","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Harbin_Ice_Festival.jpg","article":"Harbin International Ice and Snow Sculpture Festival","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Harbin_Ice_Festival.jpg/960px-Harbin_Ice_Festival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    mystery: {"src":"pictures/daily-2026-12-06-mystery.webp","width":640,"height":480,"credit":"Olga Berrios","license":"CC BY 2.0","link":"https://commons.wikimedia.org/wiki/File:Caracas_desde_el_%C3%A1vila.jpg","article":"Caracas","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Caracas_desde_el_%C3%A1vila.jpg/960px-Caracas_desde_el_%C3%A1vila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    iceberg: {"src":"pictures/daily-2026-12-06-iceberg.webp","width":640,"height":433,"credit":"Are G Nilsen","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg","article":"Reindeer","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg/960px-Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
+  },
+  "daily:2026-12-07": {
+    pin: {"src":"pictures/daily-2026-12-07-pin.webp","width":640,"height":480,"credit":"Kevin A Pierce","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:On_this_hill.jpg","article":"Wright Brothers National Memorial","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/On_this_hill.jpg/960px-On_this_hill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    paint: {"src":"pictures/daily-2026-12-07-paint.webp","width":640,"height":427,"credit":"Maarten Visser from Capelle aan den IJssel, Nederland","license":"CC BY-SA 2.0","link":"https://commons.wikimedia.org/wiki/File:A6-EDY_A380_Emirates_31_jan_2013_jfk_(8442269364)_(cropped).jpg","article":"Airbus A380","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/A6-EDY_A380_Emirates_31_jan_2013_jfk_%288442269364%29_%28cropped%29.jpg/960px-A6-EDY_A380_Emirates_31_jan_2013_jfk_%288442269364%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    mystery: {"src":"pictures/2026-12-08-pinpoint.webp","width":640,"height":306,"credit":"Arturdiasr","license":"CC BY-SA 4.0","link":"https://commons.wikimedia.org/wiki/File:Planalto_Central_(cropped).jpg","article":"Brasília","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Planalto_Central_%28cropped%29.jpg/960px-Planalto_Central_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"},
+    iceberg: {"src":"pictures/daily-2026-12-07-iceberg.webp","width":640,"height":427,"credit":"Petar Marjanovic","license":"CC BY-SA 3.0","link":"https://commons.wikimedia.org/wiki/File:Air_traffic_controller_Skyguide_at_Airport_Zurich.jpg","article":"Air traffic controller","remote":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Air_traffic_controller_Skyguide_at_Airport_Zurich.jpg/960px-Air_traffic_controller_Skyguide_at_Airport_Zurich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}
   }
 };
 
