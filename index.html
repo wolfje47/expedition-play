@@ -6199,6 +6199,20 @@ h1, h2, h3 { font-weight: normal; }
   .duel-emote { bottom: auto; top: 34%; }
 }
 
+/* A photo full screen, to zoom into (photo-zoom.js; 1 December 2026, playtest). */
+.info-picture.is-zoomable img { cursor: zoom-in; }
+.photo-zoom { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; overflow: hidden; background: rgba(2, 4, 12, 0.96); touch-action: none; user-select: none; -webkit-user-select: none; }
+.photo-zoom img { max-width: 100vw; max-height: 100dvh; object-fit: contain; transform-origin: center; will-change: transform; -webkit-user-drag: none; }
+.photo-zoom-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 12px; z-index: 1; }
+.photo-zoom-caption { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); left: 0; right: 0; margin: 0; padding: 0 16px; color: var(--muted); font-size: 12px; text-align: center; pointer-events: none; }
+
+/* The playtest end screen: only GIVE FEEDBACK and PLAY ANOTHER DAY (playtest.js renderEnd). */
+#victoryModal.is-playtest .end-share, #victoryModal.is-playtest .end-challenge,
+#victoryModal.is-playtest #endCrew, #victoryModal.is-playtest .end-actions { display: none !important; }
+#victoryModal.is-playtest .playtest-end-buttons { grid-template-columns: 1fr; }
+#victoryModal.is-playtest .playtest-end .btn { min-height: 54px; font-size: 11px; }
+.playtest-end .playtest-link { justify-self: center; }
+
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
@@ -9177,6 +9191,7 @@ const EN = {
   "playtest.anotherDay": "▶ PLAY ANOTHER DAY",
   "playtest.giveFeedback": "✎ GIVE FEEDBACK",
   "playtest.feedbackSent": "✓ FEEDBACK SENT · ADD MORE",
+  "playtest.home": "Back to the menu",
   "playtest.endTitle": "Thanks for playing!",
   "playtest.endText": "Play another day, or tell us what you think. You can do both.",
   // The form
@@ -11160,6 +11175,7 @@ const NL = {
   "playtest.anotherDay": "▶ SPEEL NOG EEN DAG",
   "playtest.giveFeedback": "✎ GEEF FEEDBACK",
   "playtest.feedbackSent": "✓ FEEDBACK VERSTUURD · MEER TOEVOEGEN",
+  "playtest.home": "Terug naar het menu",
   "playtest.endTitle": "Bedankt voor het spelen!",
   "playtest.endText": "Speel nog een dag, of vertel ons wat je ervan vindt. Allebei mag ook.",
   "playtest.title": "Hoe was je expeditie?",
@@ -12441,6 +12457,127 @@ const NL_TEXT = {
   "Drop a pin on the Mariana Trench, the deepest point of the ocean.": "Zet een speld op de Marianentrog, het diepste punt van de oceaan.",
   "Drop a pin on the Nürburgring.": "Zet een speld op de Nürburgring.",
   "Drop a pin on Lake Titicaca, high in the Andes.": "Zet een speld op het Titicacameer, hoog in de Andes.",
+  // Batch 2026-12-01-december-week1 (1–7 December 2026, in review)
+  "Vital Signs": "Levenstekenen",
+  "Drop a pin on Geneva, home of the World Health Organization.": "Zet een speld op Genève, de thuisbasis van de Wereldgezondheidsorganisatie.",
+  "Click the country where each of these medical firsts happened: penicillin, the X-ray, insulin, the polio vaccine and the first heart transplant.": "Klik het land aan waar elk van deze medische primeurs gebeurde: penicilline, de röntgenfoto, insuline, het poliovaccin en de eerste harttransplantatie.",
+  "Penicillin": "Penicilline",
+  "X-ray": "Röntgenfoto",
+  "Insulin": "Insuline",
+  "Polio vaccine": "Poliovaccin",
+  "Heart transplant": "Harttransplantatie",
+  "Name one of the eight main blood types: the ABO group plus \"positive\" or \"negative\".": "Noem een van de acht belangrijkste bloedgroepen: de ABO-groep plus \"positief\" of \"negatief\".",
+  "O positive": "O positief",
+  "A positive": "A positief",
+  "B positive": "B positief",
+  "O negative": "O negatief",
+  "A negative": "A negatief",
+  "AB positive": "AB positief",
+  "B negative": "B negatief",
+  "AB negative": "AB negatief",
+  "Blood types": "Bloedgroepen",
+  "Karl Landsteiner discovered the A, B and O blood groups in 1901 and won the Nobel Prize for it in 1930. The positive or negative part is a second group, the Rh factor.": "Karl Landsteiner ontdekte de bloedgroepen A, B en O in 1901 en kreeg er in 1930 de Nobelprijs voor. Het positieve of negatieve deel is een tweede groep, de resusfactor.",
+  "Main types": "Hoofdgroepen",
+  "ABO found": "ABO ontdekt",
+  "Discoverer": "Ontdekker",
+  "Second Helpings": "Tweede portie",
+  "Drop a pin on Bologna, the city that gave its name to bolognese sauce.": "Zet een speld op Bologna, de stad waar de bolognesesaus haar naam aan dankt.",
+  "Click the home country of each of these dishes: sushi, paella, goulash, kimchi and tacos.": "Klik het land van herkomst aan van elk van deze gerechten: sushi, paella, goulash, kimchi en taco's.",
+  "Goulash": "Goulash",
+  "Tacos": "Taco's",
+  "Name one of the 14 allergens that food labels in the EU must point out.": "Noem een van de 14 allergenen die etiketten van voedsel in de EU moeten aangeven.",
+  "Peanuts": "Pinda's",
+  "Milk": "Melk",
+  "Eggs": "Eieren",
+  "Nuts": "Noten",
+  "Fish": "Vis",
+  "Soy": "Soja",
+  "Crustaceans": "Schaaldieren",
+  "Sesame": "Sesamzaad",
+  "Celery": "Selderij",
+  "Mustard": "Mosterd",
+  "Molluscs": "Weekdieren",
+  "Sulphites": "Sulfiet",
+  "Lupin": "Lupine",
+  "Allergen labels in the EU": "Allergenen op etiketten in de EU",
+  "Since December 2014, EU food labels must make 14 allergens stand out, for example in bold in the list of ingredients, and restaurants must be able to say which dishes contain them.": "Sinds december 2014 moeten etiketten in de EU 14 allergenen laten opvallen, bijvoorbeeld vetgedrukt in de lijst met ingrediënten, en moeten restaurants kunnen zeggen in welke gerechten ze zitten.",
+  "Allergens": "Allergenen",
+  "Rule since": "Regel sinds",
+  "Law": "Wet",
+  "Regulation 1169/2011": "Verordening 1169/2011",
+  "Final Whistle": "Laatste fluitsignaal",
+  "Drop a pin on Wembley Stadium, home of England's national football team.": "Zet een speld op het Wembley Stadium, het thuisstadion van het Engelse voetbalelftal.",
+  "Click the home country of each of these sports stars: Usain Bolt, Novak Djokovic, Sachin Tendulkar, Eliud Kipchoge and Mohamed Salah.": "Klik het land aan van elk van deze sportsterren: Usain Bolt, Novak Djokovic, Sachin Tendulkar, Eliud Kipchoge en Mohamed Salah.",
+  "Name a country that has hosted the men's football World Cup.": "Noem een land dat het WK voetbal voor mannen heeft georganiseerd.",
+  "The men's World Cup": "Het WK voor mannen",
+  "Uruguay hosted the first World Cup in 1930. In 2026 three countries shared it for the first time, and Mexico became the first country to host three times.": "Uruguay organiseerde in 1930 het eerste WK. In 2026 deelden voor het eerst drie landen het toernooi, en werd Mexico het eerste land dat drie keer gastheer was.",
+  "First": "Eerste",
+  "Uruguay 1930": "Uruguay 1930",
+  "Most": "Meeste",
+  "Mexico, 3 times": "Mexico, 3 keer",
+  "Canada, Mexico, US": "Canada, Mexico, VS",
+  "Lights On": "Licht aan",
+  "Drop a pin on the Hoover Dam, on the Colorado River.": "Zet een speld op de Hoover Dam, in de Colorado.",
+  "Click the home country of each of these pioneers of electricity: Thomas Edison, Alessandro Volta, Michael Faraday, André-Marie Ampère and Georg Ohm.": "Klik het land aan van elk van deze pioniers van de elektriciteit: Thomas Edison, Alessandro Volta, Michael Faraday, André-Marie Ampère en Georg Ohm.",
+  "Name one of the eight planets of the solar system.": "Noem een van de acht planeten van het zonnestelsel.",
+  "Earth": "Aarde",
+  "Mercury": "Mercurius",
+  "The eight planets": "De acht planeten",
+  "Since 2006 the solar system has had eight planets: that year the International Astronomical Union made Pluto a dwarf planet. Jupiter is the largest and Mercury, the closest to the Sun, the smallest.": "Sinds 2006 heeft het zonnestelsel acht planeten: dat jaar maakte de Internationale Astronomische Unie van Pluto een dwergplaneet. Jupiter is de grootste en Mercurius, het dichtst bij de zon, de kleinste.",
+  "Planets": "Planeten",
+  "Largest": "Grootste",
+  "Pluto demoted": "Pluto teruggezet",
+  "Paws and Claws": "Poten en klauwen",
+  "Drop a pin on the Serengeti, the African plains famous for lions, elephants and the great migration of zebras.": "Zet een speld op de Serengeti, de Afrikaanse vlakte die bekend is om haar leeuwen, olifanten en de grote trek van de zebra's.",
+  "Click the one country where each of these animals lives in the wild: the kiwi, the giant panda, the lemur, the koala and the Galápagos giant tortoise.": "Klik het enige land aan waar elk van deze dieren in het wild leeft: de kiwi, de reuzenpanda, de lemuur, de koala en de Galápagosreuzenschildpad.",
+  "Kiwi": "Kiwi",
+  "Giant panda": "Reuzenpanda",
+  "Lemur": "Lemuur",
+  "Koala": "Koala",
+  "Okapi": "Okapi",
+  "Galápagos giant tortoise": "Galápagosreuzenschildpad",
+  "Name one of the twelve animals of the Chinese zodiac.": "Noem een van de twaalf dieren van de Chinese dierenriem.",
+  "Dragon": "Draak",
+  "Tiger": "Tijger",
+  "Monkey": "Aap",
+  "Snake": "Slang",
+  "Horse": "Paard",
+  "Ox": "Os",
+  "Rabbit": "Konijn",
+  "Dog": "Hond",
+  "Pig": "Varken",
+  "Rooster": "Haan",
+  "Goat": "Geit",
+  "The Chinese zodiac": "De Chinese dierenriem",
+  "Each year in the twelve-year cycle has its own animal. 2026 is the Year of the Horse, which began with the Lunar New Year on 17 February.": "Elk jaar in de cyclus van twaalf jaar heeft een eigen dier. 2026 is het Jaar van het Paard, dat begon met het Chinees Nieuwjaar op 17 februari.",
+  "Animals": "Dieren",
+  "Cycle": "Cyclus",
+  "12 years": "12 jaar",
+  "Year of the Horse": "Jaar van het Paard",
+  "Deep Freeze": "Diepvries",
+  "Drop a pin on Rovaniemi, the capital of Finnish Lapland.": "Zet een speld op Rovaniemi, de hoofdstad van Fins Lapland.",
+  "Click the home country of each of these pioneers of medicine: Hippocrates, Louis Pasteur, Edward Jenner and Robert Koch.": "Klik het land aan van elk van deze pioniers van de geneeskunde: Hippocrates, Louis Pasteur, Edward Jenner en Robert Koch.",
+  "Click the country where each of these winter sights is: the Harbin Ice Festival, the Sapporo Snow Festival, the Quebec Winter Carnival, the Icehotel and the ski slopes of Zermatt.": "Klik het land aan waar elk van deze winterse bezienswaardigheden ligt: het ijsfestival van Harbin, het sneeuwfestival van Sapporo, het wintercarnaval van Quebec, het Icehotel en de skipistes van Zermatt.",
+  "Harbin Ice Festival": "IJsfestival van Harbin",
+  "Sapporo Snow Festival": "Sneeuwfestival van Sapporo",
+  "Quebec Winter Carnival": "Wintercarnaval van Quebec",
+  "Click every country that has hosted the Winter Olympics since 2000.": "Klik elk land aan dat sinds 2000 de Olympische Winterspelen heeft georganiseerd.",
+  "Turin 2006, Milan–Cortina 2026": "Turijn 2006, Milaan-Cortina 2026",
+  "Name one of Santa's reindeer.": "Noem een van de rendieren van de Kerstman.",
+  "Santa's reindeer": "De rendieren van de Kerstman",
+  "Eight reindeer pull the sleigh in the 1823 poem A Visit from St. Nicholas. Rudolph joined them in 1939, in a booklet Robert L. May wrote for the Montgomery Ward department stores.": "In het gedicht A Visit from St. Nicholas uit 1823 trekken acht rendieren de slee. Rudolph kwam er in 1939 bij, in een boekje dat Robert L. May schreef voor de warenhuizen van Montgomery Ward.",
+  "In the poem": "In het gedicht",
+  "Poem": "Gedicht",
+  "Cleared for Takeoff": "Klaar voor vertrek",
+  "Drop a pin on the Wright Brothers National Memorial, where the first powered flight took off in 1903.": "Zet een speld op het Wright Brothers National Memorial, waar in 1903 de eerste gemotoriseerde vlucht opsteeg.",
+  "Click the home country of each of these airlines: Qantas, Lufthansa, Emirates, KLM and Iberia.": "Klik het land aan van elk van deze luchtvaartmaatschappijen: Qantas, Lufthansa, Emirates, KLM en Iberia.",
+  "Name a code word of the NATO phonetic alphabet, the one pilots use, other than Alfa.": "Noem een codewoord van het NAVO-spellingsalfabet, het alfabet van piloten, behalve Alfa.",
+  "The NATO phonetic alphabet": "Het NAVO-spellingsalfabet",
+  "Pilots and air traffic controllers spell with it so letters aren't misheard on the radio. It has been in use since 1956, after years of testing with speakers of many languages.": "Piloten en verkeersleiders spellen ermee zodat letters over de radio niet verkeerd worden verstaan. Het is in gebruik sinds 1956, na jaren testen met sprekers van veel talen.",
+  "Code words": "Codewoorden",
+  "In use since": "In gebruik sinds",
+  "Used by": "Gebruikt door",
+  "Pilots, ships, armies": "Piloten, schepen, legers",
   "Where is the most freshwater fish eaten?": "Waar wordt de meeste zoetwatervis gegeten?",
   "Name a book from J. K. Rowling's Wizarding World.": "Noem een boek uit de tovenaarswereld van J.K. Rowling.",
   "The Wizarding World": "De tovenaarswereld",
@@ -12700,6 +12837,10 @@ const NL_STATS = {
   anaemia: {"name": "Vrouwen met bloedarmoede", "highest": "Waar hebben de meeste vrouwen bloedarmoede (te weinig ijzer in het bloed)?", "lowest": "Waar hebben de minste vrouwen bloedarmoede (te weinig ijzer in het bloed)?"},
   ncddeaths: {"name": "Vroeg sterven aan hartziekte, kanker of diabetes", "highest": "Waar heeft een dertigjarige de grootste kans om voor zijn zeventigste te sterven aan hartziekte, kanker, diabetes of longziekte?", "lowest": "Waar heeft een dertigjarige de kleinste kans om voor zijn zeventigste te sterven aan hartziekte, kanker, diabetes of longziekte?"},
   healthgdp: {"name": "Zorguitgaven, deel van de economie", "highest": "Welk land besteedt het grootste deel van zijn economie aan zorg?", "lowest": "Welk land besteedt het kleinste deel van zijn economie aan zorg?"},
+  refugeesout: {"name": "Vluchtelingen uit het land", "highest": "Uit welk land zijn de meeste mensen gevlucht?", "lowest": "Uit welk land zijn de minste mensen gevlucht?"},
+  ghgpp: {"name": "Broeikasgassen per persoon", "highest": "Waar stoot de gemiddelde persoon de meeste broeikasgassen uit?", "lowest": "Waar stoot de gemiddelde persoon de minste broeikasgassen uit?"},
+  hunger: {"name": "Mensen die niet genoeg te eten krijgen", "highest": "Waar krijgen de meeste mensen niet genoeg te eten?", "lowest": "Waar krijgen de minste mensen niet genoeg te eten?"},
+  govhealth: {"name": "Overheidsuitgaven die naar zorg gaan", "highest": "Waar besteedt de overheid het grootste deel van haar budget aan gezondheidszorg?", "lowest": "Waar besteedt de overheid het kleinste deel van haar budget aan gezondheidszorg?"},
   airpollutiondeaths: {"name": "Doden door luchtvervuiling", "highest": "Waar doodt luchtvervuiling de meeste mensen?", "lowest": "Waar doodt luchtvervuiling de minste mensen?"},
   smokingmen: {"name": "Mannen die roken", "highest": "Waar roken de meeste mannen?", "lowest": "Waar roken de minste mannen?"},
   outofschool: {"name": "Kinderen niet op de basisschool", "highest": "Waar gaan de meeste kinderen van basisschoolleeftijd niet naar school?", "lowest": "Waar gaan de minste kinderen van basisschoolleeftijd niet naar school?"},
@@ -26855,6 +26996,181 @@ const DAILY_PINS = {
     "iso": "PE"
    }
   }
+ },
+ "2026-12-01": {
+  "lat": 46.20166667,
+  "lon": 6.14694444,
+  "exact": 25,
+  "zero": 2000,
+  "article": "Geneva",
+  "url": "https://en.wikipedia.org/wiki/Geneva",
+  "wikidata": "Q71",
+  "from": "wikipedia",
+  "where": {
+   "desc": {
+    "en": "capital of the canton of Geneva, Switzerland",
+    "nl": "hoofdstad van het Zwitserse kanton Genève"
+   },
+   "admin": {
+    "en": "Canton of Geneva",
+    "nl": "Genève"
+   },
+   "country": {
+    "en": "Switzerland",
+    "nl": "Zwitserland",
+    "iso": "CH"
+   }
+  }
+ },
+ "2026-12-02": {
+  "lat": 44.49388889,
+  "lon": 11.34277778,
+  "exact": 25,
+  "zero": 2000,
+  "article": "Bologna",
+  "url": "https://en.wikipedia.org/wiki/Bologna",
+  "wikidata": "Q1891",
+  "from": "wikipedia",
+  "where": {
+   "desc": {
+    "en": "city and commune in Emilia-Romagna, Italy",
+    "nl": "Italiaanse gemeente"
+   },
+   "admin": {
+    "en": "Metropolitan City of Bologna",
+    "nl": "Bologna"
+   },
+   "country": {
+    "en": "Italy",
+    "nl": "Italië",
+    "iso": "IT"
+   }
+  }
+ },
+ "2026-12-03": {
+  "lat": 51.5556,
+  "lon": -0.2794,
+  "exact": 25,
+  "zero": 2000,
+  "article": "Wembley Stadium",
+  "url": "https://en.wikipedia.org/wiki/Wembley_Stadium",
+  "wikidata": "Q128468",
+  "from": "wikipedia",
+  "where": {
+   "desc": {
+    "en": "stadium in London, England",
+    "nl": "voetbalstadion geopend in 2007 in Londen, Verenigd Koninkrijk"
+   },
+   "admin": {
+    "en": "London Borough of Brent",
+    "nl": "Brent"
+   },
+   "country": {
+    "en": "United Kingdom",
+    "nl": "Verenigd Koninkrijk",
+    "iso": "GB"
+   }
+  }
+ },
+ "2026-12-04": {
+  "lat": 36.01555556,
+  "lon": -114.73777778,
+  "exact": 25,
+  "zero": 2000,
+  "article": "Hoover Dam",
+  "url": "https://en.wikipedia.org/wiki/Hoover_Dam",
+  "wikidata": "Q172822",
+  "from": "wikipedia",
+  "where": {
+   "desc": {
+    "en": "hydroelectric dam on the Colorado River, United States",
+    "nl": "stuwdam in Arizona"
+   },
+   "admin": {
+    "en": "Mohave County",
+    "nl": "Mohave County"
+   },
+   "country": {
+    "en": "United States",
+    "nl": "Verenigde Staten",
+    "iso": "US"
+   }
+  }
+ },
+ "2026-12-05": {
+  "lat": -2.33083333,
+  "lon": 34.83333333,
+  "exact": 100,
+  "zero": 2500,
+  "article": "Serengeti",
+  "url": "https://en.wikipedia.org/wiki/Serengeti",
+  "wikidata": "Q4991540",
+  "from": "wikipedia",
+  "where": {
+   "desc": {
+    "en": "geographical region in Africa",
+    "nl": "Streek in Afrika"
+   },
+   "admin": {
+    "en": "Mara Region",
+    "nl": "Mara"
+   },
+   "country": {
+    "en": "Kenya",
+    "nl": "Kenia",
+    "iso": "KE"
+   }
+  }
+ },
+ "2026-12-06": {
+  "lat": 66.5,
+  "lon": 25.73333333,
+  "exact": 25,
+  "zero": 2000,
+  "article": "Rovaniemi",
+  "url": "https://en.wikipedia.org/wiki/Rovaniemi",
+  "wikidata": "Q103717",
+  "from": "wikipedia",
+  "where": {
+   "desc": {
+    "en": "city in the region of Lapland in Finland",
+    "nl": "gemeente in Finland"
+   },
+   "admin": {
+    "en": "Lapland",
+    "nl": "Lapland"
+   },
+   "country": {
+    "en": "Finland",
+    "nl": "Finland",
+    "iso": "FI"
+   }
+  }
+ },
+ "2026-12-07": {
+  "lat": 36.0143,
+  "lon": -75.6679,
+  "exact": 25,
+  "zero": 2000,
+  "article": "Wright Brothers National Memorial",
+  "url": "https://en.wikipedia.org/wiki/Wright_Brothers_National_Memorial",
+  "wikidata": "Q2038747",
+  "from": "wikipedia",
+  "where": {
+   "desc": {
+    "en": "located in Kill Devil Hills, North Carolina, commemorates the first successful, sustained, powered flights in a heavier-than-air machine",
+    "nl": null
+   },
+   "admin": {
+    "en": "Kill Devil Hills",
+    "nl": "Kill Devil Hills"
+   },
+   "country": {
+    "en": "United States",
+    "nl": "Verenigde Staten",
+    "iso": "US"
+   }
+  }
  }
 };
 
@@ -27483,7 +27799,9 @@ const STATS = {
   copa: {"name":"Copa América won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=Copa_Am%C3%A9rica&oldid=1381888266","year":2024,"values":{"AR":16,"AU":0,"AT":0,"BD":0,"BE":0,"BO":1,"BR":9,"CA":0,"CL":2,"CN":0,"CO":1,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":2,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":0,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":15,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":2,"PS":0,"QA":0,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
   goldcup: {"name":"CONCACAF Gold Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=CONCACAF_Gold_Cup&oldid=1386329207","year":2025,"values":{"AR":0,"AU":0,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":1,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":0,"IQ":0,"IE":0,"IL":0,"IT":0,"JP":0,"JO":0,"KE":0,"MY":0,"MX":10,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":0,"SG":0,"ZA":0,"KR":0,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":7,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":0,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":0,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
   asiancup: {"name":"AFC Asian Cup won (men)","unit":"titles","decimals":0,"source":"Wikipedia","url":"https://en.wikipedia.org/w/index.php?title=AFC_Asian_Cup&oldid=1384305868","year":2023,"values":{"AR":0,"AU":1,"AT":0,"BD":0,"BE":0,"BO":0,"BR":0,"CA":0,"CL":0,"CN":0,"CO":0,"CU":0,"DK":0,"EC":0,"EG":0,"ET":0,"FI":0,"FR":0,"DE":0,"GH":0,"GR":0,"IN":0,"ID":0,"IR":3,"IQ":1,"IE":0,"IL":1,"IT":0,"JP":4,"JO":0,"KE":0,"MY":0,"MX":0,"MA":0,"NP":0,"NL":0,"NZ":0,"NG":0,"NO":0,"PK":0,"PE":0,"PH":0,"PL":0,"PT":0,"RU":0,"SA":3,"SG":0,"ZA":0,"KR":2,"ES":0,"SE":0,"CH":0,"TZ":0,"TH":0,"TR":0,"UA":0,"AE":0,"GB":0,"US":0,"UY":0,"VE":0,"VN":0,"AF":0,"AO":0,"AL":0,"AD":0,"AM":0,"AG":0,"AZ":0,"BI":0,"BJ":0,"BF":0,"BG":0,"BH":0,"BS":0,"BA":0,"BY":0,"BZ":0,"BB":0,"BN":0,"BT":0,"BW":0,"CF":0,"CI":0,"CM":0,"CD":0,"CG":0,"KM":0,"CV":0,"CR":0,"CY":0,"CZ":0,"DJ":0,"DM":0,"DO":0,"DZ":0,"ER":0,"EE":0,"FJ":0,"FM":0,"GA":0,"GE":0,"GN":0,"GM":0,"GW":0,"GQ":0,"GD":0,"GT":0,"GY":0,"HN":0,"HR":0,"HT":0,"HU":0,"IS":0,"JM":0,"KZ":0,"KG":0,"KH":0,"KI":0,"KN":0,"KW":1,"LA":0,"LB":0,"LR":0,"LY":0,"LC":0,"LI":0,"LK":0,"LS":0,"LT":0,"LU":0,"LV":0,"MC":0,"MD":0,"MG":0,"MV":0,"MH":0,"MK":0,"ML":0,"MT":0,"MM":0,"ME":0,"MN":0,"MZ":0,"MR":0,"MU":0,"MW":0,"NA":0,"NE":0,"NI":0,"NR":0,"OM":0,"PA":0,"PW":0,"PG":0,"KP":0,"PY":0,"PS":0,"QA":2,"RO":0,"RW":0,"SD":0,"SN":0,"SB":0,"SL":0,"SV":0,"SM":0,"SO":0,"RS":0,"SS":0,"ST":0,"SR":0,"SK":0,"SI":0,"SZ":0,"SC":0,"SY":0,"TD":0,"TG":0,"TJ":0,"TM":0,"TL":0,"TO":0,"TT":0,"TN":0,"TV":0,"UG":0,"UZ":0,"VA":0,"VC":0,"VU":0,"WS":0,"YE":0,"ZM":0,"ZW":0},"years":{},"missing":{}},
-  averageage: {"name":"Average age","unit":"years","decimals":1,"source":"UN World Population Prospects 2024","url":"https://population.un.org/wpp/","year":2023,"values":{"AR":35.5189,"AU":40.0172,"AT":43.6676,"BD":29.5309,"BE":42.4331,"BO":28.7405,"BR":36.0101,"CA":42.0489,"CL":38.5236,"CN":40.0511,"CO":34.6835,"CU":41.8138,"DK":42.3216,"EC":32.0987,"EG":28.2432,"ET":23.6408,"FI":43.9384,"FR":42.6784,"DE":45.0635,"GH":25.7753,"GR":45.4782,"IN":31.5094,"ID":32.557,"IR":33.879,"IQ":25.1876,"IE":39.2308,"IL":33.6067,"IT":46.5304,"JP":48.5077,"JO":28.0767,"KE":24.4048,"MY":32.8196,"MX":32.4117,"MA":32.2153,"NP":29.2609,"NL":42.5138,"NZ":39.6819,"NG":23.2628,"NO":41.2351,"PK":25.4616,"PE":32.9234,"PH":29.3093,"PL":42.4558,"PT":45.7456,"RU":40.6995,"SA":29.9239,"SG":38.8912,"ZA":30.9782,"KR":44.4269,"ES":44.6252,"SE":41.8344,"CH":43.1288,"TZ":22.5749,"TH":40.5317,"TR":34.9971,"UA":43.0869,"AE":31.811,"GB":41.4007,"US":40.1046,"UY":38.8514,"VE":32.9967,"VN":34.2522,"AF":21.8756,"AO":22.3415,"AL":39.5865,"AD":42.8869,"AM":37.9021,"AG":37.4502,"AZ":34.5317,"BI":21.7768,"BJ":23.2188,"BF":22.6577,"BG":44.1137,"BH":32.9894,"BS":37.2406,"BA":44.6549,"BY":41.468,"BZ":29.3827,"BB":39.9622,"BN":33.559,"BT":31.9764,"BW":26.4366,"CF":19.6566,"CI":23.3746,"CM":22.9957,"CD":21.7668,"CG":24.0313,"KM":25.6588,"CV":30.9818,"CR":36.6755,"CY":39.6475,"CZ":42.7404,"DJ":28.5198,"DM":38.0795,"DO":31.4663,"DZ":30.4939,"ER":24.4374,"EE":42.9887,"FJ":30.9212,"FM":27.8914,"GA":26.0282,"GE":38.5793,"GN":23.2244,"GM":23.4639,"GW":23.9463,"GQ":25.7243,"GD":36.3545,"GT":26.9291,"GY":29.9971,"HN":27.4207,"HR":44.5838,"HT":27.6102,"HU":43.2031,"IS":38.7367,"JM":34.4829,"KZ":31.9017,"KG":28.846,"KH":29.3789,"KI":26.7993,"KN":37.0163,"KW":33.803,"LA":28.0378,"LB":32.9962,"LR":23.9061,"LY":30.3351,"LC":36.1712,"LI":43.7267,"LK":35.532,"LS":25.5495,"LT":43.082,"LU":40.4532,"LV":43.5619,"MC":51.3951,"MD":39.1419,"MG":23.9366,"MV":32.1864,"MH":27.2513,"MK":40.9253,"ML":21.1224,"MT":42.8164,"MM":32.3611,"ME":40.2754,"MN":29.3717,"MZ":21.7302,"MR":22.9018,"MU":38.8703,"MW":22.5913,"NA":25.2537,"NE":21.0513,"NI":28.9876,"NR":25.1065,"OM":29.3615,"PA":33.0777,"PW":38.1223,"PG":26.4578,"KP":37.8086,"PY":29.9243,"PS":24.7516,"QA":33.0136,"RO":42.3862,"RW":24.7064,"SD":23.4329,"SN":24.2694,"SB":25.3147,"SL":24.2257,"SV":31.4738,"SM":45.8404,"SO":21.0544,"RS":43.9067,"SS":24.0759,"ST":24.9019,"SR":32.0819,"SK":41.7575,"SI":43.9372,"SZ":26.2605,"SC":35.234,"SY":27.5347,"TD":20.9195,"TG":24.1553,"TJ":26.0813,"TM":28.8457,"TL":26.3461,"TO":27.8133,"TT":37.8263,"TN":34.1669,"TV":29.3856,"UG":21.3352,"UZ":29.5334,"VA":57.3962,"VC":36.3449,"VU":25.4072,"WS":26.7762,"YE":22.9017,"ZM":22.3562,"ZW":23.4482},"years":{},"missing":{}}
+  averageage: {"name":"Average age","unit":"years","decimals":1,"source":"UN World Population Prospects 2024","url":"https://population.un.org/wpp/","year":2023,"values":{"AR":35.5189,"AU":40.0172,"AT":43.6676,"BD":29.5309,"BE":42.4331,"BO":28.7405,"BR":36.0101,"CA":42.0489,"CL":38.5236,"CN":40.0511,"CO":34.6835,"CU":41.8138,"DK":42.3216,"EC":32.0987,"EG":28.2432,"ET":23.6408,"FI":43.9384,"FR":42.6784,"DE":45.0635,"GH":25.7753,"GR":45.4782,"IN":31.5094,"ID":32.557,"IR":33.879,"IQ":25.1876,"IE":39.2308,"IL":33.6067,"IT":46.5304,"JP":48.5077,"JO":28.0767,"KE":24.4048,"MY":32.8196,"MX":32.4117,"MA":32.2153,"NP":29.2609,"NL":42.5138,"NZ":39.6819,"NG":23.2628,"NO":41.2351,"PK":25.4616,"PE":32.9234,"PH":29.3093,"PL":42.4558,"PT":45.7456,"RU":40.6995,"SA":29.9239,"SG":38.8912,"ZA":30.9782,"KR":44.4269,"ES":44.6252,"SE":41.8344,"CH":43.1288,"TZ":22.5749,"TH":40.5317,"TR":34.9971,"UA":43.0869,"AE":31.811,"GB":41.4007,"US":40.1046,"UY":38.8514,"VE":32.9967,"VN":34.2522,"AF":21.8756,"AO":22.3415,"AL":39.5865,"AD":42.8869,"AM":37.9021,"AG":37.4502,"AZ":34.5317,"BI":21.7768,"BJ":23.2188,"BF":22.6577,"BG":44.1137,"BH":32.9894,"BS":37.2406,"BA":44.6549,"BY":41.468,"BZ":29.3827,"BB":39.9622,"BN":33.559,"BT":31.9764,"BW":26.4366,"CF":19.6566,"CI":23.3746,"CM":22.9957,"CD":21.7668,"CG":24.0313,"KM":25.6588,"CV":30.9818,"CR":36.6755,"CY":39.6475,"CZ":42.7404,"DJ":28.5198,"DM":38.0795,"DO":31.4663,"DZ":30.4939,"ER":24.4374,"EE":42.9887,"FJ":30.9212,"FM":27.8914,"GA":26.0282,"GE":38.5793,"GN":23.2244,"GM":23.4639,"GW":23.9463,"GQ":25.7243,"GD":36.3545,"GT":26.9291,"GY":29.9971,"HN":27.4207,"HR":44.5838,"HT":27.6102,"HU":43.2031,"IS":38.7367,"JM":34.4829,"KZ":31.9017,"KG":28.846,"KH":29.3789,"KI":26.7993,"KN":37.0163,"KW":33.803,"LA":28.0378,"LB":32.9962,"LR":23.9061,"LY":30.3351,"LC":36.1712,"LI":43.7267,"LK":35.532,"LS":25.5495,"LT":43.082,"LU":40.4532,"LV":43.5619,"MC":51.3951,"MD":39.1419,"MG":23.9366,"MV":32.1864,"MH":27.2513,"MK":40.9253,"ML":21.1224,"MT":42.8164,"MM":32.3611,"ME":40.2754,"MN":29.3717,"MZ":21.7302,"MR":22.9018,"MU":38.8703,"MW":22.5913,"NA":25.2537,"NE":21.0513,"NI":28.9876,"NR":25.1065,"OM":29.3615,"PA":33.0777,"PW":38.1223,"PG":26.4578,"KP":37.8086,"PY":29.9243,"PS":24.7516,"QA":33.0136,"RO":42.3862,"RW":24.7064,"SD":23.4329,"SN":24.2694,"SB":25.3147,"SL":24.2257,"SV":31.4738,"SM":45.8404,"SO":21.0544,"RS":43.9067,"SS":24.0759,"ST":24.9019,"SR":32.0819,"SK":41.7575,"SI":43.9372,"SZ":26.2605,"SC":35.234,"SY":27.5347,"TD":20.9195,"TG":24.1553,"TJ":26.0813,"TM":28.8457,"TL":26.3461,"TO":27.8133,"TT":37.8263,"TN":34.1669,"TV":29.3856,"UG":21.3352,"UZ":29.5334,"VA":57.3962,"VC":36.3449,"VU":25.4072,"WS":26.7762,"YE":22.9017,"ZM":22.3562,"ZW":23.4482},"years":{},"missing":{}},
+  hunger: {"name":"People who don't get enough to eat","unit":"% of people","decimals":1,"source":"World Bank","url":"https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS","year":2024,"values":{"AR":2.8,"AU":2.5,"AT":2.5,"BD":8.2,"BE":2.5,"BO":19.5,"BR":2.5,"CA":2.5,"CL":2.5,"CN":2.5,"CO":4.1,"CU":3.5,"DK":2.5,"EC":10.8,"EG":8.4,"ET":19.9,"FI":2.5,"FR":2.5,"DE":2.5,"GH":6.4,"GR":2.5,"IN":9.8,"ID":6.3,"IR":6.7,"IQ":13.4,"IE":2.5,"IL":2.5,"IT":2.5,"JP":2.5,"JO":12.2,"KE":34.9,"MY":2.5,"MX":3.1,"MA":6.5,"NP":5.2,"NL":2.5,"NZ":2.5,"NG":22.2,"NO":2.5,"PK":16.1,"PE":5.7,"PH":3.4,"PL":2.5,"PT":2.5,"RU":2.5,"SA":2.5,"ZA":11.2,"KR":2.5,"ES":2.5,"SE":2.5,"CH":2.5,"TZ":19.1,"TH":5.4,"TR":2.5,"UA":10.8,"AE":2.5,"GB":2.5,"US":2.5,"UY":2.5,"VE":5.3,"VN":6.1,"AF":27.8,"AO":17.4,"AL":5.6,"AM":2.5,"AZ":2.5,"BJ":11.1,"BF":11.7,"BG":2.5,"BA":2.5,"BY":2.5,"BZ":4.4,"BB":5,"BW":18.2,"CF":29.8,"CI":11.4,"CM":4.9,"CD":39.5,"CG":25,"KM":16.5,"CV":8.1,"CR":2.5,"CY":2.5,"CZ":2.5,"DJ":14.7,"DM":3,"DO":2.5,"DZ":2.5,"EE":2.5,"FJ":7.2,"GA":23.3,"GE":2.5,"GN":8.7,"GM":17.5,"GW":20,"GT":12.7,"GY":2.5,"HN":14.3,"HR":2.5,"HT":51.4,"HU":2.5,"IS":2.5,"JM":8,"KZ":2.5,"KG":4.8,"KH":4.7,"KI":3.8,"KW":2.5,"LA":10,"LB":11.1,"LR":37.3,"LY":18.7,"LK":4.9,"LT":2.5,"LU":2.5,"LV":2.5,"MD":2.5,"MG":41.8,"MK":2.5,"ML":12.1,"MT":2.5,"MM":4.6,"ME":2.5,"MN":2.5,"MZ":22.3,"MR":11,"MU":4.9,"MW":24.5,"NA":20.1,"NE":12.9,"NI":17.3,"OM":7.1,"PA":4.7,"PG":30.5,"PY":4.1,"RO":2.5,"RW":22.6,"SD":10.9,"SN":5.3,"SB":27,"SL":25.3,"SV":5.3,"SO":56.5,"RS":2.5,"SS":19.1,"ST":23,"SR":12.7,"SI":2.5,"SZ":15.1,"SC":2.5,"SY":40.8,"TD":33.6,"TG":10.2,"TJ":8,"TM":4.1,"TL":16.9,"TT":10.4,"TN":2.8,"UG":20.9,"UZ":2.5,"VC":4,"VU":5.8,"WS":3.4,"ZM":41,"ZW":18.4},"years":{"NI":2022,"SD":2021},"missing":{"SG":0,"AD":0,"AG":0,"BI":0,"BH":0,"BS":0,"BN":0,"BT":0,"ER":0,"FM":0,"GQ":0,"GD":0,"KN":0,"LC":0,"LI":0,"LS":0,"MC":0,"MV":0,"MH":0,"NR":0,"PW":0,"KP":2018,"PS":0,"QA":0,"SM":0,"SK":0,"TO":0,"TV":0,"VA":0,"YE":0}},
+  govhealth: {"name":"Government spending that goes to health","unit":"% of government spending","decimals":1,"source":"World Bank","url":"https://data.worldbank.org/indicator/SH.XPD.GHED.GE.ZS","year":2023,"values":{"AR":16.3473,"AU":21.0086,"AT":16.1928,"BD":2.47162,"BE":14.9306,"BO":12.0298,"BR":9.47691,"CA":17.7566,"CL":19.2964,"CN":10.368,"CO":17.2435,"CU":19.9777,"DK":16.8587,"EC":11.8737,"EG":6.92673,"ET":5.6767,"FI":15.1941,"FR":13.8064,"DE":19.2058,"GH":10.0515,"GR":8.58352,"IN":4.58671,"ID":8.52073,"IR":19.0615,"IQ":6.18478,"IE":22.1575,"IL":11.5658,"IT":11.4356,"JP":23.3005,"JO":10.5013,"KE":8.65116,"MY":7.94302,"MX":9.36071,"MA":10.6052,"NP":7.66043,"NL":15.5588,"NZ":19.2104,"NG":4.30796,"NO":17.3673,"PK":4.6826,"PE":15.9513,"PH":8.76995,"PL":11.7452,"PT":14.5606,"RU":13.6689,"SA":13.6914,"SG":17.3888,"ZA":16.8857,"KR":15.5004,"ES":14.8479,"SE":19.4518,"CH":11.6493,"TZ":5.13517,"TH":15.5561,"TR":9.78045,"UA":10.5601,"AE":14.41,"GB":20.0486,"US":23.0191,"UY":21.3798,"VE":3.62697,"VN":10.4517,"AF":1.46018,"AO":5.89576,"AL":12.2828,"AD":15.195,"AM":5.45643,"AG":12.28,"AZ":4.25808,"BI":4.72897,"BJ":2.5534,"BF":8.77536,"BG":12.8268,"BH":8.48867,"BS":13.4813,"BA":14.4212,"BY":11.7266,"BZ":10.8775,"BB":7.80844,"BN":7.02335,"BT":10.2034,"BW":14.6101,"CF":8.4762,"CI":6.5832,"CM":3.9128,"CD":4.00072,"CG":5.42177,"KM":4.73732,"CV":13.7894,"CR":24.9073,"CY":14.8592,"CZ":16.1802,"DJ":4.89182,"DM":5.03135,"DO":15.4113,"DZ":6.16833,"ER":2.37287,"EE":12.9585,"FJ":9.32211,"FM":3.43446,"GA":9.59156,"GE":7.77991,"GN":5.1174,"GM":5.45873,"GW":4.28643,"GQ":5.86531,"GD":7.27204,"GT":17.7544,"GY":7.3121,"HN":9.42859,"HR":12.8403,"HT":4.56377,"HU":9.5058,"IS":16.0631,"JM":15.856,"KZ":10.7005,"KG":7.30126,"KH":6.64743,"KI":9.00278,"KN":7.18738,"KW":9.02181,"LA":3.20511,"LB":15.9055,"LR":4.79117,"LY":9.57147,"LC":9.78612,"LI":15.853,"LK":6.32981,"LS":11.8332,"LT":12.7334,"LU":10.9168,"LV":9.91232,"MC":11.9266,"MD":12.0681,"MG":5.51342,"MV":15.5666,"MH":15.2372,"MK":12.0493,"ML":5.43136,"MT":15.9051,"MM":2.33792,"ME":16.5957,"MN":8.56093,"MZ":6.76256,"MR":5.94328,"MU":8.24311,"MW":3.28711,"NA":14.9925,"NE":6.15018,"NI":18.2897,"NR":12.8849,"OM":10.8447,"PA":19.8491,"PW":13.2601,"PG":9.45045,"PY":21.5665,"PS":14.4309,"QA":7.68582,"RO":10.6594,"RW":8.9231,"SD":7.14617,"SN":3.57455,"SB":8.40793,"SL":4.46845,"SV":18.5092,"SM":26.1978,"SO":7.90447,"RS":12.9657,"SS":2.13586,"ST":8.77353,"SR":11.5489,"SK":12.0953,"SI":14.6292,"SZ":10.6354,"SC":9.58417,"SY":7.71054,"TD":7.26373,"TG":2.56088,"TJ":6.13851,"TM":8.61905,"TL":9.16238,"TO":7.06236,"TT":11.0652,"TN":12.1002,"TV":17.49,"UG":4.8604,"UZ":7.89535,"VC":7.88986,"VU":5.60082,"WS":14.633,"YE":6.96322,"ZM":8.88878,"ZW":4.74058},"years":{"CA":2024,"CL":2024,"CO":2024,"DK":2024,"FR":2024,"KR":2024,"UA":2021,"LU":2024},"missing":{"KP":0,"VA":0}}
 };
 
 return { STATS };
@@ -27491,7 +27809,7 @@ return { STATS };
 
 // ---- stat-citations.js
 __modules["stat-citations.js"] = (() => {
-// Generated by tools/build-citations.mjs on 2026-11-28. Do not edit by hand.
+// Generated by tools/build-citations.mjs on 2026-12-01. Do not edit by hand.
 // Where every stat in stats-data.js comes from: the original producer, what exactly is
 // measured, how the game works it out where it does, and links to check it.
 const CITATIONS = {
@@ -31329,6 +31647,38 @@ const CITATIONS = {
       }
     ],
     "note": "The UN publishes the median age (half the people are younger, half older), not the average; the average here is the UN's own age counts added up. 2023 is the UN's latest estimate; later years are projections."
+  },
+  "hunger": {
+    "short": "World Bank",
+    "producer": "World Bank, World Development Indicators; original data: Food and Agriculture Organization of the United Nations (FAO)",
+    "what": "Prevalence of undernourishment (% of population) (indicator SN.ITK.DEFC.ZS).",
+    "links": [
+      {
+        "label": "World Bank: Prevalence of undernourishment (% of population)",
+        "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS"
+      },
+      {
+        "label": "The exact data the game uses (World Bank data service)",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/SN.ITK.DEFC.ZS?format=json&per_page=20000&date=2010:2026"
+      }
+    ],
+    "note": ""
+  },
+  "govhealth": {
+    "short": "World Bank",
+    "producer": "World Bank, World Development Indicators; original data: Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO)",
+    "what": "Domestic general government health expenditure (% of general government expenditure) (indicator SH.XPD.GHED.GE.ZS).",
+    "links": [
+      {
+        "label": "World Bank: Domestic general government health expenditure (% of general government expenditure)",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.GHED.GE.ZS"
+      },
+      {
+        "label": "The exact data the game uses (World Bank data service)",
+        "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.GHED.GE.ZS?format=json&per_page=20000&date=2010:2026"
+      }
+    ],
+    "note": ""
   }
 };
 
@@ -31580,7 +31930,7 @@ const STAT_WORDS = {
   endemiccrabs: ask("Freshwater crabs found nowhere else", "Where do the most freshwater crab species live that live nowhere else?", "Where do the fewest freshwater crab species live that live nowhere else?"),
   refugeesin: ask("Refugees taken in", "Which country has taken in the most refugees?", "Which country has taken in the fewest refugees?"),
   refugeeshost: ask("Refugees taken in per person", "Which country has taken in the most refugees for its population?", "Which country has taken in the fewest refugees for its population?"),
-  refugeesout: ask("Refugees from the country", "Which country have the most refugees fled?", "Which country have the fewest refugees fled?"),
+  refugeesout: ask("Refugees from the country", "From which country have the most people fled as refugees?", "From which country have the fewest people fled as refugees?"),
   refugeesoutpp: ask("Refugees from the country per person", "Which country have the most people fled as refugees, for its population?", "Which country have the fewest people fled as refugees, for its population?"),
   urbangrowth: ask("Growth of cities", "Where are cities growing the fastest?", "Where are cities growing the slowest (or shrinking)?"),
   basicwater: ask("Basic drinking water", "Where do the most people have at least basic drinking water?", "Where do the fewest people have at least basic drinking water?"),
@@ -31592,7 +31942,7 @@ const STAT_WORDS = {
   lowland: ask("Land just above the sea", "Which country has the most land less than 5 m above the sea?", "Which country has the least land less than 5 m above the sea?"),
   methanepp: ask("Methane per person", "Where does each person account for the most methane?", "Where does each person account for the least methane?"),
   n2opp: ask("Nitrous oxide per person", "Where does each person account for the most nitrous oxide (laughing gas)?", "Where does each person account for the least nitrous oxide (laughing gas)?"),
-  ghgpp: ask("Greenhouse gases per person", "Where does each person account for the most greenhouse gases?", "Where does each person account for the least greenhouse gases?"),
+  ghgpp: ask("Greenhouse gases per person", "Where does the average person cause the most greenhouse gas emissions?", "Where does the average person cause the least greenhouse gas emissions?"),
   // Added 2026-11-17 for the Pre-season review (docs/highs-lows-preseason-review.md, in review).
   wcappspp: ask("Men's World Cups per person", "For its population, which country has played at the most men's World Cups?", "For its population, which country has played at the fewest men's World Cups?"),
   euros: ask("European Championships won", "Which country has won the most men's European Championships in football?", "Which country has won the fewest men's European Championships in football?"),
@@ -31619,6 +31969,8 @@ const STAT_WORDS = {
   anaemia: ask("Women with anaemia", "Where do the most women have anaemia (too little iron in the blood)?", "Where do the fewest women have anaemia (too little iron in the blood)?"),
   ncddeaths: ask("Dying early of heart disease, cancer or diabetes", "Where is a 30-year-old most likely to die of heart disease, cancer, diabetes or lung disease before turning 70?", "Where is a 30-year-old least likely to die of heart disease, cancer, diabetes or lung disease before turning 70?"),
   healthgdp: ask("Health spending, share of the economy", "Which country spends the biggest share of its economy on health?", "Which country spends the smallest share of its economy on health?"),
+  hunger: ask("People who don't get enough to eat", "Where do the most people not get enough to eat?", "Where do the fewest people not get enough to eat?"),
+  govhealth: ask("Government spending that goes to health", "Where does the government spend the biggest share of its budget on health care?", "Where does the government spend the smallest share of its budget on health care?"),
   airpollutiondeaths: ask("Deaths from air pollution", "Where does air pollution kill the most people?", "Where does air pollution kill the fewest people?"),
   smokingmen: ask("Men who smoke", "Where do the most men smoke?", "Where do the fewest men smoke?"),
   outofschool: ask("Children not in primary school", "Where are the most children of primary school age not in school?", "Where are the fewest children of primary school age not in school?"),
@@ -36855,21 +37207,30 @@ function initPlaytest({ getDays, play, openArchive, send }) {
     if (act === "feedback") openForm();
   });
   renderWelcome();
-  welcome.querySelector("[data-act]")?.focus();
+  // Focus START without scrolling to it (1 December 2026, playtest: the welcome opened at its
+  // bottom, and testers had to scroll up to read it).
+  welcome.querySelector("[data-act]")?.focus({ preventScroll: true });
+  welcome.scrollTop = 0;
+  requestAnimationFrame(() => { welcome.scrollTop = 0; });
 
   /* ---------- 2. after each day ---------- */
   // Under the end screen's pages, above HOME: the two ways on.
   const endBox = el("div", { className: "playtest-end", id: "playtestEnd", hidden: true });
   document.querySelector("#victoryModal .end-actions")?.before(endBox);
+  // In a playtest the end screen keeps only these (1 December 2026, playtest: with SHARE,
+  // CHALLENGE, HOME and ARCHIVE too, testers didn't see GIVE FEEDBACK): feedback first, then
+  // another day; once feedback is sent, another day first. HOME stays as a small link.
   function renderEnd(mode) {
     endBox.hidden = mode !== "daily";
+    document.getElementById("victoryModal")?.classList.toggle("is-playtest", !endBox.hidden);
     if (endBox.hidden) return;
+    const sent = Boolean(draft.sentAt);
+    const feedback = `<button class="btn ${sent ? "btn-secondary" : "btn-primary"}" type="button" data-act="feedback">${t(sent ? "playtest.feedbackSent" : "playtest.giveFeedback")}</button>`;
+    const another = `<button class="btn ${sent ? "btn-primary" : "btn-secondary"}" type="button" data-act="another">${t("playtest.anotherDay")}</button>`;
     endBox.innerHTML = `
       <p><strong>${t("playtest.endTitle")}</strong> ${t("playtest.endText")}</p>
-      <div class="playtest-end-buttons">
-        <button class="btn btn-primary" type="button" data-act="another">${t("playtest.anotherDay")}</button>
-        <button class="btn btn-secondary" type="button" data-act="feedback">${t(draft.sentAt ? "playtest.feedbackSent" : "playtest.giveFeedback")}</button>
-      </div>`;
+      <div class="playtest-end-buttons">${sent ? another + feedback : feedback + another}</div>
+      <button class="playtest-link" type="button" data-act="home">${t("playtest.home")}</button>`;
   }
   endBox.addEventListener("click", event => {
     const act = event.target.closest("[data-act]")?.dataset.act;
@@ -36877,6 +37238,7 @@ function initPlaytest({ getDays, play, openArchive, send }) {
     sounds.playClick();
     if (act === "another") playNext();
     if (act === "feedback") openForm();
+    if (act === "home") document.querySelector("#victoryModal .home-button")?.click();
   });
 
   /* ---------- 3. the feedback form ---------- */
@@ -46180,6 +46542,120 @@ function createWorldMap(canvas, colorOf, { view = null } = {}) {
 return { createWorldMap };
 })();
 
+// ---- photo-zoom.js
+__modules["photo-zoom.js"] = (() => {
+// A photo full screen, to zoom into (1 December 2026, playtest: "tapping on a photo should
+// make it full screen and zoomable"). Pinch or the wheel zooms, a double tap toggles 2.5x,
+// a finger or the mouse pans once zoomed; ✕, Escape or a tap without moving closes it.
+// `hiRes` (Wikimedia's own copy) replaces the site's small copy once it has loaded.
+
+let open = null;
+
+function openPhoto({ src, hiRes, alt = "", caption = "" }) {
+  open?.close();
+  const layer = Object.assign(document.createElement("div"), { className: "photo-zoom", role: "dialog", ariaModal: "true", ariaLabel: alt });
+  const image = Object.assign(document.createElement("img"), { src, alt, draggable: false });
+  const close = Object.assign(document.createElement("button"), { type: "button", className: "photo-zoom-close modal-close", ariaLabel: "Close" });
+  layer.append(image, close);
+  if (caption) layer.append(Object.assign(document.createElement("p"), { className: "photo-zoom-caption", textContent: caption }));
+  document.body.append(layer);
+  if (hiRes && hiRes !== src) {
+    const big = new Image();
+    big.onload = () => { if (layer.isConnected) image.src = hiRes; };
+    big.src = hiRes;
+  }
+
+  let scale = 1, x = 0, y = 0;
+  const apply = () => { image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`; };
+  // Keep the photo on screen: it can't be pulled further than its own edges.
+  const clamp = () => {
+    scale = Math.min(6, Math.max(1, scale));
+    const box = image.getBoundingClientRect();
+    const w = box.width / scale, h = box.height / scale;
+    const maxX = Math.max(0, (w * scale - layer.clientWidth) / 2), maxY = Math.max(0, (h * scale - layer.clientHeight) / 2);
+    x = Math.min(maxX, Math.max(-maxX, x));
+    y = Math.min(maxY, Math.max(-maxY, y));
+    if (scale === 1) x = y = 0;
+  };
+  // Zoom around a point of the screen (the pinch centre, the mouse).
+  const zoomAt = (next, cx, cy) => {
+    const rect = layer.getBoundingClientRect();
+    const px = cx - rect.left - rect.width / 2, py = cy - rect.top - rect.height / 2;
+    const ratio = Math.min(6, Math.max(1, next)) / scale;
+    x = px - (px - x) * ratio;
+    y = py - (py - y) * ratio;
+    scale *= ratio;
+    clamp();
+    apply();
+  };
+
+  const pointers = new Map();
+  let pinch = null, moved = false, lastTap = 0;
+  layer.addEventListener("pointerdown", event => {
+    if (event.target === close) return;
+    layer.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    moved = pointers.size > 1;
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y), scale };
+    }
+  });
+  layer.addEventListener("pointermove", event => {
+    const last = pointers.get(event.pointerId);
+    if (!last) return;
+    const now = { x: event.clientX, y: event.clientY };
+    pointers.set(event.pointerId, now);
+    if (pointers.size === 2 && pinch) {
+      const [a, b] = [...pointers.values()];
+      zoomAt(pinch.scale * Math.hypot(a.x - b.x, a.y - b.y) / pinch.distance, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      return;
+    }
+    if (Math.hypot(now.x - last.x, now.y - last.y) > 0) {
+      if (Math.abs(now.x - last.x) + Math.abs(now.y - last.y) > 2) moved = true;
+      if (scale > 1) { x += now.x - last.x; y += now.y - last.y; clamp(); apply(); }
+    }
+  });
+  const lift = event => {
+    if (!pointers.delete(event.pointerId)) return;
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size || moved || event.type === "pointercancel") return;
+    // A tap: twice quickly toggles the zoom, once on its own closes (after a short wait).
+    const time = performance.now();
+    if (time - lastTap < 300) {
+      lastTap = 0;
+      clearTimeout(tapTimer);
+      zoomAt(scale > 1 ? 1 : 2.5, event.clientX, event.clientY);
+    } else {
+      lastTap = time;
+      tapTimer = setTimeout(() => { if (scale === 1) shut(); }, 300);
+    }
+  };
+  let tapTimer = 0;
+  layer.addEventListener("pointerup", lift);
+  layer.addEventListener("pointercancel", lift);
+  layer.addEventListener("wheel", event => {
+    event.preventDefault();
+    zoomAt(scale * Math.exp(-event.deltaY / 300), event.clientX, event.clientY);
+  }, { passive: false });
+  // Nothing behind it reacts to these clicks.
+  layer.addEventListener("click", event => event.stopPropagation());
+
+  const onKey = event => { if (event.key === "Escape") { event.stopPropagation(); shut(); } };
+  const shut = () => {
+    clearTimeout(tapTimer);
+    document.removeEventListener("keydown", onKey, true);
+    layer.remove();
+    if (open?.layer === layer) open = null;
+  };
+  close.addEventListener("click", event => { event.stopPropagation(); shut(); });
+  document.addEventListener("keydown", onKey, true);
+  open = { layer, close: shut };
+}
+
+return { openPhoto };
+})();
+
 // ---- travel.js
 __modules["travel.js"] = (() => {
 // Travel on the globe: little pixel vehicles. Used for the menu's traffic (real planes and
@@ -47560,6 +48036,7 @@ const { showSupplyDrops } = __modules["supply-drop.js"];
 const { createLocker } = __modules["camp-locker.js"];
 const { shouldOfferFirstPitch, showFirstPitch } = __modules["first-pitch.js"];
 const { createWorldMap } = __modules["world-map.js"];
+const { openPhoto } = __modules["photo-zoom.js"];
 const { FLIGHT_MS, createTravelLayer, distance: distanceOnGlobe, drawSprite, getDayPlace, makeTrack, placeOf, spriteCanvas, startAmbient } = __modules["travel.js"];
 const { fillTransitCard, liveTitle } = __modules["transit-card.js"];
 const { createLiveTraffic } = __modules["live-traffic.js"];
@@ -48361,6 +48838,14 @@ function renderInfoCard(container, info) {
     // The site serves its own copy; without it (as in the share build) use Wikimedia's.
     if (picture.remote) image.addEventListener("error", () => { image.src = picture.remote; }, { once: true });
     figure.appendChild(image);
+    // A tap opens it full screen, to zoom into (not for a flag).
+    if (!picture.isFlag) {
+      figure.classList.add("is-zoomable");
+      image.addEventListener("click", event => {
+        event.stopPropagation();
+        openPhoto({ src: image.currentSrc || image.src, hiRes: picture.remote, alt: info.title, caption: `${picture.credit} · ${picture.license}` });
+      });
+    }
     const caption = document.createElement("figcaption");
     const credit = picture.credit.length > 60 ? `${picture.credit.slice(0, 57)}…` : picture.credit;
     caption.appendChild(Object.assign(document.createElement("a"), { href: picture.link, target: "_blank", rel: "noopener", textContent: `${credit} · ${picture.license}` }));
@@ -50355,17 +50840,6 @@ function playExtremeClimb(standings, pick, state, tour) {
   };
   showRank(start);
   overlay.classList.remove("hidden");
-  // The window shows five rows, or three on a short phone screen (it takes what's left
-  // there, so CONTINUE stays in view); `mid` rows sit above its middle row.
-  const climbWindow = overlay.querySelector(".climb-window");
-  climbWindow.style.height = climbWindow.style.flex = "";
-  let windowRows = Math.floor(climbWindow.clientHeight / CLIMB_ROW);
-  if (windowRows % 2 === 0) windowRows -= 1;
-  windowRows = Math.max(3, Math.min(5, windowRows));
-  climbWindow.style.height = `${windowRows * CLIMB_ROW}px`;
-  climbWindow.style.flex = "none";
-  const mid = (windowRows - 1) / 2;
-  climbWindow.style.setProperty("--climb-mid", mid);
   // The rows scroll (wheel or finger): the climb sets the scroll position, and a scroll of
   // your own lands it at once, wherever you scrolled to (21 November 2026, team request).
   const scroller = document.getElementById("climbScroll");
@@ -50383,6 +50857,27 @@ function playExtremeClimb(standings, pick, state, tour) {
     item.append(Object.assign(document.createElement("i"), { ariaHidden: "true" }), label);
     return item;
   }));
+  // Measured after the map has its size (1 December 2026, playtest: measured before it, the
+  // window took five rows and the map then pushed CONTINUE under a phone's browser bar).
+  // The window shows five rows, or three on a short phone screen (it takes what's left
+  // there, so CONTINUE stays in view); `mid` rows sit above its middle row.
+  const climbWindow = overlay.querySelector(".climb-window");
+  climbWindow.style.height = climbWindow.style.flex = "";
+  let windowRows = Math.floor(climbWindow.clientHeight / CLIMB_ROW);
+  if (windowRows % 2 === 0) windowRows -= 1;
+  windowRows = Math.max(3, Math.min(5, windowRows));
+  climbWindow.style.height = `${windowRows * CLIMB_ROW}px`;
+  climbWindow.style.flex = "none";
+  // Still too tall (a short screen with browser bars): the map gives up the difference.
+  const card = overlay.querySelector(".climb-card");
+  const over = card.scrollHeight - card.clientHeight;
+  if (over > 0) {
+    const mapHeight = Math.max(90, Math.round(mapWidth * 0.44) - over);
+    map.size(Math.round(mapHeight / 0.44), mapHeight);
+  }
+  const mid = (windowRows - 1) / 2;
+  climbWindow.style.setProperty("--climb-mid", mid);
+  place(start);
   map.light(sorted[start].iso);
   // Every country from the last place up to `index`.
   let litTo = start;
