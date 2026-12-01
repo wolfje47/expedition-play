@@ -12564,6 +12564,8 @@ const NL_TEXT = {
   "Which country has the most threatened bird species?": "Welk land heeft de meeste bedreigde vogelsoorten?",
   "Where is there the least fresh water per person?": "Waar is er het minste zoet water per persoon?",
   "In 2025, from which country had the most people fled as refugees?": "Uit welk land waren in 2025 de meeste mensen gevlucht?",
+  "Where does the government spend the smallest share of its budget on health care?": "Waar besteedt de overheid het kleinste deel van haar budget aan gezondheidszorg?",
+  "Where is the most solar power made per person?": "Waar wordt per persoon de meeste zonnestroom opgewekt?",
   "Harbin Ice Festival": "IJsfestival van Harbin",
   "Sapporo Snow Festival": "Sneeuwfestival van Sapporo",
   "Quebec Winter Carnival": "Wintercarnaval van Quebec",
@@ -26248,6 +26250,51 @@ const DAILY_DAYS = {
     }
   },
   // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
+  "2026-12-01": {
+    name: "Vital Signs",
+    theme: "Health, on World AIDS Day.",
+    highs: ["govhealth", "lowest", "Where does the government spend the smallest share of its budget on health care?"],
+    // https://www.who.int/about/contact-us (WHO headquarters, Geneva)
+    pin: { text: "Drop a pin on Geneva, home of the World Health Organization.", wiki: "Geneva", kind: "spot" },
+    paint: {
+      // Team review 1 Dec 2026: the medical firsts were too hard; now four famous names.
+      question: "Click the home country of each of these pioneers of medicine: Hippocrates, Louis Pasteur, Edward Jenner and Robert Koch.",
+      // https://en.wikipedia.org/wiki/Hippocrates (Greek physician, Kos)
+      // https://en.wikipedia.org/wiki/Louis_Pasteur (French, vaccines and pasteurisation)
+      // https://en.wikipedia.org/wiki/Edward_Jenner (English, the smallpox vaccine, 1796)
+      // https://en.wikipedia.org/wiki/Robert_Koch (German, found the germs of tuberculosis and cholera)
+      answers: ["GR", "FR", "GB", "DE"],
+      labels: { GR: "Hippocrates", FR: "Louis Pasteur", GB: "Edward Jenner", DE: "Robert Koch" },
+      picture: "Louis Pasteur"
+    },
+    mystery: "CU",
+    iceberg: {
+      // https://www.redcrossblood.org/donate-blood/blood-types.html (the eight types and how
+      // common each is in the US: O+ most common, AB− rarest); tiers follow how rare a type is.
+      question: "Name one of the eight main blood types: the ABO group plus \"positive\" or \"negative\".",
+      answers: {
+        "200": ["O positive", "A positive"],
+        "400": ["B positive"],
+        "600": ["O negative", "A negative"],
+        "800": ["AB positive", "B negative"],
+        "1000": ["AB negative"]
+      },
+      aliases: {
+        "O positive": ["O pos", "0 positive", "O positief"], "A positive": ["A pos", "A positief"],
+        "B positive": ["B pos", "B positief"], "O negative": ["O neg", "0 negative", "O negatief"],
+        "A negative": ["A neg", "A negatief"], "AB positive": ["AB pos", "AB positief"],
+        "B negative": ["B neg", "B negatief"], "AB negative": ["AB neg", "AB negatief"]
+      },
+      info: {
+        // https://en.wikipedia.org/wiki/Karl_Landsteiner (ABO groups 1901, Nobel Prize 1930)
+        title: "Blood types",
+        text: "Karl Landsteiner discovered the A, B and O blood groups in 1901 and won the Nobel Prize for it in 1930. The positive or negative part is a second group, the Rh factor.",
+        facts: [["Main types", "8"], ["ABO found", "1901"], ["Discoverer", "Karl Landsteiner"]],
+        picture: "Blood type"
+      }
+    }
+  },
+  // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
   "2026-12-02": {
     name: "Second Helpings",
     theme: "What the world eats.",
@@ -26326,6 +26373,41 @@ const DAILY_DAYS = {
     }
   },
   // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
+  "2026-12-04": {
+    name: "Lights On",
+    theme: "Power and light, as Hanukkah begins.",
+    highs: ["solarpp", "highest", "Where is the most solar power made per person?"],
+    // https://en.wikipedia.org/wiki/Hoover_Dam (on the Colorado River, Nevada–Arizona)
+    pin: { text: "Drop a pin on the Hoover Dam, on the Colorado River.", wiki: "Hoover Dam", kind: "spot" },
+    paint: {
+      question: "Click the home country of each of these pioneers of electricity: Thomas Edison, Alessandro Volta, Michael Faraday, André-Marie Ampère and Georg Ohm.",
+      // Wikipedia articles of each: Edison (United States), Volta (Italy), Faraday (England),
+      // Ampère (France), Ohm (Germany), Ørsted (Denmark)
+      answers: ["US", "IT", "GB", "FR", "DE"],
+      labels: { US: "Thomas Edison", IT: "Alessandro Volta", GB: "Michael Faraday", FR: "André-Marie Ampère", DE: "Georg Ohm" },
+      picture: "Incandescent light bulb"
+    },
+    mystery: "QA",
+    iceberg: {
+      // https://www.iau.org/news/pressreleases/detail/iau0603/ (2006: eight planets, Pluto a dwarf planet)
+      question: "Name one of the eight planets of the solar system.",
+      answers: {
+        "200": ["Earth", "Mars", "Jupiter"],
+        "400": ["Saturn", "Venus"],
+        "600": ["Mercury"],
+        "800": ["Uranus"],
+        "1000": ["Neptune"]
+      },
+      aliases: { Earth: ["Aarde"], Mercury: ["Mercurius"], Jupiter: ["Jupiter"], Uranus: ["Uranus"] },
+      info: {
+        title: "The eight planets",
+        text: "Since 2006 the solar system has had eight planets: that year the International Astronomical Union made Pluto a dwarf planet. Jupiter is the largest and Mercury, the closest to the Sun, the smallest.",
+        facts: [["Planets", "8"], ["Largest", "Jupiter"], ["Pluto demoted", "2006"]],
+        picture: "Solar System"
+      }
+    }
+  },
+  // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
   "2026-12-05": {
     name: "Paws and Claws",
     theme: "Animals.",
@@ -26362,6 +26444,46 @@ const DAILY_DAYS = {
         text: "Each year in the twelve-year cycle has its own animal. 2026 is the Year of the Horse, which began with the Lunar New Year on 17 February.",
         facts: [["Animals", "12"], ["Cycle", "12 years"], ["2026", "Year of the Horse"]],
         picture: "Chinese zodiac"
+      }
+    }
+  },
+  // Approved by the team on 1 December 2026 (batch 2026-12-01-december-week1).
+  "2026-12-06": {
+    name: "Deep Freeze",
+    theme: "Winter, on Finland's Independence Day.",
+    highs: ["waterpp", "lowest", "Where is there the least fresh water per person?"],
+    // https://en.wikipedia.org/wiki/Rovaniemi (capital of Lapland, on the Arctic Circle)
+    pin: { text: "Drop a pin on Rovaniemi, the capital of Finnish Lapland.", wiki: "Rovaniemi", kind: "spot" },
+    paint: {
+      // Team review 1 Dec 2026: the Winter Olympic hosts were very hard; now winter sights.
+      question: "Click the country where each of these winter sights is: the Harbin Ice Festival, the Sapporo Snow Festival, the Quebec Winter Carnival, the Icehotel and the ski slopes of Zermatt.",
+      // https://en.wikipedia.org/wiki/Harbin_International_Ice_and_Snow_Sculpture_Festival (Harbin, China)
+      // https://en.wikipedia.org/wiki/Sapporo_Snow_Festival (Sapporo, Japan)
+      // https://en.wikipedia.org/wiki/Quebec_Winter_Carnival (Quebec City, Canada)
+      // https://en.wikipedia.org/wiki/Icehotel_(Jukkasj%C3%A4rvi) (Jukkasjärvi, Sweden)
+      // https://en.wikipedia.org/wiki/Zermatt (ski resort below the Matterhorn, Switzerland)
+      answers: ["CN", "JP", "CA", "SE", "CH"],
+      labels: { CN: "Harbin Ice Festival", JP: "Sapporo Snow Festival", CA: "Quebec Winter Carnival", SE: "Icehotel", CH: "Zermatt" },
+      picture: "Harbin International Ice and Snow Sculpture Festival"
+    },
+    mystery: "VE",
+    iceberg: {
+      // https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas (the eight reindeer, 1823)
+      // https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer (Robert L. May, 1939)
+      question: "Name one of Santa's reindeer.",
+      answers: {
+        "200": ["Rudolph"],
+        "400": ["Comet", "Cupid"],
+        "600": ["Dasher", "Dancer", "Prancer"],
+        "800": ["Donner", "Blitzen"],
+        "1000": ["Vixen"]
+      },
+      aliases: { Donner: ["Donder", "Dunder"], Blitzen: ["Blixem", "Blixen"], Comet: ["Komeet"], Cupid: ["Cupido"] },
+      info: {
+        title: "Santa's reindeer",
+        text: "Eight reindeer pull the sleigh in the 1823 poem A Visit from St. Nicholas. Rudolph joined them in 1939, in a booklet Robert L. May wrote for the Montgomery Ward department stores.",
+        facts: [["In the poem", "8"], ["Poem", "1823"], ["Rudolph", "1939"]],
+        picture: "Reindeer"
       }
     }
   },
