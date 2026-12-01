@@ -6172,6 +6172,33 @@ h1, h2, h3 { font-weight: normal; }
 .px-mail::before { background-image: var(--px-mail); }
 .px-swords:empty::before, .px-mail:empty::before { margin-right: 0; }
 
+/* Versus reactions (30 November 2026, team request): a row of pixel stickers under a round's
+   result and on the end screen, and pop-ups that float up when anyone sends one. */
+.duel-stickers { display: flex; justify-content: center; gap: 8px; }
+.duel-sticker { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--glass-line); border-radius: 12px; background: rgba(255, 255, 255, 0.05); cursor: pointer; touch-action: manipulation; transition: transform 0.12s steps(2), background 0.12s; }
+.duel-sticker canvas { image-rendering: pixelated; pointer-events: none; }
+.duel-sticker:hover:not(:disabled) { background: color-mix(in srgb, var(--duel) 20%, transparent); transform: translateY(-2px); }
+.duel-sticker:active:not(:disabled), .duel-sticker.is-sent { transform: scale(0.9); }
+.duel-sticker:disabled { opacity: 0.35; cursor: default; }
+.duel-emotes { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.duel-emote { position: absolute; bottom: 38%; display: grid; justify-items: center; gap: 2px; transform: translateX(-50%); animation: duel-emote-up 2.6s steps(26) forwards; }
+.duel-emote-art { image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45)); }
+.duel-emote-name { padding: 2px 6px; border-radius: 6px; background: rgba(4, 6, 13, 0.85); color: var(--who, var(--text)); font: 8px var(--font-display); letter-spacing: var(--ls-pixel); white-space: nowrap; }
+@keyframes duel-emote-up {
+  0% { opacity: 0; transform: translate(-50%, 24px) scale(0.6); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1.1); }
+  20% { transform: translate(-50%, -8px) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -150px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .duel-emote { animation: duel-emote-fade 2.6s steps(4) forwards; } }
+@keyframes duel-emote-fade { 0%, 80% { opacity: 1; transform: translateX(-50%); } 100% { opacity: 0; transform: translateX(-50%); } }
+@media (max-width: 760px) {
+  .duel-stickers { gap: 6px; }
+  .duel-sticker { width: 42px; height: 42px; }
+  .duel-emote { bottom: auto; top: 34%; }
+}
+
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
@@ -9010,6 +9037,13 @@ const EN = {
   "duel.noBorder": "{a} doesn't border {b}.",
   "duel.undo": "↶ Undo the last country",
   "duel.more": "More",
+  "duel.stickers": "Send a sticker",
+  "duel.sticker.gg": "GG",
+  "duel.sticker.fire": "On fire",
+  "duel.sticker.lol": "Ha!",
+  "duel.sticker.wow": "Wow",
+  "duel.sticker.thumbs": "Nice one",
+  "duel.sticker.crown": "Bow down",
   "duel.less": "Less",
   "duel.unknownCountry": "That isn't one of the game's countries.",
   "duel.paintHint": p => `Click countries to paint them; click again to unpaint. ${p.n} painted.`,
@@ -10985,6 +11019,13 @@ const NL = {
   "duel.noBorder": "{a} grenst niet aan {b}.",
   "duel.undo": "↶ Laatste land ongedaan maken",
   "duel.more": "Meer",
+  "duel.stickers": "Stuur een sticker",
+  "duel.sticker.gg": "GG",
+  "duel.sticker.fire": "In vuur en vlam",
+  "duel.sticker.lol": "Haha!",
+  "duel.sticker.wow": "Wauw",
+  "duel.sticker.thumbs": "Mooi zo",
+  "duel.sticker.crown": "Buig maar",
   "duel.less": "Minder",
   "duel.unknownCountry": "Dat is geen van de landen in het spel.",
   "duel.paintHint": p => `Klik landen om ze te kleuren; nog eens klikken haalt de kleur weg. ${p.n} gekleurd.`,
@@ -26828,6 +26869,14 @@ __modules["duel-rules.js"] = (() => {
 // ("route") and Blind Paint ("paint") are out; their code still works.
 const DUEL_ROUNDS = ["highs", "pin", "bid", "guess", "iceberg"];
 
+// Reactions (30 November 2026, team request): pixel stickers players send each other during a
+// round's result and on the end screen. At most EMOTE_LIMIT per player per round (and on the
+// end screen), and not two within EMOTE_GAP_MS; the last EMOTE_KEEP stay in the state.
+const DUEL_STICKERS = ["gg", "fire", "lol", "wow", "thumbs", "crown"];
+const EMOTE_LIMIT = 4;
+const EMOTE_GAP_MS = 1200;
+const EMOTE_KEEP = 24;
+
 // How long each round's clock runs, in ms. Bid It has two clocks: bidding, then naming.
 const DUEL_TIMES = {
   highs: 20000,
@@ -27165,7 +27214,7 @@ const rematchHost = state => rematchIn(state)[0] || null; // seat a while it's i
 const rematchReady = state => rematchIn(state).filter(seat => state.rematch?.ready?.[seat]);
 
 
-return { DUEL_ROUNDS, DUEL_TIMES, roundTime, DUEL_MAX_ROUND, DUEL_CATEGORY_OFFER, BID_MIN, BID_MAX, BID_POINTS, BID_STRIKES, ROUTE_STEP_PENALTY, GRACE_MS, DUEL_MAX_SPEED_BONUS, speedMultiplier, withSpeed, PIN_RADII, kmBetween, scorePin, RANK_BANDS, rankBand, scoreHighs, normalizeAnswer, matchIceberg, GUESS_COST_PER_COUNTRY, countriesBetween, scoreGuess, OVERSEAS_BORDERS, routeGraph, shortestRoute, canStep, scoreRoute, bidWinner, scoreBid, scorePaint, picker, roundWinner, roundWinnerOf, SEATS, PARTY_SIZES, PARTY_MIN_START, seatsOf, activeSeats, standings, rivalOf, partyPicker, seededRandom, offerCategories, rematchSeats, rematchMinFor, rematchIn, rematchHost, rematchReady };
+return { DUEL_ROUNDS, DUEL_STICKERS, EMOTE_LIMIT, EMOTE_GAP_MS, EMOTE_KEEP, DUEL_TIMES, roundTime, DUEL_MAX_ROUND, DUEL_CATEGORY_OFFER, BID_MIN, BID_MAX, BID_POINTS, BID_STRIKES, ROUTE_STEP_PENALTY, GRACE_MS, DUEL_MAX_SPEED_BONUS, speedMultiplier, withSpeed, PIN_RADII, kmBetween, scorePin, RANK_BANDS, rankBand, scoreHighs, normalizeAnswer, matchIceberg, GUESS_COST_PER_COUNTRY, countriesBetween, scoreGuess, OVERSEAS_BORDERS, routeGraph, shortestRoute, canStep, scoreRoute, bidWinner, scoreBid, scorePaint, picker, roundWinner, roundWinnerOf, SEATS, PARTY_SIZES, PARTY_MIN_START, seatsOf, activeSeats, standings, rivalOf, partyPicker, seededRandom, offerCategories, rematchSeats, rematchMinFor, rematchIn, rematchHost, rematchReady };
 })();
 
 // ---- stats-data.js
@@ -42728,6 +42777,166 @@ const GUESS_SHOWN = {
 return { DUEL_CATEGORIES, CATEGORY_IDS, categoryOf, NO_GUESS, GUESS_SHOWN };
 })();
 
+// ---- stickers.js
+__modules["stickers.js"] = (() => {
+// Pixel stickers for reactions in Versus (30 November 2026, team request: no emoji in the
+// game). 16 x 16 art pixels each, with a dark outline added around them, drawn on a canvas at
+// a whole number of screen pixels per art pixel so they stay sharp. The ids are the ones the
+// referee accepts (DUEL_STICKERS in duel-rules.js).
+
+const PALETTE = {
+  Y: "#ffd45c", L: "#fff2a8", G: "#d9a441", O: "#ff8a3c", R: "#ff4d5e", W: "#ffffff",
+  B: "#2a1a10", C: "#45e3ff", P: "#c58cff", S: "#f2c29b", s: "#d9a273"
+};
+const OUTLINE = "#140f26";
+
+const ART = {
+  gg: [
+    "................",
+    ".PPPPPPPPPPPPPP.",
+    "PPPPPPPPPPPPPPPP",
+    "PPPPWWWPPPWWWPPP",
+    "PPPWPPPPPWPPPPPP",
+    "PPPWPWWPPWPWWPPP",
+    "PPPWPPWPPWPPWPPP",
+    "PPPPWWWPPPWWWPPP",
+    "PPPPPPPPPPPPPPPP",
+    ".PPPPPPPPPPPPPP.",
+    "...PPP..........",
+    "...PP...........",
+    "...P............",
+    "................",
+    "................",
+    "................"
+  ],
+  fire: [
+    ".......R........",
+    "......RR........",
+    "......RRR....R..",
+    ".....RRRR...RR..",
+    "....RRROR...RR..",
+    "...RRROORR.RRR..",
+    "..RRROOOORRRRR..",
+    "..RROOOOOORRRR..",
+    ".RROOOYOOOORRR..",
+    ".RROOYYYOOORRR..",
+    ".RROOYYYYOOORR..",
+    ".RROYYLLYYOORR..",
+    "..RROYLLLYOORR..",
+    "..RROYYLYYORR...",
+    "...RROOOOORR....",
+    "....RRRRRRR....."
+  ],
+  lol: [
+    "................",
+    ".....YYYYYY.....",
+    "...YYYYYYYYYY...",
+    "..YYYYYYYYYYYY..",
+    ".YYYYBYYYYBYYYY.",
+    ".YYYBYBYYBYBYYY.",
+    "CYYYYYYYYYYYYYYC",
+    "CYYBBBBBBBBBBYYC",
+    ".YYBWWWWWWWWBYY.",
+    ".YYBRRRRRRRRBYY.",
+    "..YYBRRRRRRBYY..",
+    "..YYYBBBBBBYYY..",
+    "...YYYYYYYYYY...",
+    ".....YYYYYY.....",
+    "................",
+    "................"
+  ],
+  wow: [
+    "................",
+    ".....YYYYYY.....",
+    "...YYYYYYYYYY...",
+    "..YYBYYYYYYBYY..",
+    ".YYBYYYYYYYYBYY.",
+    ".YYYWWYYYYWWYYY.",
+    ".YYYWBYYYYWBYYY.",
+    ".YYYWBYYYYWBYYY.",
+    ".YYYYYYYYYYYYYY.",
+    ".YYYYYYBBYYYYYY.",
+    "..YYYYBRRBYYYY..",
+    "..YYYYBRRBYYYY..",
+    "...YYYYBBYYYY...",
+    ".....YYYYYY.....",
+    "................",
+    "................"
+  ],
+  thumbs: [
+    "................",
+    "......SS........",
+    ".....SSS........",
+    ".....SSS........",
+    "....SSSS........",
+    "...SSSSSSSSSSS..",
+    "CCCSSSSSSSSSSs..",
+    "CCCSSSSSSSSSSS..",
+    "CCCSSSSSSSSSSs..",
+    "CCCSSSSSSSSSSS..",
+    "CCCSSSSSSSSSSs..",
+    "CCCSSSSSSSSSS...",
+    "CCC.SSSSSSSSS...",
+    "................",
+    "................",
+    "................"
+  ],
+  crown: [
+    "................",
+    "................",
+    "................",
+    ".Y.....YY.....Y.",
+    ".YY....YY....YY.",
+    ".YYY..YYYY..YYY.",
+    ".YYYYYYYYYYYYYY.",
+    ".YYYYYYYYYYYYYY.",
+    ".YYRYYYCCYYYRYY.",
+    ".YYYYYYYYYYYYYY.",
+    ".GGGGGGGGGGGGGG.",
+    ".GGGGGGGGGGGGGG.",
+    "................",
+    "................",
+    "................",
+    "................"
+  ]
+};
+
+const STICKER_IDS = Object.keys(ART);
+
+// The art with its outline, as an 18 x 18 grid of colours (or null).
+const grids = new Map();
+function gridOf(id) {
+  if (grids.has(id)) return grids.get(id);
+  const art = ART[id] || ART.gg;
+  const grid = Array.from({ length: 18 }, () => Array(18).fill(null));
+  art.forEach((row, y) => [...row].forEach((char, x) => { if (PALETTE[char]) grid[y + 1][x + 1] = PALETTE[char]; }));
+  const filled = grid.map(row => row.map(Boolean));
+  for (let y = 0; y < 18; y++) for (let x = 0; x < 18; x++) {
+    if (filled[y][x]) continue;
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => filled[y + dy]?.[x + dx])) grid[y][x] = OUTLINE;
+  }
+  grids.set(id, grid);
+  return grid;
+}
+
+// A sticker as a canvas about `size` CSS pixels wide, on whole device pixels.
+function stickerCanvas(id, size = 36, className = "px-sticker") {
+  const ratio = Math.max(1, Math.round(window.devicePixelRatio || 1));
+  const scale = Math.max(1, Math.round((size * ratio) / 18));
+  const canvas = Object.assign(document.createElement("canvas"), { width: 18 * scale, height: 18 * scale, className });
+  canvas.style.width = canvas.style.height = `${(18 * scale) / ratio}px`;
+  const ctx = canvas.getContext("2d");
+  gridOf(id).forEach((row, y) => row.forEach((color, x) => {
+    if (!color) return;
+    ctx.fillStyle = color;
+    ctx.fillRect(x * scale, y * scale, scale, scale);
+  }));
+  return canvas;
+}
+
+return { STICKER_IDS, stickerCanvas };
+})();
+
 // ---- duel-view.js
 __modules["duel-view.js"] = (() => {
 // 1v1 and Party (3–4 players) in the browser (docs/1v1-plan.md): the screen (#duelView)
@@ -42743,8 +42952,9 @@ const { COUNTRIES, TERRITORIES } = __modules["countries.js"];
 const { BORDER_KM } = __modules["border-data.js"];
 const { formatValue, getStat } = __modules["extremes.js"];
 const { DUEL_CATEGORIES, GUESS_SHOWN } = __modules["duel-categories.js"];
-const { BID_MAX, BID_MIN, BID_POINTS, BID_STRIKES, DUEL_MAX_ROUND, DUEL_MAX_SPEED_BONUS, DUEL_ROUNDS, DUEL_TIMES, GRACE_MS, GUESS_COST_PER_COUNTRY, PIN_RADII, ROUTE_STEP_PENALTY, PARTY_MIN_START, activeSeats, canStep, rematchHost, rematchIn, rematchReady, rematchSeats, rivalOf, roundTime, routeGraph, seatsOf, standings } = __modules["duel-rules.js"];
+const { BID_MAX, BID_MIN, BID_POINTS, BID_STRIKES, DUEL_STICKERS, EMOTE_LIMIT, DUEL_MAX_ROUND, DUEL_MAX_SPEED_BONUS, DUEL_ROUNDS, DUEL_TIMES, GRACE_MS, GUESS_COST_PER_COUNTRY, PIN_RADII, ROUTE_STEP_PENALTY, PARTY_MIN_START, activeSeats, canStep, rematchHost, rematchIn, rematchReady, rematchSeats, rivalOf, roundTime, routeGraph, seatsOf, standings } = __modules["duel-rules.js"];
 const { getTentLook } = __modules["base.js"];
+const { stickerCanvas } = __modules["stickers.js"];
 const { callDuel, findOpenDuel, getUser, isConfigured, watchDuel } = __modules["auth.js"];
 const { createCountryInput, createFlagImage, normalizeCountryName, onTap, drawCountryOutline } = __modules["ui.js"];
 const { countryName, localNames, num, onLangChange, t, tr } = __modules["i18n.js"];
@@ -42889,6 +43099,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const live = match.state.phase !== "lobby" && match.status !== "done" && match.status !== "abandoned" && match.state.phase !== "done";
     if (!open && live) { onMatchStart(); show(); }
     render();
+    showEmotes();
     notify();
   }
   async function send(action, body = {}) {
@@ -44278,6 +44489,64 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     return s?.phase === "reveal" && s.rounds[s.round]?.style === "paint" && (revealPlayed !== `${match.id}:${s.round}` || !paintView);
   }
 
+  // Reactions (30 November 2026, team request): a row of pixel stickers under a round's
+  // result and on the end screen. A tap sends one to everyone (the referee's "emote" move);
+  // after EMOTE_LIMIT this round, the row goes quiet. Shown as pop-ups by showEmotes.
+  function stickerBar() {
+    const s = state();
+    const key = s.phase === "done" ? "end" : String(s.round);
+    const used = (s.emotes || []).filter(entry => entry.seat === me() && entry.key === key).length;
+    const bar = el("div", "duel-stickers");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", t("duel.stickers"));
+    DUEL_STICKERS.forEach(id => {
+      const node = el("button", "duel-sticker");
+      node.type = "button";
+      node.disabled = used >= EMOTE_LIMIT;
+      node.title = t(`duel.sticker.${id}`);
+      node.setAttribute("aria-label", t(`duel.sticker.${id}`));
+      node.append(stickerCanvas(id, 30));
+      node.addEventListener("click", () => {
+        sounds.playClick();
+        node.classList.add("is-sent");
+        move({ type: "emote", sticker: id });
+      });
+      bar.append(node);
+    });
+    return bar;
+  }
+  // The end screen is rebuilt when anything changes (a sticker, a rematch vote): stay on the
+  // page you swiped to.
+  function keepPage(pages) {
+    const old = panel.querySelector(":scope > .duel-pages");
+    if (!old?.scrollLeft) return;
+    const left = old.scrollLeft;
+    requestAnimationFrame(() => { pages.style.scrollBehavior = "auto"; pages.scrollLeft = left; pages.style.scrollBehavior = ""; });
+  }
+  // Pop-ups for stickers as they arrive, everyone's (yours too), with who sent it. Stickers
+  // already in the match when you open it don't play again.
+  let emotesSeen = { match: null, at: 0 };
+  const emoteLayer = el("div", "duel-emotes");
+  emoteLayer.setAttribute("aria-live", "polite");
+  view.append(emoteLayer);
+  function showEmotes() {
+    const s = state();
+    if (!match || !s) return;
+    const list = s.emotes || [];
+    const newest = list.reduce((max, entry) => Math.max(max, entry.at), 0);
+    if (emotesSeen.match !== match.id) { emotesSeen = { match: match.id, at: newest }; return; }
+    list.filter(entry => entry.at > emotesSeen.at).forEach((entry, index) => {
+      const pop = el("div", `duel-emote${entry.seat === me() ? " is-you" : ""}`);
+      pop.style.setProperty("--who", colorOf(entry.seat));
+      pop.style.left = `${18 + ((seats().indexOf(entry.seat) * 23 + index * 9) % 64)}%`;
+      pop.append(stickerCanvas(entry.sticker, 52, "duel-emote-art"), el("span", "duel-emote-name", label(entry.seat)));
+      emoteLayer.append(pop);
+      setTimeout(() => pop.remove(), 2600);
+      if (entry.seat !== me()) sounds.playClick();
+    });
+    emotesSeen.at = Math.max(emotesSeen.at, newest);
+  }
+
   function renderReveal() {
     const s = state();
     const round = s.rounds[s.round];
@@ -44335,7 +44604,7 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const ready = s.ready[me()];
     const next = button(ready ? waitingLabel() : s.round >= DUEL_ROUNDS.length - 1 ? t("duel.seeFinal") : t("duel.next"), "duel-go", () => move({ type: "ready" }));
     next.disabled = ready;
-    parts.push(next);
+    parts.push(stickerBar(), next);
     fillPanel(...parts);
   }
 
@@ -44410,7 +44679,8 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     }, { passive: true });
     const actions = el("div", "duel-actions");
     actions.append(...doneActions(2));
-    fillPanel(pages, dots, actions);
+    keepPage(pages);
+    fillPanel(pages, dots, stickerBar(), actions);
   }
 
   // Under both end screens: REMATCH and BACK TO THE LOBBY (the lobby on the VERSUS card),
@@ -44503,7 +44773,8 @@ function createDuel({ globe, onExit, onSignIn, onMatchStart = () => {}, notice =
     const size = seats().length;
     const actions = el("div", "duel-actions");
     actions.append(...doneActions(size));
-    fillPanel(pages, dots, actions);
+    keepPage(pages);
+    fillPanel(pages, dots, stickerBar(), actions);
   }
 
   // The match in a few lines to send a friend: the score, and a square per round in the
