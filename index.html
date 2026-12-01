@@ -7701,6 +7701,8 @@ const EN = {
   "mode.daily": "Daily",
   "mode.daily.short": "DAILY",
   "menu.dailyText": "Five rounds a day, the same for everyone in the world.",
+  "menu.dailyComing": "Today's expedition is still being prepared. Play an earlier day from the archive.",
+  "menu.dailySoon": "COMING SOON",
   "round.pin": "Drop a Pin",
   "round.pin.task": "Drop a pin as close to the place as you can.",
   "game.yourPin": "YOUR PIN",
@@ -9630,6 +9632,8 @@ const NL = {
   "mode.daily": "Daily",
   "mode.daily.short": "DAILY",
   "menu.dailyText": "Vijf rondes per dag, voor iedereen ter wereld dezelfde.",
+  "menu.dailyComing": "De expeditie van vandaag wordt nog voorbereid. Speel een eerdere dag uit het archief.",
+  "menu.dailySoon": "BINNENKORT",
   "round.pin": "Prik een speld",
   "round.pin.task": "Prik een speld zo dicht mogelijk bij de plek.",
   "game.yourPin": "JOUW SPELD",
@@ -51101,10 +51105,7 @@ startAmbient(menuTravel, {
       // Crew is your own tent (26 November 2026, team request; was Base Camp on Everest).
       { kind: "camp", lonLat: crewLonLat() },
       { kind: "duel", lonLat: VERSUS_LONLAT },
-      ...(hasDailyDay(today) ? [{ kind: "daily", lonLat: startLonLat("daily"), country: todayPlace("daily") }] : [
-        { kind: "casual", lonLat: startLonLat("casual"), country: todayPlace("casual") },
-        { kind: "extremes", lonLat: startLonLat("extremes"), country: todayPlace("extremes") }
-      ])
+      ...(hasDailyDay(today) ? [{ kind: "daily", lonLat: startLonLat("daily"), country: todayPlace("daily") }] : [])
     ];
     // The focused pin last, so it sits on top.
     pins.sort((a, b) => (a.kind === menuFocus) - (b.kind === menuFocus)).forEach(pin => {
@@ -51250,8 +51251,11 @@ function drawPinTick(ctx, x, y) {
 // What the menu looks at: today's main game (featured), or whatever you point at in the
 // Expedition menu (a game, or Base Camp). Each has its place on the globe.
 // Daily first (25 November 2026), wherever daily-days.js has today.
-const featuredMode = () => (hasDailyDay(today) ? "daily" : hasExtremeDay(today) ? "extremes" : "casual");
-let menuFocus = "extremes";
+// Daily is the only daily game (1 December 2026, team request: on a date past the Daily
+// calendar the menu fell back to the old Highs & Lows and Casual). Without a Daily day for
+// today, DAILY says the next expedition is on its way and its archive stays open.
+const featuredMode = () => "daily";
+let menuFocus = "daily";
 function stopOf(key) {
   if (key === "camp") { const [lon, lat] = crewLonLat(); return { lat, lon }; }
   if (key === "duel") return { lat: VERSUS_LONLAT[1], lon: VERSUS_LONLAT[0] };
@@ -51276,7 +51280,7 @@ function focusMenuStop(key) {
 // about it, how today stands, and its button (PLAY, CONTINUE or SEE RESULTS; GO TO BASE CAMP).
 // Next to the button: ARCHIVE, which opens that game's archive (every day on a calendar).
 // ---------------------------------------------------------------------------
-const hero = { key: "extremes", date: null, days: null };
+const hero = { key: "extremes", date: null, days: null }; // set to "daily" once the menu shows (showMenuGlobe); "daily" here would draw its panel before the archive exists
 // 1v1 and Party (duel-view.js), made further down once the menu exists; the card reads it.
 let duel = null;
 const HERO_ZOOM = 128; // the camera a little closer on a selected place
@@ -51287,7 +51291,7 @@ const HERO_INFO = {
   // 1v1 (duel-view.js): a live match against a friend; the button opens the match screen.
   duel: { title: () => t("menu.versus"), text: () => t("menu.versusText"), color: "#c58cff" },
   // DAILY: both solo games on this same card; you pick one (#heroPick), then START.
-  daily: { title: () => t("menu.daily"), text: () => hasDailyDay(today) ? t("menu.dailyText") : "", color: "#ff4d5e" },
+  daily: { title: () => t("menu.daily"), text: () => hasDailyDay(today) ? t("menu.dailyText") : t("menu.dailyComing"), color: "#ff4d5e" },
   // My Tent: where your tent stands (the camera pans there); OPEN MY TENT opens the window.
   tent: { title: () => t("menu.account"), text: () => t("menu.tentText"), color: () => getTentColor() }
 };
@@ -51338,7 +51342,7 @@ function renderHero() {
   let status = "";
   if (key === "tent") status = tentWhere();
   // (No "MAIN GAME" any more, 26 November 2026, team request: Daily is the only daily game.)
-  else if (daily) status = [describeMode(key), t("end.nextDay", nextDayIn())].filter(Boolean).join(" · ");
+  else if (daily) status = state === "none" ? "" : [describeMode(key), t("end.nextDay", nextDayIn())].filter(Boolean).join(" · ");
   else if (!camp && key !== "duel" && !date) status = describeMode(key);
   else if (date) status = state === "none" ? t("hero.noGame") : state === "done" ? t("hero.played") : state === "started" ? t("hero.started") : t("hero.notPlayed");
   setText("heroStatus", status);
@@ -51381,6 +51385,7 @@ function renderHero() {
     go.replaceChildren(start.trimEnd(), Object.assign(document.createElement("span"), { className: "hero-go-name", textContent: ` ${info.title()}${name}` }));
   }
   go.title = daily && state === "done" ? t("menu.seeResults").replace(/^✓\s*/, "") : "";
+  if (daily && state === "none" && !date) go.textContent = t("menu.dailySoon");
   go.disabled = state === "none" || (daily && Boolean(duel?.inLobby()));
   go.hidden = state === "none" && !date && !daily;
   // ARCHIVE next to it (not for Base Camp); on a past day, the way home.
@@ -51914,7 +51919,7 @@ function versusModeTile(button, n) {
 }
 // The game DAILY shows: the one you picked (or pointed at on the globe), else today's main game.
 // With a Daily day there's nothing to pick: DAILY is Daily.
-const dailyGame = () => hasDailyDay(today) ? "daily" : (menuFocus === "casual" || menuFocus === "extremes") && modeState(menuFocus) !== "none" ? menuFocus : featuredMode();
+const dailyGame = () => "daily";
 const nextDayIn = () => {
   const now = new Date();
   const left = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime();
