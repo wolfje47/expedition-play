@@ -3108,6 +3108,10 @@ h1, h2, h3 { font-weight: normal; }
   .climb-card > * { flex: none; }
   .climb-card .climb-window { flex: 1 1 auto; min-height: 132px; max-height: 220px; }
   .climb-card .climb-hint { margin-top: auto; }
+  /* The line under the points is empty while the window is measured, then two lines long:
+     its room is kept from the start, so it can't push CONTINUE off a short screen
+     (1 December 2026, playtest). */
+  .climb-card .climb-line { min-height: calc(2 * 1.35em); line-height: 1.35; }
 }
 @media (max-width: 760px) and (max-height: 760px) {
   .climb-kicker { display: none; }
@@ -4340,6 +4344,12 @@ h1, h2, h3 { font-weight: normal; }
 #scoreBurst .is-paged .score-burst-climb { position: relative; inset: auto; order: 4; flex: 1 1 auto; width: auto; height: auto; min-height: 0; margin: 4px -16px 0; padding: 0; border: 0; border-radius: 0; background: none; }
 #scoreBurst .is-paged .score-burst-climb .journey { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: contain; border-radius: 0; image-rendering: pixelated; }
 #scoreBurst .is-paged .score-burst-climb .journey.is-tall { object-fit: fill; }
+/* On a phone the journey is a card on the same 16 px margins as the rest, like the end
+   screen (1 December 2026, playtest: edge to edge under a left-aligned header the spacing
+   looked odd). */
+@media (max-width: 760px) {
+  #scoreBurst .is-paged .score-burst-climb { margin: 6px 0 0; overflow: hidden; border: 1px solid var(--glass-line); border-radius: 14px; background: #0b1030; }
+}
 #scoreBurst .is-paged .score-burst-total { order: 5; padding: 0; text-align: center; }
 #scoreBurst .is-paged .burst-swipe { display: block; order: 6; align-self: center; padding: 6px 10px; border: 0; background: none; color: var(--accent); font: 9px var(--font-display); letter-spacing: var(--ls-pixel); cursor: pointer; }
 
@@ -7483,6 +7493,9 @@ const EN = {
   "drop.kicker": "SUPPLY DROP",
   "drop.tap": "TAP THE CRATE",
   "drop.wear": "WEAR IT NOW",
+  "drop.bring": "BRING IT ALONG",
+  "drop.setup": "SET IT UP NOW",
+  "drop.use": "USE IT NOW",
   "drop.later": "LATER",
   "drop.next": "NEXT CRATE · {n} MORE",
   "drop.for": "For: {how}.",
@@ -9415,6 +9428,9 @@ const NL = {
   "drop.kicker": "BEVOORRADING",
   "drop.tap": "TIK OP DE KIST",
   "drop.wear": "NU AANTREKKEN",
+  "drop.bring": "NEEM HEM MEE",
+  "drop.setup": "NU NEERZETTEN",
+  "drop.use": "NU GEBRUIKEN",
   "drop.later": "LATER",
   "drop.next": "VOLGENDE KIST · NOG {n}",
   "drop.for": "Voor: {how}.",
@@ -11809,7 +11825,7 @@ const NL_TEXT = {
   "Quito is the highest official capital on this list; Amsterdam lies around sea level.": "Quito is de hoogste officiële hoofdstad in dit rijtje; Amsterdam ligt rond zeeniveau.",
   "Addis Ababa": "Addis Abeba",
   "Lost and Found": "Verloren en gevonden",
-  "Name one of the Twelve Caesars: Julius Caesar and the first eleven Roman emperors after him.": "Noem een van de twaalf keizers: Julius Caesar en de eerste elf Romeinse keizers na hem.",
+  "Name one of the Twelve Caesars: the twelve Roman rulers whose lives Suetonius wrote, up to AD 96.": "Noem een van de twaalf keizers: de twaalf Romeinse heersers over wie Suetonius schreef, tot 96 n.Chr.",
   "The Twelve Caesars": "De twaalf keizers",
   "The Roman historian Suetonius wrote the lives of Julius Caesar and the first eleven emperors after him around AD 121. Four of them ruled in AD 69 alone, the Year of the Four Emperors: Galba, Otho, Vitellius and Vespasian.": "De Romeinse geschiedschrijver Suetonius beschreef rond 121 n.Chr. het leven van Julius Caesar en de eerste elf keizers na hem. Vier van hen regeerden alleen al in 69 n.Chr., het Vierkeizerjaar: Galba, Otho, Vitellius en Vespasianus.",
   "Caesars": "Keizers",
@@ -12007,7 +12023,7 @@ const NL_TEXT = {
   "Pizza margherita is named after one of its queens.": "Pizza margherita is vernoemd naar een van de koninginnen.",
   "A volcano here buried the Roman town of Pompeii.": "Een vulkaan hier bedolf de Romeinse stad Pompeii.",
   "It has more UNESCO World Heritage Sites than any other country.": "Het heeft meer UNESCO-werelderfgoederen dan enig ander land.",
-  "Name one of the twelve Olympian gods of ancient Greece (Hades counts too).": "Noem een van de twaalf Olympische goden van het oude Griekenland (Hades telt ook).",
+  "Name one of the twelve Olympian gods of ancient Greece, or the god of the underworld.": "Noem een van de twaalf Olympische goden van het oude Griekenland, of de god van de onderwereld.",
   "The Olympians": "De Olympiërs",
   "The twelve Olympian gods were said to live on Mount Olympus, the highest mountain in Greece. Hades usually isn't counted, as he ruled the underworld, and Hestia is said to have given her seat up to Dionysus.": "De twaalf Olympische goden zouden op de berg Olympus wonen, de hoogste berg van Griekenland. Hades telt meestal niet mee, want hij heerste over de onderwereld, en Hestia zou haar plaats aan Dionysus hebben afgestaan.",
   "Olympians": "Olympiërs",
@@ -12466,7 +12482,7 @@ const NL_TEXT = {
   "Insulin": "Insuline",
   "Polio vaccine": "Poliovaccin",
   "Heart transplant": "Harttransplantatie",
-  "Name one of the eight main blood types: the ABO group plus \"positive\" or \"negative\".": "Noem een van de acht belangrijkste bloedgroepen: de ABO-groep plus \"positief\" of \"negatief\".",
+  "Name one of the eight main blood types, with its + or −.": "Noem een van de acht belangrijkste bloedgroepen, met zijn + of −.",
   "O positive": "O positief",
   "A positive": "A positief",
   "B positive": "B positief",
@@ -25382,7 +25398,7 @@ const DAILY_DAYS = {
     // rounds earlier); the team picked the Twelve Caesars of Suetonius.
     iceberg: {
       countries: ["IT"],
-      question: "Name one of the Twelve Caesars: Julius Caesar and the first eleven Roman emperors after him.",
+      question: "Name one of the Twelve Caesars: the twelve Roman rulers whose lives Suetonius wrote, up to AD 96.",
       answers: {
         "200": ["Julius Caesar", "Nero"],
         "400": ["Augustus", "Caligula"],
@@ -25916,7 +25932,7 @@ const DAILY_DAYS = {
     mystery: "GT",
     iceberg: {
       countries: ["GR"],
-      question: "Name one of the twelve Olympian gods of ancient Greece (Hades counts too).",
+      question: "Name one of the twelve Olympian gods of ancient Greece, or the god of the underworld.",
       answers: {
         "200": ["Zeus", "Poseidon"],
         "400": ["Athena", "Apollo", "Aphrodite", "Ares", "Hades"],
@@ -26271,7 +26287,7 @@ const DAILY_DAYS = {
     iceberg: {
       // https://www.redcrossblood.org/donate-blood/blood-types.html (the eight types and how
       // common each is in the US: O+ most common, AB− rarest); tiers follow how rare a type is.
-      question: "Name one of the eight main blood types: the ABO group plus \"positive\" or \"negative\".",
+      question: "Name one of the eight main blood types, with its + or −.",
       answers: {
         "200": ["O positive", "A positive"],
         "400": ["B positive"],
@@ -46119,7 +46135,9 @@ function showSupplyDrops(keys) {
         const sample = structuredClone(look);
         if (CAT[c].target) setPath(sample, CAT[c].target, id);
         drawItemThumb(thumb, c, id, sample);
-        const wear = el("button", "supply-wear", t("drop.wear"));
+        // Only clothes are worn (the playtest, 1 December 2026: "you can't wear a background").
+        const verb = { head: "wear", body: "wear", pet: "bring", tent: "setup", prop: "setup" }[CAT[c].area] || "use";
+        const wear = el("button", "supply-wear", t(`drop.${verb}`));
         const later = el("button", "supply-later", queue.length ? t("drop.next", { n: num(queue.length) }) : t("drop.later"));
         wear.type = later.type = "button";
         wear.addEventListener("click", () => {
@@ -50876,6 +50894,9 @@ function submitDeepCut(text = document.getElementById("deepcutInput").value.trim
 // An exact (or forgivingly spelled) answer, or else the closest answer to suggest.
 function matchDeepCut(round, text) {
   const answers = getDeepCutAnswers(round);
+  // A sign at the end is a word ("O+" is "O positive", "AB−" "AB negative"): the normaliser
+  // would drop it.
+  text = String(text).trim().replace(/\s*\+$/, " positive").replace(/\s*[-−–]$/, " negative");
   const typed = normalizeCountryName(text);
   const forms = answer => [answer.text, ...answer.aliases];
   const exact = answers.find(answer => forms(answer).some(form => normalizeCountryName(form) === typed));
