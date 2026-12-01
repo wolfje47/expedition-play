@@ -5763,6 +5763,13 @@ h1, h2, h3 { font-weight: normal; }
   #scoreBurst .is-paged :is(.burst-page-answer .info-facts, .burst-j-tiles) :is(dt, dd) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #scoreBurst .is-paged .burst-page-answer .info-body h3.is-repeat { display: none; }
   #scoreBurst .is-paged .burst-answer-main { gap: 12px; }
+  /* The title row is 76 px: kicker, flag and name, and the note on one line each, so the
+     note isn't cut off by the next row (2 December 2026, playtest on a laptop: "2.76 kg per
+     person a year · 62% off" was half hidden under the stat's name). */
+  #scoreBurst .score-burst-card.is-paged #scoreBurstAnswer { display: grid; align-content: start; gap: 4px; }
+  #scoreBurst .score-burst-card.is-paged #scoreBurstAnswer .burst-answer-main strong { font-size: 26px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #scoreBurst .score-burst-card.is-paged #scoreBurstAnswer .burst-answer-flag img { width: 42px; height: 28px; }
+  #scoreBurst .score-burst-card.is-paged #scoreBurstAnswer .burst-answer-note { font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Drop a Pin: the text under the map's place already says where it is. */
   #scoreBurst .is-paged.has-map .burst-answer-note { display: none; }
 }
@@ -6238,6 +6245,56 @@ h1, h2, h3 { font-weight: normal; }
 #victoryModal.is-playtest .playtest-end-buttons { grid-template-columns: 1fr; }
 #victoryModal.is-playtest .playtest-end .btn { min-height: 54px; font-size: 11px; }
 .playtest-end .playtest-link { justify-self: center; }
+
+/* ---------- The rounds as passport stamps (2 December 2026, team: option E of
+   mockups/round-tiles) ----------
+   Each round you play stamps your expedition passport: a double frame in the ink of its
+   points, a little crooked (--tilt per round), with its pixel icon (round-icons.js). A round
+   still to come is an empty dashed box; the round you're on is dashed in the game's colour.
+   Used in the menu's DAILY card, the game's round steps and the score card's chips. */
+.stamp-icon { display: block; image-rendering: pixelated; }
+#heroRounds li,
+#gameView .round-row,
+#scoreBurst .burst-chip { border: 2px dashed rgba(255, 255, 255, 0.16); border-radius: 4px; background: none; box-shadow: none; outline: 0; transform: none; transition: transform 0.2s; }
+#heroRounds li.is-done,
+#gameView .round-row.is-scored,
+#scoreBurst .burst-chip.is-done { --ink: var(--c, var(--round-color)); border: 2px solid var(--ink); outline: 2px solid var(--ink); outline-offset: -6px; background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; transform: rotate(var(--tilt, 0deg)); }
+#gameView .round-row.is-scored { --ink: var(--round-color); }
+#heroRounds li.is-now,
+#gameView .round-row:not(.is-scored):not(:disabled),
+#scoreBurst .burst-chip.is-this:not(.is-done) { border-color: color-mix(in srgb, var(--accent) 80%, transparent); }
+#gameView .round-row.is-viewing,
+#gameView .round-row.is-scored.is-viewing { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+#scoreBurst .burst-chip.is-this { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--accent)) 35%, transparent); }
+
+/* The menu card: icon, points (or ?), the round's name. */
+#heroRounds { gap: 8px; }
+#heroRounds li { gap: 3px; min-height: 0; padding: 7px 2px 6px; }
+#heroRounds li b { color: var(--faint); font: 9px var(--font-display); letter-spacing: var(--ls-pixel); }
+#heroRounds li.is-done b,
+#heroRounds li.is-done span { color: var(--ink); }
+#heroRounds li.is-now b { color: var(--accent); }
+#heroRounds .stamp-icon { width: 24px; height: auto; max-height: 28px; object-fit: contain; }
+
+/* The game's steps (a computer): icon and points; a phone keeps the number only. */
+@media (min-width: 761px) {
+  #gameView .round-row { gap: 4px; padding: 7px 2px 6px; }
+  #gameView .round-row .round-row-number { display: none; }
+  #gameView .round-row .stamp-icon { width: 24px; height: auto; }
+  #gameView .round-row.is-scored .round-row-status { color: var(--ink); font: 9px var(--font-display); letter-spacing: var(--ls-pixel); }
+  #gameView .round-list { gap: 8px; }
+}
+@media (max-width: 760px) {
+  #gameView .round-row .stamp-icon { display: none; }
+  #gameView .round-row.is-scored { outline-offset: -5px; outline-width: 1px; }
+}
+
+/* The score card's chips (a computer). */
+#scoreBurst .burst-chips { gap: 8px; }
+#scoreBurst .score-burst-card .burst-chip { display: flex; align-items: center; justify-content: center; gap: 5px; width: auto; min-width: 64px; height: 32px; padding: 0 8px; color: var(--faint); }
+#scoreBurst .score-burst-card .burst-chip b { display: none; }
+#scoreBurst .burst-chip.is-done { color: var(--ink); font: 9px var(--font-display); letter-spacing: var(--ls-pixel); }
+#scoreBurst .burst-chip .stamp-icon { width: auto; height: 18px; }
 
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -12181,7 +12238,7 @@ const NL_TEXT = {
   "Sicily": "Sicilië",
   "Deepest sea": "Diepste zee",
   "Ionian": "Ionische Zee",
-  "Click every country that has won the America's Cup.": "Klik elk land aan dat de America's Cup heeft gewonnen.",
+  "Click every country that has won the America's Cup in sailing.": "Klik elk land aan dat de America's Cup in het zeilen heeft gewonnen.",
   "Length of coastline": "Lengte van de kustlijn",
   "From the CIA World Factbook. Canada's coast, with all its islands, is the longest on Earth.": "Uit het CIA World Factbook. De kust van Canada, met alle eilanden, is de langste op aarde.",
   "LONGEST": "LANGSTE",
@@ -21183,7 +21240,7 @@ const DAYS = {
       }
     },
     paint: {
-      question: "Click every country that has won the America's Cup.",
+      question: "Click every country that has won the America's Cup in sailing.",
       answers: ["US", "AU", "NZ", "CH"],
       picture: "America's Cup"
     },
@@ -23522,7 +23579,7 @@ const DAILY_DAYS = {
       kind: "area"
     },
     paint: {
-      question: "Click every country that has won the America's Cup.",
+      question: "Click every country that has won the America's Cup in sailing.",
       answers: ["US", "AU", "NZ", "CH"],
       picture: "America's Cup"
     },
@@ -31368,6 +31425,142 @@ function createJourneyStrip(container) {
 }
 
 return { createJourneyStrip };
+})();
+
+// ---- round-icons.js
+__modules["round-icons.js"] = (() => {
+// A small pixel icon per round type (2 December 2026, team: the round tiles became passport
+// stamps, mockups/round-tiles option E). Drawn on a canvas in whole pixels, in the colour of
+// the round's points; `dim` for a round still to come. No DOM beyond the canvas.
+//   extreme  Highs & Lows: bars rising to an arrow.
+//   pin      Drop a Pin: the game's own pin (globe.js createPinTexture), tip at the bottom.
+//   paint    Paint the Map: a flat paintbrush (a "kwast") with paint on its bristles.
+//   mystery  Mystery Country: a magnifying glass over a piece of land.
+//   deepcut  Iceberg: the iceberg meme in 8-bit, a small tip over the water and a big berg
+//            under it, darker the deeper it goes.
+// Others (old rounds: pinpoint, rank) fall back to the magnifier and the bars.
+const K = "#04060d";
+const GRIDS = {
+  extreme: [
+    "................",
+    "...........K....",
+    "..........KAK...",
+    ".........KAAAK..",
+    "...........A....",
+    "...........A....",
+    "........KK.A....",
+    "........KWK.....",
+    ".....KK.KWK.....",
+    ".....KWKKWK.....",
+    "..KK.KWKKWK.....",
+    "..KWKKWKKWK.....",
+    "..KWKKWKKWK.....",
+    "..KWKKWKKWK.....",
+    ".KKKKKKKKKKKK...",
+    "................"],
+  paint: [
+    "......KKKK......",
+    "......KHhK......",
+    "......KHhK......",
+    "......KHhK......",
+    ".....KKHhKK.....",
+    "...KKMMMMmmKK...",
+    "...KMWMMMMmmK...",
+    "...KMMMMMMmmK...",
+    "...KAAAAAADDK...",
+    "...KAWAAAADDK...",
+    "...KAAAAAADDK...",
+    "...KAAAAAADDK...",
+    "...KAAAAAADDK...",
+    "...KAKAKAKDKK...",
+    "....K.KAK.K.....",
+    ".......K........"],
+  deepcut: [
+    "................",
+    "......KK........",
+    ".....KWWK.......",
+    "....KWWCCK......",
+    "AAAAAAAAAAAAAAAA",
+    "NNKCCCCCCCCCCKNN",
+    "NKCCCCCCCCCCCCKN",
+    "KEEEEEEEEEEEEEEK",
+    "KEEEEEEEEEEEEEKN",
+    "NKFFFFFFFFFFFFKN",
+    "NKFFFFFFFFFFFKNN",
+    "NNKGGGGGGGGGGKNN",
+    "NNKGGGGGGGGGKNNN",
+    "NNNKQQQQQQQKNNNN",
+    "NNNNKQQQQKNNNNNN",
+    "NNNNNKKKKNNNNNNN"]
+};
+
+const parse = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const rgb = c => `rgb(${c.map(v => Math.round(Math.max(0, Math.min(255, v)))).join(",")})`;
+const mix = (hex, to, share) => rgb(parse(hex).map(v => v + (to - v) * share));
+// A round still to come: everything in quiet blue-greys, by brightness.
+const dimmed = hex => { if (hex === K) return K; const [r, g, b] = parse(hex); const l = (0.3 * r + 0.59 * g + 0.11 * b) / 255; return rgb([42 + 60 * l, 52 + 66 * l, 86 + 80 * l]); };
+const toHex = value => { if (value.startsWith("#")) return value; const m = value.match(/\d+/g).map(Number); return `#${m.slice(0, 3).map(v => v.toString(16).padStart(2, "0")).join("")}`; };
+
+// The pin of Drop a Pin, the same shape as on the globe (13×19).
+function pinPixels(color) {
+  const W = 13, H = 19, cx = 6, cy = 6;
+  const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H && (Math.hypot(x - cx, y - cy) <= 4.7 || (y > cy && y <= 17 && Math.abs(x - cx) <= (17 - y) * 0.45));
+  const light = mix(color, 255, 0.45), shade = mix(color, 0, 0.3);
+  const out = [];
+  for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) {
+    if (inside(x, y)) {
+      const edge = !inside(x - 1, y) || !inside(x, y - 1), back = !inside(x + 1, y) || !inside(x, y + 1);
+      out.push([x, y, edge && x + y < cx + cy ? light : back && x + y > cx + cy ? shade : color]);
+    } else if (inside(x - 1, y) || inside(x + 1, y) || inside(x, y - 1) || inside(x, y + 1)) out.push([x, y, K]);
+  }
+  for (let y = cy - 2; y <= cy + 2; y += 1) for (let x = cx - 2; x <= cx + 2; x += 1) if (Math.hypot(x - cx, y - cy) <= 1.8) out.push([x, y, "#ffffff"]);
+  return { w: W, h: H, px: out };
+}
+// A magnifying glass (lens at 6.5, 6.5) over a piece of land in the round's colour.
+const LAND = ["...", "..##.", ".####", "#####.", ".###..", "..##..", "...#.."];
+function magnifierPixels(color) {
+  const out = [], cx = 6.5, cy = 6.5;
+  const land = (x, y) => { const row = LAND[y - 3]; return row ? row[x - 4] === "#" : false; };
+  for (let y = 0; y < 16; y += 1) for (let x = 0; x < 16; x += 1) {
+    const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+    if (d <= 4.3) out.push([x, y, land(x, y) ? color : x + y < 8 ? "#9ad8ff" : "#4f9be8"]);
+    else if (d <= 5.5) out.push([x, y, x + y < 11 ? "#ffffff" : "#c9d6ef"]);
+    else if (d <= 6.5) out.push([x, y, K]);
+  }
+  // The handle, down to the bottom right.
+  for (let i = 0; i < 5; i += 1) {
+    const x = 10 + i, y = 10 + i;
+    out.push([x, y, "#8a5a32"], [x + 1, y, "#5c3a1f"], [x - 1, y + 1, K], [x + 1, y + 1, K]);
+  }
+  return { w: 16, h: 16, px: out };
+}
+function gridPixels(rows, color) {
+  const pal = { K, W: "#ffffff", A: color, D: mix(color, 0, 0.35), H: "#a8743f", h: "#6b4424", M: "#d6deee", m: "#8f9bbd",
+    C: "#e8f6ff", E: "#a9dcf5", F: "#5aa8de", G: "#2a6aa8", Q: "#173f72", N: "#0b2a5a" };
+  const out = [];
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) out.push([x, y, pal[ch]]); }));
+  return { w: rows[0].length, h: rows.length, px: out };
+}
+
+function pixelsOf(type, color) {
+  if (type === "pin") return pinPixels(color);
+  if (type === "mystery" || type === "pinpoint") return magnifierPixels(color);
+  if (type === "paint") return gridPixels(GRIDS.paint, color);
+  if (type === "deepcut") return gridPixels(GRIDS.deepcut, color);
+  return gridPixels(GRIDS.extreme, color);
+}
+
+// A canvas with the icon at `scale` real pixels per pixel.
+function createRoundIcon(type, color = "#ff4d5e", { scale = 2, dim = false, className = "round-icon" } = {}) {
+  const art = pixelsOf(type, toHex(color));
+  const canvas = Object.assign(document.createElement("canvas"), { className, width: art.w * scale, height: art.h * scale });
+  canvas.setAttribute("aria-hidden", "true");
+  const ctx = canvas.getContext("2d");
+  art.px.forEach(([x, y, c]) => { ctx.fillStyle = dim ? dimmed(toHex(c)) : c; ctx.fillRect(x * scale, y * scale, scale, scale); });
+  return canvas;
+}
+
+return { createRoundIcon };
 })();
 
 // ---- detail-tiles.js
@@ -48520,6 +48713,10 @@ return { pinWhere };
 // ---- engine.js
 __modules["engine.js"] = (() => {
 const { createJourneyStrip } = __modules["journey-strip.js"];
+const { createRoundIcon } = __modules["round-icons.js"];
+// Passport stamps (2 December 2026, mockups/round-tiles option E): a played round is stamped
+// in the ink of its points, a little crooked; each round keeps its own tilt.
+const STAMP_TILTS = ["-3deg", "2deg", "-1.5deg", "3deg", "-2deg"];
 const { COUNTRIES, LEGACY_COUNTRY_ISOS, TERRITORIES } = __modules["countries.js"];
 const { LIGHT_DEVICE, PixelGlobe } = __modules["globe.js"];
 const { JOURNEYS, ROUND_COLORS, createJourney, scoreColor, scoreTier } = __modules["journeys.js"];
@@ -49587,7 +49784,9 @@ function fillBurstDesktop(index, result) {
   document.getElementById("scoreBurstChips").replaceChildren(...dayScore.rounds.map((round, i) => {
     const chip = Object.assign(document.createElement("span"), { className: `burst-chip${round.done ? " is-done" : ""}${i === index ? " is-this" : ""}` });
     if (round.done) chip.style.setProperty("--c", scoreColor(round.points));
-    chip.append(Object.assign(document.createElement("b"), { textContent: i + 1 }), document.createTextNode(round.done ? round.points.toLocaleString(locale()) : "·"));
+    chip.style.setProperty("--tilt", STAMP_TILTS[i % STAMP_TILTS.length]);
+    chip.append(createRoundIcon(plan[i].type, round.done ? scoreColor(round.points) : "#ff4d5e", { scale: 2, dim: !round.done, className: "stamp-icon" }),
+      Object.assign(document.createElement("b"), { textContent: i + 1 }), document.createTextNode(round.done ? round.points.toLocaleString(locale()) : "·"));
     return chip;
   }));
   setText("scoreBurstJourneyLabel", `${t("burst.yourJourney")} · ${t("burst.thisRound")}`);
@@ -50105,7 +50304,9 @@ function render({ animateGlobe = true } = {}) {
     button.classList.toggle("is-failed", result.done && result.score === 0);
     button.disabled = index > activeIndex;
     const status = result.done ? result.points.toLocaleString(locale()) : index === activeIndex ? t("game.now") : "";
+    button.style.setProperty("--tilt", STAMP_TILTS[index % STAMP_TILTS.length]);
     button.append(
+      createRoundIcon(planned.type, result.done ? scoreColor(result.points) : "#ff4d5e", { scale: 2, dim: !result.done && index !== activeIndex, className: "stamp-icon" }),
       Object.assign(document.createElement("span"), { className: "round-row-number", textContent: index + 1 }),
       Object.assign(document.createElement("span"), { className: "round-row-name", textContent: roundName(planned) }),
       Object.assign(document.createElement("span"), { className: "round-row-status", textContent: status })
@@ -52443,8 +52644,10 @@ function renderHero() {
       const result = dayScore.rounds[index];
       const item = Object.assign(document.createElement("li"), { className: result.done ? "is-done" : index === now && state === "started" ? "is-now" : "" });
       if (result.done) item.style.setProperty("--c", scoreColor(result.points));
+      item.style.setProperty("--tilt", STAMP_TILTS[index % STAMP_TILTS.length]);
       item.append(
-        Object.assign(document.createElement("b"), { textContent: result.done ? num(result.points) : index + 1 }),
+        createRoundIcon(planned.type, result.done ? scoreColor(result.points) : "#ff4d5e", { scale: 2, dim: !result.done, className: "stamp-icon" }),
+        Object.assign(document.createElement("b"), { textContent: result.done ? num(result.points) : "?" }),
         // The round's type, never its question (that stays a surprise until you play it).
         Object.assign(document.createElement("span"), { textContent: ROUND_INFO[planned.type].name })
       );
