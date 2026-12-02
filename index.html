@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>window.EXPEDITION_SITE = "playtest";</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- Added to a phone's home screen it opens like an app: full screen, in the game's colours. -->
@@ -37776,6 +37777,11 @@ const ROUNDS = [
 const RATED = ["questions", "ux", "vibe", "difficulty"];
 
 function readFlag() {
+  // The published sites say what they are (tools/publish-share.mjs, 2 December 2026): the
+  // game at wolfje47.github.io never shows the playtest, the playtest at /expedition-play/
+  // always does. Both are one origin, so a flag a tester saved must not reach the game.
+  if (window.EXPEDITION_SITE === "game") return false;
+  if (window.EXPEDITION_SITE === "playtest") return true;
   const param = new URLSearchParams(location.search).get("playtest");
   try {
     if (param === "off") { localStorage.removeItem(FLAG_KEY); return false; }
@@ -52039,7 +52045,7 @@ function reviewRound(index) {
 // Spoiler-free share text (26 November 2026, written with the team): the day and its name,
 // one dry line about how far you got on that day's journey (share.<journey>, in the game's
 // language, "I …"), your top % today, one square per round, and a dare with the link.
-const SHARE_URL = "https://wolfje47.github.io/expedition-play/";
+const SHARE_URL = "https://wolfje47.github.io/"; // the game (the playtest is /expedition-play/)
 function getResultText() {
   const dayScore = getDayScore(plan, day.rounds);
   const squares = dayScore.rounds.map(round => round.isPerfect ? "🟩" : round.score > 0 ? "🟨" : "🟥").join("");
