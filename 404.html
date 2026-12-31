@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="referrer" content="origin">
+<title>Terratory.gg</title>
+<link rel="canonical" href="https://terratory.gg/">
+<script>(function forwardInBrowser(target) {
+  // Firefox stops at a link of about 1 million characters; Chrome and Safari allow more.
+  const MAX = 900000;
+  const query = new URLSearchParams(location.search);
+  query.delete("playtest");
+  query.delete("v");
+  const search = query.toString();
+  const rest = location.hash.slice(1);
+  let hash = rest ? `#${rest}` : "";
+  try {
+    const encode = saves => btoa(Array.from(new TextEncoder().encode(JSON.stringify(saves)), byte => String.fromCharCode(byte)).join(""));
+    // What matters most first, in case not everything fits.
+    const rank = key => (key.startsWith("daily-geography:daily:") ? 1 : /:(day|casual|extremes|session):v\d+:/.test(key) ? 2 : 0);
+    const keys = Object.keys(localStorage)
+      .filter(key => key.startsWith("daily-geography:") && !key.startsWith("daily-geography:playtest"))
+      .sort((a, b) => rank(a) - rank(b) || (a < b ? 1 : -1));
+    const saves = {};
+    keys.forEach(key => { saves[key] = localStorage.getItem(key); });
+    let data = keys.length ? encode(saves) : "";
+    while (data.length > MAX) {
+      keys.splice(Math.floor(keys.length * 0.9)).forEach(key => { delete saves[key]; });
+      data = keys.length ? encode(saves) : "";
+    }
+    if (data) hash = `#carry=${data}${rest ? `&${rest}` : ""}`;
+  } catch { /* storage is off: nothing to carry */ }
+  location.replace(target + (search ? `?${search}` : "") + hash);
+})("https://terratory.gg/");</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://terratory.gg/"></noscript>
+<p>Terratory.gg has moved to <a href="https://terratory.gg/">https://terratory.gg/</a></p>
